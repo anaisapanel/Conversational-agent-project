@@ -47,14 +47,16 @@ def train_model(model, dataset, num_epochs=3, batch_size=2, learning_rate=5e-5, 
     """
     # Move the model to the specified device (e.g., CPU or CUDA)
     # model.to(device)
-
+    model.to(device)
     # Define the loss functions for intent and slot classification
     # intent_loss_fn -> Use nn.
     # slot_loss_fn -> Use nn.
+    intent_loss_fn = nn.CrossEntropyLoss()
+    slot_loss_fn = nn.CrossEntropyLoss()
 
     # Define the optimizer (use torch.optim.Adam with the model parameters and learning_rate)
     # optimizer -> Initialize with model.parameters() and lr=learning_rate
-
+    optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     # Prepare the DataLoader
     # dataloader -> Use DataLoader(dataset, batch_size=batch_size, shuffle=True)
 
