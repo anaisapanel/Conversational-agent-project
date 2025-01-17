@@ -207,12 +207,12 @@ pattern([a21removeKeyFromMemory,
 % Two variants where user confirms they like the recipe by either a confirmation or
 % appreciation intent. 
 
-
+pattern([a50recipeConfirm,[agen,confirmRecipe],[user,confirm],[agent,farewell]]).
 
 % Variant where user disconfirms, i.e. expresses they do not like the recipe. The
 % conversation should move back to the recipe selection stage (a50recipeSelect).
 
-
+pattern([a50recipeConfirm,[agent,confirmRecipe],[user,disconfirm],[agent,insert(a50recipeSelect)]]). 
 
 % Pattern a50recipeSelect: user asks for a recipe.
 % Variant where user requests a (random) recommendation.
@@ -289,7 +289,7 @@ pattern([a21removeKeyFromMemory,
 % Instruction:
 % 	Add a pattern with pattern ID c10 here where the agent initiates (i.e.
 %	starts) greeting and then the user is expected to greet.
-pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
+pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :- not(agentName('')).
 
 % Pattern C1.1: Opening Self-Identification (Agent)
 
