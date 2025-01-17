@@ -14,7 +14,7 @@
 % Project Assignment: Capability 2: Request a Recommendation
 %
 % Instruction: Add a definition for currentRecipe/1 here.
-
+currentRecipe(RecipeID):-memory([currentRecipe=RecipeID]).
 
 /**
  * ingredients(+RecipeID:atom, -IngredientList:list)
@@ -48,6 +48,7 @@
 %
 % Instruction: Add a definition for steps/2 here.
 
+recipeIDs(RecipeIDs):- findall(ID,recipe(ID,_,_),RecipeIDs). 
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
