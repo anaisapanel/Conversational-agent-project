@@ -15,7 +15,9 @@
 %
 % Instruction: Add a definition for currentRecipe/1 here.
 
-
+currentRecipe(RecipeID) :-
+    memory([currentRecipe=RecipeID]).
+    
 /**
  * ingredients(+RecipeID:atom, -IngredientList:list)
  *
@@ -36,6 +38,8 @@
 %
 % Instruction: Add a definition for nrOfIngredients(RecipeID, N) here.
 
+recipeIDs(RecipeIDs) :-
+    findall(ID, recipe(ID, _, _), RecipeIDs).
 
 /**
  * steps(+RecipeID:atom, -StepList:list)

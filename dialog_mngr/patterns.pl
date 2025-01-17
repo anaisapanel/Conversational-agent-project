@@ -207,12 +207,20 @@ pattern([a21removeKeyFromMemory,
 % Two variants where user confirms they like the recipe by either a confirmation or
 % appreciation intent. 
 
-
+pattern([a50recipeConfirm, 
+    [agent, confirmRecipe],   % Agent asks the user to confirm the recipe.
+    [user, confirm],          % User confirms the recipe.
+    [agent, farewell]         % Agent says farewell and ends the interaction.
+]).
 
 % Variant where user disconfirms, i.e. expresses they do not like the recipe. The
 % conversation should move back to the recipe selection stage (a50recipeSelect).
 
-
+pattern([a50recipeConfirm, 
+    [agent, confirmRecipe],   % Agent asks the user to confirm the recipe.
+    [user, disconfirm],       % User disconfirms the recipe.
+    [agent, insert(a50recipeSelect)] % Agent transitions back to recipe selection.
+]).
 
 % Pattern a50recipeSelect: user asks for a recipe.
 % Variant where user requests a (random) recommendation.
@@ -224,6 +232,12 @@ pattern([a21removeKeyFromMemory,
 %	Add a pattern with pattern ID a50recipeSelect here where the agent asks the user
 %	for input on what recipe to select and the user just asks for a recommendation.  
 
+pattern([a50recipeSelect, 
+    [agent, specifyGoal],         % Agent asks the user for preferences.
+    [user, requestRecommendation], % User requests a random recipe.
+    [agent, recommend],            % Agent recommends a random recipe.
+    [agent, insert(a50recipeConfirm)] % Agent transitions to confirmation.
+]).
 
 % Pattern a50recipeSelect: user asks for a recipe.
 % Variant where user requests a specific recipe by mentioning the recipe's name.
@@ -289,7 +303,11 @@ pattern([a21removeKeyFromMemory,
 % Instruction:
 % 	Add a pattern with pattern ID c10 here where the agent initiates (i.e.
 %	starts) greeting and then the user is expected to greet.
-pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
+pattern([c10, 
+    [agent, greeting], 
+    [agent, selfIdentification], 
+    [user, greeting]
+]) :- not(agentName('')).
 
 % Pattern C1.1: Opening Self-Identification (Agent)
 
