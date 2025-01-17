@@ -34,18 +34,22 @@ def analyze_distribution(data):
     """
     # Extract intents from the dataset (list comprehension over item['intent'])
     # intents -> List of intents from the data
-
+    intents = [example['intent'] for example in data]
     # Extract slots from the dataset (nested list comprehension over item['slots'])
     # slots -> Flattened list of all slots from the data
-
+    slots = []
+    for example in data:
+        for slot_value in example.get('slots', {}).values():
+            slots.append(slot_value)
     # Count the frequency of each intent using Counter
     # intent_distribution -> Use Counter on the intents list
-
+    intent_distribution = Counter(intents)
     # Count the frequency of each slot using Counter
     # slot_distribution -> Use Counter on the slots list
 
+    slot_distribution = Counter(slots)
     # Return intent_distribution and slot_distribution as a tuple
-    # return intent_distribution, slot_distribution
+    return intent_distribution, slot_distribution
 
 
 
