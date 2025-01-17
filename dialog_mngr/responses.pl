@@ -81,6 +81,7 @@ text_generator(Intent, SelectedText) :-
 
 % Intent: greeting
 text(greeting, "Hey there!").
+text(selfIdentification, "My name is Mabel.").
 
 % Intent: paraphraseRequest
 
@@ -115,12 +116,12 @@ text(greeting, "Hey there!").
 
 
 % Intent: recommend (a recipe)
-
+text(recommend, "What about trying {Recipe}?").
 
 % Intent: recipeCheck
 
 
 % Intent: specifyGoal (asking a user about recipe features they are looking for)
-
+text(specifyGoal, "What recipe would you like to cook?").
 
 text(clearMemory, ".").

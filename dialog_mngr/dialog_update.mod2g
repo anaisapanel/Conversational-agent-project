@@ -125,6 +125,17 @@ module dialog_update {
 
 	%%% Handling of recognized intents.
 	
+	% Rule for handling recipe recommendation requests
+	if intent(requestRecommendation, _, _, _, _),
+	    recipeIDs(RecipeIDs),               % Retrieve all recipe IDs from the database.
+	    random_member(RecipeID, RecipeIDs), % Select a random recipe.
+	    recipeName(RecipeID, RecipeName),   % Get the recipe's name.
+	    Params = ['recipe' = RecipeName],   % Prepare parameters for memory update.
+	    updateMemory(Params, OldMemory, NewMemory), % Update memory with the selected recipe.
+	    log_info("memory: ", NewMemory, Info) % Log the updated memory.
+	then delete(memory(OldMemory)) + insert(memory(NewMemory)) + log(Info).
+	
+	
 	% Step 1: Stop listening if intent has been recognized.
 	% If an intent has been perceived, somebody must have been talking if we are listening. 
 	% Because we only want to process one intent at each turn, if the mic is still open we 
