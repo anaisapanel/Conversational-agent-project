@@ -208,26 +208,38 @@ pattern([a21removeKeyFromMemory,
 % appreciation intent. 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 pattern([a50recipeConfirm,[agen,confirmRecipe],[user,confirm],[agent,farewell]]).
 =======
+=======
+>>>>>>> bc50329823328c117560984bbc803f3e6746d519
 pattern([a50recipeConfirm, 
     [agent, confirmRecipe],   % Agent asks the user to confirm the recipe.
     [user, confirm],          % User confirms the recipe.
     [agent, farewell]         % Agent says farewell and ends the interaction.
 ]).
+<<<<<<< HEAD
+>>>>>>> bc50329823328c117560984bbc803f3e6746d519
+=======
 >>>>>>> bc50329823328c117560984bbc803f3e6746d519
 
 % Variant where user disconfirms, i.e. expresses they do not like the recipe. The
 % conversation should move back to the recipe selection stage (a50recipeSelect).
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 pattern([a50recipeConfirm,[agent,confirmRecipe],[user,disconfirm],[agent,insert(a50recipeSelect)]]). 
 =======
+=======
+>>>>>>> bc50329823328c117560984bbc803f3e6746d519
 pattern([a50recipeConfirm, 
     [agent, confirmRecipe],   % Agent asks the user to confirm the recipe.
     [user, disconfirm],       % User disconfirms the recipe.
     [agent, insert(a50recipeSelect)] % Agent transitions back to recipe selection.
 ]).
+<<<<<<< HEAD
+>>>>>>> bc50329823328c117560984bbc803f3e6746d519
+=======
 >>>>>>> bc50329823328c117560984bbc803f3e6746d519
 
 % Pattern a50recipeSelect: user asks for a recipe.
@@ -312,13 +324,19 @@ pattern([a50recipeSelect,
 % 	Add a pattern with pattern ID c10 here where the agent initiates (i.e.
 %	starts) greeting and then the user is expected to greet.
 <<<<<<< HEAD
+<<<<<<< HEAD
 pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :- not(agentName('')).
 =======
+=======
+>>>>>>> bc50329823328c117560984bbc803f3e6746d519
 pattern([c10, 
     [agent, greeting], 
     [agent, selfIdentification], 
     [user, greeting]
 ]) :- not(agentName('')).
+<<<<<<< HEAD
+>>>>>>> bc50329823328c117560984bbc803f3e6746d519
+=======
 >>>>>>> bc50329823328c117560984bbc803f3e6746d519
 
 % Pattern C1.1: Opening Self-Identification (Agent)

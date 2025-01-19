@@ -52,7 +52,6 @@ recipeIDs(RecipeIDs) :-
 %
 % Instruction: Add a definition for steps/2 here.
 
-recipeIDs(RecipeIDs):- findall(ID, recipe(ID,_,_),RecipeIDs). 
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
