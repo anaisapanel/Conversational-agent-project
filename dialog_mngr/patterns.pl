@@ -269,7 +269,7 @@ pattern([a50recipeSelect,
 %	Add a pattern with pattern ID a50recipeSelect here where the agent asks the user
 %	for input on what recipe to select and the user asks for a specific recipe by name.
 
-
+pattern([a50recipeSelect,[agent,secifyGoal],[user,recipeRequest],[agent,recipeChoiceReceipt],[agent,insert(a50recipeConfirm)]]). 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Sequence Management Patterns (Moore Ch6)               %%%
