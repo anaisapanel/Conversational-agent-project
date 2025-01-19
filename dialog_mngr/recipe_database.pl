@@ -51461,3 +51461,39 @@ ingredientAndQuantity('891', '4 frozen cod fillets').
 ingredientAndQuantity('891', 'salt'). 
 ingredientAndQuantity('891', 'pepper'). 
 ingredientAndQuantity('891', 'olive oil'). 
+
+
+%Recipe 892
+recipeID('892'). 
+recipeName('892', 'Belarusian Honey Cake'). 
+picture('892', 'https://cdn.lifehacker.ru/wp-content/uploads/2022/11/shutterstock_2154067297_1668017816-1280x640.jpg'). 
+time('892', 60). 
+servings('892', 6). 
+cuisine('892', 'belarusian'). 
+
+step('892', 1, 'Mix honey with baking soda.'). 
+step('892', 2, 'Melt the butter.'). 
+step('892', 3, 'Mix eggs with sugar.'). 
+step('892', 4, 'Add the eggs mixture to the honey mixture.'). 
+step('892', 5, 'Add the melted butter to the mixture.'). 
+step('892', 6, 'Add the flour to the entire mixture.'). 
+step('892', 7, 'Divide the mixture into 6 parts and bake the layers.'). 
+step('892', 8, 'For the creme, mix sugar with butter.'). 
+step('892', 9, 'Add sour creme to the sugar and butter mixture.'). 
+
+ingredient('892', 'honey'). 
+ingredient('892', 'baking soda'). 
+ingredient('892', 'butter'). 
+ingredient('892', 'eggs'). 
+ingredient('892', 'sugar'). 
+ingredient('892', 'flour'). 
+ingredient('892', 'sour creme'). 
+
+ingredientAndQuantity('892', '1 spoon of honey'). 
+ingredientAndQuantity('892', '1 teaspoon of baking soda'). 
+ingredientAndQuantity('892', '1 pack of butter'). 
+ingredientAndQuantity('892', '3 eggs'). 
+ingredientAndQuantity('892', 'quarter of a cup of sugar'). 
+ingredientAndQuantity('892', '15 spoons of flour'). 
+ingredientAndQuantity('892', 'half a cup of sugar (for creme)'). 
+ingredientAndQuantity('892', 'half a litre of sour creme (for creme)'). 
