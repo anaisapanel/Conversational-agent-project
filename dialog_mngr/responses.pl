@@ -86,7 +86,7 @@ text(greeting, "Hey there!").
 
 
 % Intent: selfIdentification (for self-identification of the agent)
-
+text(selfIdentification, "My name is Cookpal.").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Scripted text and phrases for ** DOMAIN SPECIFIC ** intents (sorted on intent name)	%%%
@@ -115,12 +115,12 @@ text(greeting, "Hey there!").
 
 
 % Intent: recommend (a recipe)
-
+text(recommend,"What about trying {Recipe}?").
 
 % Intent: recipeCheck
 
 
 % Intent: specifyGoal (asking a user about recipe features they are looking for)
-
+text(specifyGoal, "What recipe would you like to make?").
 
 text(clearMemory, ".").
