@@ -113,6 +113,7 @@ text(selfIdentification, "My name is Cookpal.").
 
 % Intent: recipeChoiceReceipt (acknowledge user's choice of recipe)
 
+text(recipeChoiceReceipt, Txt):- currentRecipe(Recipe), string_concat(Recipe, "is a great choice",Txt).
 
 % Intent: recommend (a recipe)
 text(recommend,"What about trying {Recipe}?").
