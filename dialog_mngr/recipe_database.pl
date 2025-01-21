@@ -51470,7 +51470,7 @@ picture('892', 'https://juliemarieeats.com/wp-content/uploads/2021/10/Chai-Spice
 time('892', 60). 
 servings('892', 8). 
 cuisine('892', 'American'). 
-step('892', 1, 'Preheat the oven to 325°F (163°C).'). 
+step('892', 1, 'Preheat the oven to 325 F (163 C).'). 
 step('892', 2, 'Prepare the graham cracker crust and press it into the bottom of a springform pan.'). 
 step('892', 3, 'Bake the crust for 10 minutes, then set aside to cool.'). 
 step('892', 4, 'In a large mixing bowl, beat the cream cheese until smooth.'). 
