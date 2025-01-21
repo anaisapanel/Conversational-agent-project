@@ -51530,35 +51530,35 @@ ingredientAndQuantity('893', '15 spoons of flour').
 ingredientAndQuantity('893', 'half a cup of sugar (for creme)'). 
 ingredientAndQuantity('893', 'half a litre of sour creme (for creme)').
 
-%%%% Recipe 893: Fettuccine Alfredo (Hamza) %%%%
+%%%% Recipe 895: Fettuccine Alfredo (Hamza) %%%%
 
-recipeID('893').
-recipeName('893', 'Fettuccine Alfredo').
-picture('893', 'https://www.allrecipes.com/thmb/bV2mszvgQ_qNcoVXsFPiF8m3NTM=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/23431-to-die-for-fettuccine-alfredo-mfs-4x3-2608-0317dd4b390e4d89b36b05429469d58c.jpg').
-time('893', 20).
-servings('893', 6).
-cuisine('893', 'Italian').
-step('893', 1, 'Bring a large pot of lightly salted water to a boil. Add the fettuccine and cook until tender but still firm to the bite, about 8-10 minutes. Drain.').
-step('893', 2, 'In a large saucepan, melt the butter over low heat.').
-step('893', 3, 'Stir in the cream, and season with salt, pepper, and garlic salt. Simmer for 3-5 minutes, stirring frequently.').
-step('893', 4, 'Mix in the grated Romano and Parmesan cheeses until melted and smooth.').
-step('893', 5, 'Toss the cooked fettuccine with the sauce until fully coated. Serve immediately.').
-ingredient('893', 'dry fettuccine pasta').
-ingredient('893', 'unsalted butter').
-ingredient('893', 'heavy cream').
-ingredient('893', 'salt').
-ingredient('893', 'pepper').
-ingredient('893', 'garlic salt').
-ingredient('893', 'grated Romano cheese').
-ingredient('893', 'grated Parmesan cheese').
-ingredientAndQuantity('893', '24 ounces dry fettuccine pasta').
-ingredientAndQuantity('893', '1 cup unsalted butter').
-ingredientAndQuantity('893', '3/4 pint heavy cream').
-ingredientAndQuantity('893', 'Salt to taste').
-ingredientAndQuantity('893', 'Pepper to taste').
-ingredientAndQuantity('893', '1 dash garlic salt').
-ingredientAndQuantity('893', '3/4 cup grated Romano cheese').
-ingredientAndQuantity('893', '1/2 cup grated Parmesan cheese').
+recipeID('895').
+recipeName('895', 'Fettuccine Alfredo').
+picture('895', 'https://www.allrecipes.com/thmb/bV2mszvgQ_qNcoVXsFPiF8m3NTM=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/23431-to-die-for-fettuccine-alfredo-mfs-4x3-2608-0317dd4b390e4d89b36b05429469d58c.jpg').
+time('895', 20).
+servings('895', 6).
+cuisine('895', 'Italian').
+step('895', 1, 'Bring a large pot of lightly salted water to a boil. Add the fettuccine and cook until tender but still firm to the bite, about 8-10 minutes. Drain.').
+step('895', 2, 'In a large saucepan, melt the butter over low heat.').
+step('895', 3, 'Stir in the cream, and season with salt, pepper, and garlic salt. Simmer for 3-5 minutes, stirring frequently.').
+step('895', 4, 'Mix in the grated Romano and Parmesan cheeses until melted and smooth.').
+step('895', 5, 'Toss the cooked fettuccine with the sauce until fully coated. Serve immediately.').
+ingredient('895', 'dry fettuccine pasta').
+ingredient('895', 'unsalted butter').
+ingredient('895', 'heavy cream').
+ingredient('895', 'salt').
+ingredient('895', 'pepper').
+ingredient('895', 'garlic salt').
+ingredient('895', 'grated Romano cheese').
+ingredient('895', 'grated Parmesan cheese').
+ingredientAndQuantity('895', '24 ounces dry fettuccine pasta').
+ingredientAndQuantity('895', '1 cup unsalted butter').
+ingredientAndQuantity('895', '3/4 pint heavy cream').
+ingredientAndQuantity('895', 'Salt to taste').
+ingredientAndQuantity('895', 'Pepper to taste').
+ingredientAndQuantity('895', '1 dash garlic salt').
+ingredientAndQuantity('895', '3/4 cup grated Romano cheese').
+ingredientAndQuantity('895', '1/2 cup grated Parmesan cheese').
 
 
 %%%% Recipe 894: Philly Cheesesteak (Mohamed)%%%%
