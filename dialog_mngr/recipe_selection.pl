@@ -17,7 +17,8 @@
 
 currentRecipe(RecipeID) :-
     memory([currentRecipe=RecipeID]).
-    
+
+recipe(RecipeID, IngredientList, StepList).
 /**
  * ingredients(+RecipeID:atom, -IngredientList:list)
  *
@@ -33,13 +34,13 @@ currentRecipe(RecipeID) :-
 %
 % Instruction: Add a definition for ingredients/2 here.
 
-ingredients(RecipeID, IngredientList):- recipe(RecipeID, IngredientList).
+%ingredients(RecipeID, IngredientList):- recipe(RecipeID, IngredientList).
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
 % Instruction: Add a definition for nrOfIngredients(RecipeID, N) here.
 
-nrOfIngredients(RecipeID, N):- recipe(RecipeID, Ingredients),length(Ingredients,N).
+%nrOfIngredients(RecipeID, N):- recipe(RecipeID, Ingredients),length(Ingredients,N).
 
 /**
  * steps(+RecipeID:atom, -StepList:list)
@@ -71,7 +72,7 @@ nrOfSteps(RecipeID,N):-steps(RecipeID, StepList),length(StepList,N).
 %
 % Instruction: Add a definition for recipeIDs/1 here.
 
-recipeIDs(RecipeIDs):-findall(RecipeID, recipe(RecipeID,_),RecipeIDs).
+%recipeIDs(RecipeIDs):-findall(RecipeID, recipe(RecipeID,_),RecipeIDs).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Rules for retrieving only those recipes from the database that satisfy all requests	%%%
