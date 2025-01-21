@@ -169,7 +169,7 @@ applyFilter('cuisine', Cuisine, RecipeIDsIn, RecipeIDsOut) :-
 %
 % Instruction: Add a clause for 
 %		applyFilter('excludecuisine', Ingredient, RecipeIDsIn, RecipeIDsOut)
-
+applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- findall(RecipeID, (member(RecipeID,RecipeIDsIn), \+ cuisine(RecipeID, Cuisine)), RecipeIDsOut).
 
 %%%
 % Apply filter checking that a recipe meets a dietary restriction such as vegetarian.
@@ -178,7 +178,6 @@ applyFilter('cuisine', Cuisine, RecipeIDsIn, RecipeIDsOut) :-
 %
 % Instruction: Add a clause for 
 %		applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut)
-
 
 %%% 
 % Apply filter that excludes recipes that have a dietary restriction.
