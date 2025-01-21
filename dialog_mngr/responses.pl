@@ -81,20 +81,14 @@ text_generator(Intent, SelectedText) :-
 
 % Intent: greeting
 text(greeting, "Hey there!").
-<<<<<<< HEAD
-=======
-text(selfIdentification, "My name is Mabel.").
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
+
 
 % Intent: paraphraseRequest
 
 
 % Intent: selfIdentification (for self-identification of the agent)
-<<<<<<< HEAD
 text(selfIdentification, "My name is Cookpal.").
-=======
 
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Scripted text and phrases for ** DOMAIN SPECIFIC ** intents (sorted on intent name)	%%%
@@ -121,25 +115,20 @@ text(selfIdentification, "My name is Cookpal.").
 
 % Intent: recipeChoiceReceipt (acknowledge user's choice of recipe)
 
-<<<<<<< HEAD
 text(recipeChoiceReceipt, Txt):- currentRecipe(Recipe), string_concat(Recipe, "is a great choice",Txt).
 
 % Intent: recommend (a recipe)
-text(recommend,"What about trying {Recipe}?").
-=======
 
-% Intent: recommend (a recipe)
-text(recommend, "What about trying {Recipe}?").
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
+text(recommend,"What about trying {Recipe}?").
+
+
 
 % Intent: recipeCheck
 
 
 % Intent: specifyGoal (asking a user about recipe features they are looking for)
-<<<<<<< HEAD
+
 text(specifyGoal, "What recipe would you like to make?").
-=======
-text(specifyGoal, "What recipe would you like to cook?").
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
+
 
 text(clearMemory, ".").
