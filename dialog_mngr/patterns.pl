@@ -80,6 +80,7 @@ slotFill(dummyP, dummyI).
 %	feature request; make sure the context is changed by inserting the a50recipeSelect 
 %	pattern again into the session.
 
+%pattern(a21featureRequest, [user,request,feature],[agent,processFeatureRequest,selection]
 
 % Variant where user requests a feature while already checking a recipe.
 % Example:
@@ -298,21 +299,9 @@ pattern([a50recipeSelect,[agent,secifyGoal],[user,recipeRequest],[agent,recipeCh
 % Instruction:
 % 	Add a pattern with pattern ID c10 here where the agent initiates (i.e.
 %	starts) greeting and then the user is expected to greet.
-<<<<<<< HEAD
-<<<<<<< HEAD
+
 pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :- not(agentName('')).
-=======
-=======
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
-pattern([c10, 
-    [agent, greeting], 
-    [agent, selfIdentification], 
-    [user, greeting]
-]) :- not(agentName('')).
-<<<<<<< HEAD
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
-=======
->>>>>>> bc50329823328c117560984bbc803f3e6746d519
+
 
 % Pattern C1.1: Opening Self-Identification (Agent)
 
