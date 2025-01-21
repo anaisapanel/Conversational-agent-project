@@ -33,13 +33,13 @@ currentRecipe(RecipeID) :-
 %
 % Instruction: Add a definition for ingredients/2 here.
 
+ingredients(RecipeID, IngredientList):- recipe(RecipeID, IngredientList).
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
 % Instruction: Add a definition for nrOfIngredients(RecipeID, N) here.
 
-recipeIDs(RecipeIDs) :-
-    findall(ID, recipe(ID, _, _), RecipeIDs).
+nrOfIngredients(RecipeID, N):- recipe(RecipeID, Ingredients),length(Ingredients,N).
 
 /**
  * steps(+RecipeID:atom, -StepList:list)
@@ -52,11 +52,13 @@ recipeIDs(RecipeIDs) :-
 %
 % Instruction: Add a definition for steps/2 here.
 
+steps(RecipeID, StepList):-recipe(RecipeID,_,StepList).
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
 % Instruction: Add a definition for nrOfSteps(RecipeID, N) here.
 
+nrOfSteps(RecipeID,N):-steps(RecipeID, StepList),length(StepList,N).
 
 /**
  * recipeIDs(-RecipeIDs:list)
@@ -69,7 +71,7 @@ recipeIDs(RecipeIDs) :-
 %
 % Instruction: Add a definition for recipeIDs/1 here.
 
-
+recipeIDs(RecipeIDs):-findall(RecipeID, recipe(RecipeID,_),RecipeIDs).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Rules for retrieving only those recipes from the database that satisfy all requests	%%%
