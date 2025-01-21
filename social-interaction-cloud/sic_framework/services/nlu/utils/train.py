@@ -74,10 +74,10 @@ def train_model(model, dataset, num_epochs=3, batch_size=2, learning_rate=5e-5, 
             # attention_mask -> Extract from batch['attention_mask'] and move to device
             # intent_labels -> Extract from batch['intent_label'] and move to device
             # slot_labels -> Extract from batch['slot_labels'] and move to device
-            input_ids = batch["input_ids"].to(device)
-            attention_mask = batch["attention_mask"].to(device)
-            intent_labels = batch["intent_labels"].to(device)
-            slot_labels = batch["slot_labels"].to(device)
+            input_ids = batch["input_ids"].to(device).long()
+            attention_mask = batch["attention_mask"].to(device).long()
+            intent_labels = batch["intent_label"].to(device).long()
+            slot_labels = batch["slot_labels"].to(device).long()
             # Perform a forward pass through the model
             # intent_logits, slot_logits -> Call the model with input_ids and attention_mask
             intent_logits, slot_logits = model(input_ids, attention_mask)
