@@ -93,11 +93,11 @@ diet('vegan', [no_meat, no_dairy]).
 diet('gluten_free', [no_gluten]).
 diet('vegetarian', [no_meat]).
 diet('halal',[complies_with_halal]).
-diet('pescatarian'),[no_meat_just_fish]).
-diet('keto'),[low_card,high_fat]).
-diet('lactose_free'),[no_diary]).
-diet('nut_free'),[no_nuts]).
-diet('spicy'),[contains_spice]).
+diet('pescatarian',[no_meat_just_fish]).
+diet('keto',[low_card,high_fat]).
+diet('lactose_free',[no_diary]).
+diet('nut_free',[no_nuts]).
+diet('spicy',[contains_spice]).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
