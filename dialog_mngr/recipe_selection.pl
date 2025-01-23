@@ -83,6 +83,22 @@ hasIngredient(RecipeID, Ingredient) :- recipe(RecipeID, Ingredients, _),member(I
 %predicate for hasIngredientType
 hasIngredientType(RecipeID, IngredientType) :- recipe(RecipeID, Ingredients, _),typeIngredient(Ingredient, IngredientType),member(Ingredient, Ingredients).
 
+%predidicate fo ingredientMeetDiet
+ingredientsMeetDiet([], _).
+ingredientsMeetDiet([Ingredient | Rest], Restriction) :-typeIngredient(Ingredient, Restriction),ingredientsMeetDiet(Rest, Restriction).
+
+
+%predicate for diet/2
+diet('vegan', [no_meat, no_dairy]).
+diet('gluten_free', [no_gluten]).
+diet('vegetarian', [no_meat]).
+diet('halal',[complies_with_halal]).
+diet('pescatarian'),[no_meat_just_fish]).
+diet('keto'),[low_card,high_fat]).
+diet('lactose_free'),[no_diary]).
+diet('nut_free'),[no_nuts]).
+diet('spicy'),[contains_spice]).
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Rules for retrieving only those recipes from the database that satisfy all requests	%%%
@@ -191,6 +207,8 @@ applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- fi
 % Instruction: Add a clause for 
 %		applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut)
 
+applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID, (member(RecipeID, RecipeIDsIn),recipe(RecipeID, Ingredients, _),ingredientsMeetDiet(Ingredients, Restriction)),RecipeIDsOut).
+
 %%% 
 % Apply filter that excludes recipes that have a dietary restriction.
 % Example: the user wants recipes that are NOT vegan.
@@ -264,6 +282,7 @@ applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-finda
 %%%
 % Apply a filter on meal type (e.g., breakfast).
 
+applyFilter('mealType', MealType, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID, (member(RecipeID, RecipeIDsIn), mealType(RecipeID, MealType)), RecipeIDsOut).
 		
 %%% 
 % Apply filter to filter recipes on maximum number of ingredients.
