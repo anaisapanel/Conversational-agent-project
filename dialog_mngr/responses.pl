@@ -97,15 +97,19 @@ text(selfIdentification, "My name is Cookpal.").
 
 % Intent: ackFilter (acknowledge filters added; there are recipes that satisfy all filters)
 
+text(ackFilter, "All the recipes left include {Filters}. Do you want to add another preference?").
 
 % Intent: featureInquiry
 
+text(featureInquiry, "Would you like to refine your preferences further?").
 
 % Intent: featureRemovalRequest
 
+text(featureRemovalRequest, "This conflicts with your current preferences. Should I update the filters?").
 
 % Intent: noRecipesLeft
 
+text(noRecipesLeft, "There are no recipes left. Please remove some filters or preferences.").
 
 % Intent: pictureGranted
 
