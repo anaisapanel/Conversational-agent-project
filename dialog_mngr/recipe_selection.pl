@@ -258,7 +258,7 @@ applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :- findall(Reci
 % Instruction: Add a clause for 
 %		applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
-
+applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID, (member(RecipeID,RecipeIDsIn), recipe(RecipeID,Ingredients,_),\+member(Ingredient,Ingredients)),RecipeIDsOut).
 %%%
 % Apply filter checking that a recipe uses an ingredient type.
 %
@@ -292,6 +292,7 @@ applyFilter('mealType', MealType, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID
 % Instruction: Add a clause for 
 %		applyFilter('nrOfIngredients', Value, RecipeIDsIn, RecipeIDsOut)
 
+applyFilter('nrOfIngredients', Value, RecipeIDsIn, RecipeIDsOut):- findall(RecipeID,(member(RecipeID,RecipeIDsIn),recipe(RecipeID,Ingredients,_),length(Ingredients,Count),Count=<Value),RecipeIDsOut).
 
 %%% 
 % Apply filter to filter recipes on maximum number of recipe instruction steps.
@@ -301,7 +302,7 @@ applyFilter('mealType', MealType, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID
 % Instruction: Add a clause for 
 %		applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut)
 
-
+applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID,(member(RecipeID,RecipeIDsIn),recipe(RecipeID,_, Steps), length(Steps, Count), Count<=Value),RecipeIDsOut). 
 %%% 
 % Apply filter to filter recipes on maximum duration.
 %
