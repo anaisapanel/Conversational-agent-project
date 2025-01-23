@@ -230,14 +230,21 @@ pattern([a21removeKeyFromMemory,
 % appreciation intent. 
 
 
-pattern([a50recipeConfirm,[agen,confirmRecipe],[user,confirm],[agent,farewell]]).
-
+pattern([a50recipeConfirm,
+    [agent, recipeCheck],             
+    [user, confirm],                  
+    [agent, farewell]                 
+]).
 
 % Variant where user disconfirms, i.e. expresses they do not like the recipe. The
 % conversation should move back to the recipe selection stage (a50recipeSelect).
 
 
-pattern([a50recipeConfirm,[agent,confirmRecipe],[user,disconfirm],[agent,insert(a50recipeSelect)]]). 
+pattern([a50recipeConfirm,
+    [agent, recipeCheck],             
+    [user, disconfirm],               
+    [agent, insert(a50recipeSelect)]  
+]).
 
 % Pattern a50recipeSelect: user asks for a recipe.
 % Variant where user requests a (random) recommendation.
