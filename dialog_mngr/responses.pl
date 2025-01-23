@@ -107,6 +107,29 @@ text(ackFilter, Txt) :-
     string_concat(Txt1, ". Anything else I should add?", Txt). % Final response text.
 
 % Intent: featureInquiry
+% Rule 1: Large number of recipes (>800)
+text(featureInquiry, "What kind of recipe would you like?") :-
+    recipesFiltered(Recipes),
+    length(Recipes, N),
+    N > 800.
+
+% Rule 2: Moderate number of recipes (16–800)
+text(featureInquiry, "What other preference would you like to add?") :-
+    recipesFiltered(Recipes),
+    length(Recipes, N),
+    N > 15, N =< 800,
+    \+ memory([show=true]).
+
+% Rule 3: No recipes left (0)
+text(featureInquiry, "There are no recipes, please remove more requirements.") :-
+    recipesFiltered(Recipes),
+    length(Recipes, 0).
+
+% Rule 4: Small number of recipes (<16) or show=true
+text(featureInquiry, "Here are some recipes that fit your requirements.") :-
+    recipesFiltered(Recipes),
+    length(Recipes, N),
+    (N > 0, N < 16 ; memory([show=true])). 
 
 
 % Intent: featureRemovalRequest
@@ -120,9 +143,11 @@ text(noRecipesLeft, "I added your request but I could not find a recipe that mat
 
 % Intent: pictureGranted
 
+text(pictureGranted, "OK. Here is a list of recipes that you can choose from.").
 
 % Intent: pictureNotGranted
 
+text(pictureNotGranted, "Sorry, there are still too many recipes left to show them all. Please add more preferences.").
 
 % Intent: recipeChoiceReceipt (acknowledge user's choice of recipe)
 

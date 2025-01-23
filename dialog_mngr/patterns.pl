@@ -152,6 +152,22 @@ pattern([a21featureRequest,
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
 
+pattern([a21noMoreFilters,
+    [user, disconfirm],
+    [agent, pictureGranted]
+]) :-
+    recipesFiltered(Recipes),
+    length(Recipes, N),
+    N =< 100,
+    [agent, update(['show'='true'])].
+
+pattern([a21noMoreFilters,
+    [user, disconfirm],
+    [agent, pictureNotGranted]
+]) :-
+    recipesFiltered(Recipes),
+    length(Recipes, N),
+    N > 100.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

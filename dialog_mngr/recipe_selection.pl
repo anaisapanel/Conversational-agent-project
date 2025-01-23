@@ -144,6 +144,13 @@ recipeIDs(RecipeIDs) :- setof(RecipeID, recipeID(RecipeID), RecipeIDs).
  * @RecipeIDsFiltered
  *		A list of identifiers of recipes that match with all the filters.
 **/
+% Entry point: Applies all active filters to the list of all recipes.
+recipesFiltered(RecipeIDs) :-
+    recipeIDs(AllRecipeIDs),         % Retrieve all recipe IDs.
+    filters_from_memory(Filters),    % Retrieve active filters from memory.
+    recipesFiltered(AllRecipeIDs, Filters, RecipeIDsFiltered),
+    list_to_set(RecipeIDsFiltered, RecipeIDs). % Remove duplicates, if any.
+
 % Project Assignment: Capability 2: Request a Recommendation
 %
 % Recursively go through all user provided features to find those recipes that satisfy all
