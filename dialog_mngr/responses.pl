@@ -97,19 +97,25 @@ text(selfIdentification, "My name is Cookpal.").
 
 % Intent: ackFilter (acknowledge filters added; there are recipes that satisfy all filters)
 
-text(ackFilter, "All the recipes left include {Filters}. Do you want to add another preference?").
+% Acknowledges the filters and confirms recipes are available.
+text(ackFilter, Txt) :-
+    not(recipesFiltered([])),                                   % Ensure recipes remain after filtering.
+    getParamsPatternInitiatingIntent(user, addFilter, Params), % Get the filters requested by the user.
+    filters_to_text(Params, TxtPart2),                         % Convert filters to text.
+    string_concat("Here are recipes that ", TxtPart2, Txt1),   % Construct the first part of the response.
+    string_concat(Txt1, ". Anything else I should add?", Txt). % Final response text.
 
 % Intent: featureInquiry
 
-text(featureInquiry, "Would you like to refine your preferences further?").
 
 % Intent: featureRemovalRequest
 
-text(featureRemovalRequest, "This conflicts with your current preferences. Should I update the filters?").
+text(featureRemovalRequest, "Can you have a look again and remove one of your recipe requirements?").
 
 % Intent: noRecipesLeft
 
-text(noRecipesLeft, "There are no recipes left. Please remove some filters or preferences.").
+text(noRecipesLeft, "I added your request but I could not find a recipe that matches all of your preferences. Please remove a filter.") :-
+    recipesFiltered([]).
 
 % Intent: pictureGranted
 
