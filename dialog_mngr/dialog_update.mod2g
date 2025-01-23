@@ -303,6 +303,18 @@ module dialog_update {
 		then updateSession(agent, update(Params), [], '')
 			+ delete(memory(OldMemory)) + insert(memory(NewMemory)) + log(Info).
 		
+		% Confirmation Intent
+		if Intent = confirm, memory(OldMemory)
+		then updateSession(agent, farewell, [], '')
+		        + log("User confirmed the selected recipe.")
+		        + memory(OldMemory).  % Keep memory unchanged.
+		
+		% Disconfirmation Intent
+		if Intent = disconfirm, memory(OldMemory)
+		then updateSession(agent, a50recipeSelect, [], '')
+		        + log("User disconfirmed the selected recipe. Returning to recipe selection.")
+		        + memory(OldMemory).  % Keep memory unchanged.
+		
 		%%% Actions for managing the agenda
         % Handle instruction 'restart' (which reinitializes the agent's agenda and clears
         % the agent's memory).
