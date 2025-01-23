@@ -34,7 +34,7 @@ recipe(RecipeID, IngredientList, StepList).
 %
 % Instruction: Add a definition for ingredients/2 here.
 
-%ingredients(RecipeID, IngredientList):- recipe(RecipeID, IngredientList).
+ingredients(RecipeID, IngredientList):- recipe(RecipeID, IngredientList, _).
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
@@ -74,6 +74,16 @@ nrOfSteps(RecipeID,N):-steps(RecipeID, StepList),length(StepList,N).
 
 %recipeIDs(RecipeIDs):-findall(RecipeID, recipe(RecipeID,_),RecipeIDs).
 
+
+
+%predicates for hasIngredient
+hasIngredient(RecipeID, Ingredient) :- recipe(RecipeID, Ingredients, _),member(Ingredient, Ingredients).
+
+
+%predicate for hasIngredientType
+hasIngredientType(RecipeID, IngredientType) :- recipe(RecipeID, Ingredients, _),typeIngredient(Ingredient, IngredientType),member(Ingredient, Ingredients).
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Rules for retrieving only those recipes from the database that satisfy all requests	%%%
 %%%											%%%
@@ -102,11 +112,8 @@ recipeIDs(RecipeIDs) :- setof(RecipeID, recipeID(RecipeID), RecipeIDs).
 % retrieves all recipes that are filtered with the currently active feature selections 
 % this is done by retrieving all recipes and the memory, filtering the memory by feature selection parameters
 % and then recursively filter all recipes on the filters.
-recipesFiltered(RecipeIDs) :-
-	recipeIDs(RecipeIDsAll),
-	filters_from_memory(Filters),
-	recipesFiltered(RecipeIDsAll, Filters, RecipeIDsFiltered),
-	list_to_set(RecipeIDsFiltered, RecipeIDs).
+
+%recipesFiltered(RecipeIDs) :-recipeIDs(RecipeIDsAll),filters_from_memory(Filters), recipesFiltered(RecipeIDsAll, Filters, RecipeIDsFiltered),list_to_set(RecipeIDsFiltered, RecipeIDs).
 
 
 /**
@@ -129,9 +136,11 @@ recipesFiltered(RecipeIDs, [], RecipeIDs).
 
 
 % Project Assignment: Capability 5: Filter Recipes by Ingredients
-recipesFiltered(RecipeIDsIn, [ ParamName = Value | Filters], RemainingRecipeIDs) :-
-	applyFilterCheck(ParamName, Value, RecipeIDsIn, RecipeIDsOut),
-	recipesFiltered(RecipeIDsOut, Filters, RemainingRecipeIDs).
+%recipesFiltered(RecipeIDsIn, [ ParamName = Value | Filters], RemainingRecipeIDs) :-applyFilterCheck(ParamName, Value, RecipeIDsIn, RecipeIDsOut),recipesFiltered(RecipeIDsOut, Filters, RemainingRecipeIDs).
+
+recipesFiltered(RecipeIDsIn, [ParamName = Value | Filters], RecipeIDsFiltered) :-
+    applyFilter(ParamName, Value, RecipeIDsIn, RecipeIDsOut),
+    recipesFiltered(RecipeIDsOut, Filters, RecipeIDsFiltered).
 
 
 /**
@@ -219,6 +228,8 @@ applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- fi
 % Instruction: Add a clause for 
 %		applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
+applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID, (member(RecipeID, RecipeIDsIn), hasIngredient(RecipeID, Ingredient)), RecipeIDsOut).
+
 
 %%% 
 % Apply filter that excludes recipes that use a specific ingredient.
@@ -238,6 +249,7 @@ applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- fi
 % Instruction: Add a clause for 
 %		applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut)
 
+applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-findall(RecipeID, (member(RecipeID, RecipeIDsIn), hasIngredientType(RecipeID, IngredientType)), RecipeIDsOut).
 
 %%% 
 % Apply filter that excludes recipes that use a specific ingredient type.
