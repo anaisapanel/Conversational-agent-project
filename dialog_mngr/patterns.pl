@@ -281,6 +281,8 @@ pattern([a50recipeSelect,[agent,secifyGoal],[user,recipeRequest],[agent,recipeCh
 % 	Add a pattern with pattern ID b12 here where the user expression is not recognized 
 %	and the agent responds with a paraphraseRequest to the a fallback intent received.
 
+pattern([b12,[agent,paraphraseRequest],[user,fallbackIntent],[agent,paraphraseRequest]]).
+
 
 % Pattern B1.3: Out of context dialog move
 % Example:
@@ -292,7 +294,7 @@ pattern([a50recipeSelect,[agent,secifyGoal],[user,recipeRequest],[agent,recipeCh
 %	an out of context Intent and the agent responds with a contextMismatch(Intent) to
 %	this intent.
 
-
+pattern([b13,[user,_],[agent,contextMismatch]]).
 
 % Looks like user has repeated themselves b14.
 
@@ -306,7 +308,7 @@ pattern([a50recipeSelect,[agent,secifyGoal],[user,recipeRequest],[agent,recipeCh
 % 	Add a pattern with pattern ID b42 here where the users expresses appreciation first
 %	and the agent let's the user know it received this appreciation well.
 
-
+pattern([b42,[user,appreciation],[agent,appreciationReceipt]]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Conversation Management Patterns (Moore Ch7)           			%%%
@@ -349,6 +351,7 @@ pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :
 % Instruction:
 % 	Add a pattern with pattern ID c30 here where the user requests more information
 %	about how the agent can assist and the agent provides an informative response.
+pattern([c30,[user,checkCapability],[agent,describeCapability]]).
 
 
 %%% C4 Patterns: Closing
