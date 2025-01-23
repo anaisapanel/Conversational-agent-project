@@ -80,7 +80,12 @@ slotFill(dummyP, dummyI).
 %	feature request; make sure the context is changed by inserting the a50recipeSelect 
 %	pattern again into the session.
 
-%pattern(a21featureRequest, [user,request,feature],[agent,processFeatureRequest,selection]
+pattern([a21featureRequest,
+    [agent, specifyGoal],             % Agent asks about recipe preferences.
+    [user, featureRequest],           % User specifies a feature (e.g., "with pasta").
+    [agent, ackFilter],               % Agent acknowledges the filter.
+    [agent, featureInquiry]           % Agent asks if the user wants to add another feature.
+]).
 
 % Variant where user requests a feature while already checking a recipe.
 % Example:
@@ -91,6 +96,12 @@ slotFill(dummyP, dummyI).
 %	feature request; make sure the context is changed by inserting the a50recipeSelect 
 %	pattern again into the session.
 
+pattern([a21featureRequest,
+    [agent, specifyGoal],             % Agent asks about recipe preferences.
+    [user, featureRequest],           % User specifies a feature.
+    [agent, noRecipesLeft],           % Agent informs no recipes match the filters.
+    [agent, insert(a50recipeSelect)]  % Agent resets the session to recipe selection.
+]).
 
 % Variant where user requests a feature while still in the recipe selection context.
 % Example:
@@ -100,6 +111,12 @@ slotFill(dummyP, dummyI).
 %	Add a pattern with pattern ID a21featureRequest here where the user makes a
 %	feature request.
 
+pattern([a21featureRequest,
+    [agent, specifyGoal],             % Agent asks what recipe the user would like.
+    [user, featureRequest],           % User provides a specific feature (e.g., "with pasta").
+    [agent, ackFilter],               % Agent acknowledges the feature applied.
+    [agent, featureInquiry]           % Agent asks if the user wants to add another feature.
+]).
 
 % Variant where user requests a feature while still in the recipe selection context.
 % Example:
@@ -109,7 +126,11 @@ slotFill(dummyP, dummyI).
 %	Add a pattern with pattern ID a21featureRequest here where the user makes a
 %	feature request.
 
-
+pattern([a21featureRequest,
+    [agent, specifyGoal],             % Agent asks what recipe the user would like.
+    [user, featureRequest],           % User provides a specific feature (e.g., "with pasta").
+    [agent, noRecipesLeft]            % Agent informs the user that no recipes match the filters.
+]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Pattern: a21noMoreFilters								%%%
