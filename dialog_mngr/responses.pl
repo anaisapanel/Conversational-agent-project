@@ -163,7 +163,7 @@ text(recommend,"What about trying {Recipe}?").
 
 text(recipeCheck, Txt) :-
     currentRecipe(RecipeID),
-    recipe(RecipeID, RecipeName, _),
+    recipe(RecipeID, RecipeName, _,_),
     string_concat("Would you like to cook ", RecipeName, Txt1),
     string_concat(Txt1, "? Let me know!", Txt).
 

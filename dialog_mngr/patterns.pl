@@ -142,6 +142,14 @@ pattern([a21featureRequest,
 %	A: OK. Here is a list of recipes that you can choose from.
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
+pattern([a21noMoreFilters,
+    [user, disconfirm],
+    [agent, pictureGranted]
+]) :-
+    recipesFiltered(Recipes),
+    length(Recipes, N),
+    N =< 100,
+    [agent, update(['show'='true'])].
 
 
 % Variant for when there are more than 100 recipes left.
@@ -152,14 +160,6 @@ pattern([a21featureRequest,
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
 
-pattern([a21noMoreFilters,
-    [user, disconfirm],
-    [agent, pictureGranted]
-]) :-
-    recipesFiltered(Recipes),
-    length(Recipes, N),
-    N =< 100,
-    [agent, update(['show'='true'])].
 
 pattern([a21noMoreFilters,
     [user, disconfirm],
@@ -366,6 +366,12 @@ pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :
 % 	pattern c10 to simplify things from an agenda management perspective.
 
 
+pattern([c11, 
+    [agent, greeting],            
+    [agent, selfIdentification],   
+    [user, greeting]               
+]).
+
 %%% C3 Patterns: Capabilities
 % Pattern C3.0: General Capability Check
 % Example:
@@ -385,6 +391,7 @@ pattern([c30,[user,checkCapability],[agent,describeCapability]]).
 % Instruction:
 % 	Add a pattern here where the agent initiates (i.e. starts) saying goodbye and then 
 %	the user says goodbye.
+pattern([c43, [agent, farewell], [user, farewell]]).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
