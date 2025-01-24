@@ -1,10 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
+<html>
+	<head>
+        <meta charset="utf-8"/>
+
+        <title>Project Conversational Agents - Recipe Overview 2</title>
+
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="static/css/bootstrap.min.css">
+
+        <style>
+            /* Background styling */
+            .bg-image {
+                width: 100%;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: -1;
+                object-fit: cover;
+                filter: brightness(70%);
+            }
+
+            h2, p {
+                color: #ffffff;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            }
+
+            /* Recipe card styling */
+            .recipe-card {
+                max-width: 18rem;
+                margin: 1rem;
+                border-radius: 10px;
+                box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+                transition: transform 0.3s, box-shadow 0.3s;
+            }
+
+            .recipe-card:hover {
+                transform: scale(1.05);
+                box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .recipe-card img {
+                border-top-left-radius: 10px;
+                border-top-right-radius: 10px;
+                object-fit: cover;
+                height: 10rem;
+            }
+
+            .recipe-title {
+                font-size: 1.2rem;
+                font-weight: bold;
+            }
+
+            @media (max-width: 768px) {
+                .recipe-card {
+                    max-width: 14rem;
+                }
+
+                .recipe-card img {
+                    height: 8rem;
+                }
+            }
+        </style>
+	</head>
+	<body>
+        <div id="main">
+            <!-- Main Content Section -->
+            <main class="container">
+                <!-- Background Image -->
+                <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background Image">
+                <br>
+
+                <!-- Page Title -->
+                <center>
+                    <h2>Here are some recipes for you!</h2>
+                    <p>Select a recipe to see more details.</p>
+                </center>
+                <br>
+
+                <!-- Recipe Cards Section -->
+                <div class="row justify-content-center" id="recipeContainer">
+                    <!-- Recipe cards will be dynamically added here -->
+                </div>
+            </main>
+		</div>
+
+        <!-- JavaScript Section -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const socket = io(); // Initialize the socket connection
+    
+            // Dynamically update recipe cards
+            socket.on("recipes", (recipes) => {
+                const recipeContainer = document.querySelector("#recipeContainer");
+    
+                // Error handling for missing container
+                if (!recipeContainer) {
+                    console.error("Recipe container not found!");
+                    return;
+                }
+    
+                recipeContainer.innerHTML = ""; // Clear existing recipes
+    
+                // Error handling for invalid data
+                if (!Array.isArray(recipes)) {
+                    console.error("Invalid recipes data received:", recipes);
+                    return;
+                }
+    
+                recipes.forEach((recipe) => {
+                    // Default values for missing data
+                    const image = recipe.image || "static/images/default-recipe.jpg";
+                    const title = recipe.title || "Untitled Recipe";
+                    const description = recipe.description || "No description available.";
+    
+                    // Create and populate the recipe card
+                    const card = document.createElement("div");
+                    card.className = "col-md-4 col-sm-6 recipe-card"; // Bootstrap grid classes
+                    card.innerHTML = `
+                        <div class="card">
+                            <img src="${image}" class="card-img-top" alt="Image of ${title}">
+                            <div class="card-body">
+                                <h5 class="recipe-title">${title}</h5>
+                                <p class="card-text">${description}</p>
+                            </div>
+                        </div>
+                    `;
+                    recipeContainer.appendChild(card); // Append card to container
+                });
+    
+                console.log("Recipes successfully updated:", recipes); // Debug log
+            });
+        });
+    </script>
+
+	</body>
 </html>
