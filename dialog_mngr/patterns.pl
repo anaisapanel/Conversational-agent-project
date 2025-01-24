@@ -346,7 +346,7 @@ pattern([b42,[user,appreciation],[agent,appreciationReceipt]]).
 % 	Add a pattern with pattern ID c10 here where the agent initiates (i.e.
 %	starts) greeting and then the user is expected to greet.
 
-pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :- not(agentName('')).
+pattern([c10, [agent, greeting],[user, greeting]]) :- agentName('').
 
 
 % Pattern C1.1: Opening Self-Identification (Agent)
@@ -366,11 +366,10 @@ pattern([c10, [agent, greeting],[agent,selfIdentification], [user, greeting]]) :
 % 	pattern c10 to simplify things from an agenda management perspective.
 
 
-pattern([c11, 
+pattern([c10, 
     [agent, greeting],            
     [agent, selfIdentification],   
-    [user, greeting]               
-]).
+    [user, greeting]]) :- not(agentName('')).
 
 %%% C3 Patterns: Capabilities
 % Pattern C3.0: General Capability Check

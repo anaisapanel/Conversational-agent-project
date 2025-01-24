@@ -69,26 +69,29 @@ text_generator(Intent, SelectedText) :-
 
 % Intent: appreciationReceipt
 
-text(appreciationReceip, "You are welcome!").
+text(appreciationReceipt, "You are welcome!").
 % Intent: contextMismatch(Intent)
 text(contextMismatch,"I am sorry, I am not sure what that means. Would you like to please clarify it?").
 
 % Intent: describeCapability
 
-text(describeCapability,"I can help you with finding recipies, adjusting to your preferences of diet and guiding you through the cooking process.").
+text(describeCapability,"I can help you with finding recipes, adjusting to your preferences of diet and guiding you through the cooking process.").
 % Intent: farewell
 
 text(farewell, "I'm glad you liked the recipe. Have a wonderful time cooking!").
 
 % Intent: greeting
 text(greeting, "Hey there!").
-
+text(greeting, "Good day!").
+text(greeting, "Hello there!").
 
 % Intent: paraphraseRequest
 text(paraphraseRequest, "Would you please rephrase this?").
 
 % Intent: selfIdentification (for self-identification of the agent)
-text(selfIdentification, "My name is Cookpal.").
+text(selfIdentification, Txt) :-
+    agentName(Name), 
+    string_concat("My name is ", Name, Txt).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
