@@ -57,40 +57,5 @@
                 <p class="lead mb-0 bg-light text-center" style="min-height:0rem" id="transcript"></p>
             </footer>
         </div>
-		
-	<script>
-            // JavaScript Section
-            document.addEventListener("DOMContentLoaded", () => {
-                const socket = io(); // Initialize the socket connection
-
-                // Recipe Counter: Dynamically updates the recipe count when the server sends data
-                socket.on("recipeCount", (count) => {
-                    document.querySelector("#recipecounter").innerText = count;
-                });
-
-                // Add Filters Dynamically: Listens for 'filters' event and dynamically displays filters
-                socket.on("filters", (filterString) => {
-                    const filterDeck = document.querySelector("#addFiltersHere");
-                    filterDeck.innerHTML = ""; // Clear existing filters
-
-                    const filters = filterString.split(",");
-
-                    filters.forEach((filter) => {
-                        const filterTemplate = document.querySelector("#filterCardTemplate").content.cloneNode(true);
-                        filterTemplate.querySelector("#filterText").innerText = filter.trim();
-                        filterDeck.appendChild(filterTemplate);
-                    });
-                });
-
-                // Microphone Interaction: Simulates microphone activation and toggles the icon
-                document.querySelector("#mic").addEventListener("click", () => {
-                    const micImage = document.querySelector("#micimg");
-                    micImage.src = "static/images/mic_on.png";
-                    setTimeout(() => {
-                        micImage.src = "static/images/mic_out.png";
-                    }, 3000);
-                });
-            });
-        </script>
     </body>
 </html>
