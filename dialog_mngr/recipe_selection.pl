@@ -90,15 +90,8 @@ ingredientsMeetDiet([Ingredient | Rest], Restriction) :-typeIngredient(Ingredien
 
 
 %predicate for diet/2
-diet('vegan', [no_meat, no_dairy]).
-diet('gluten_free', [no_gluten]).
-diet('vegetarian', [no_meat]).
-diet('halal',[complies_with_halal]).
-diet('pescatarian',[no_meat_just_fish]).
-diet('keto',[low_card,high_fat]).
-diet('lactose_free',[no_diary]).
-diet('nut_free',[no_nuts]).
-diet('spicy',[contains_spice]).
+diet(RecipeID, DietaryRestriction) :- recipeIngredients(RecipeID, Ingredients), ingredientsMeetDiet(Ingredients, DietaryRestriction).
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -215,7 +208,8 @@ applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- fi
 % Instruction: Add a clause for 
 %		applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID, (member(RecipeID, RecipeIDsIn),recipe(RecipeID, Ingredients, _,_),ingredientsMeetDiet(Ingredients, Restriction)),RecipeIDsOut).
+
+applyFilter('dietaryrestriction', Value, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID, (member(RecipeID, RecipeIDsIn), diet(RecipeID, Value)), RecipeIDsOut).
 
 %%% 
 % Apply filter that excludes recipes that have a dietary restriction.
@@ -284,6 +278,7 @@ applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :- findall(Reci
 %		applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
 applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID, (member(RecipeID,RecipeIDsIn), recipe(RecipeID,Ingredients,_,_),\+member(Ingredient,Ingredients)),RecipeIDsOut).
+
 %%%
 % Apply filter checking that a recipe uses an ingredient type.
 %
@@ -335,6 +330,7 @@ applyFilter('nrOfIngredients', Value, RecipeIDsIn, RecipeIDsOut):- findall(Recip
 %		applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut)
 
 applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID,(member(RecipeID,RecipeIDsIn),recipe(RecipeID,_, Steps, _), length(Steps, Count), Count<=Value),RecipeIDsOut). 
+
 %%% 
 % Apply filter to filter recipes on maximum duration.
 %
