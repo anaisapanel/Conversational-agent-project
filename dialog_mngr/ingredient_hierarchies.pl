@@ -325,6 +325,96 @@ typeIngredient('steak', 'non-vegan').
 typeIngredient('nduja', 'non-vegan').
 
 
+%gluten
+typeIngredient('barley squashes', 'gluten').
+typeIngredient('beer', 'gluten').
+typeIngredient('lager', 'gluten').
+typeIngredient('stout', 'gluten').
+typeIngredient('stout', 'gluten').
+typeIngredient('barley', 'gluten').
+typeIngredient('couscous', 'gluten').
+typeIngredient('bulgar wheat', 'gluten').
+typeIngredient('dinkel', 'gluten').
+typeIngredient('einkorn', 'gluten').
+typeIngredient('emmer wheat', 'gluten').
+typeIngredient('farro', 'gluten').
+typeIngredient('freekeh', 'gluten').
+typeIngredient('khorasan wheat', 'gluten').
+typeIngredient('pearl barley', 'gluten').
+typeIngredient('rye', 'gluten').
+typeIngredient('semolina', 'gluten').
+typeIngredient('spelt', 'gluten').
+typeIngredient('triticale', 'gluten').
+typeIngredient('wheat', 'gluten').
+typeIngredient('wheat flour', 'gluten').
+typeIngredient('rye flour', 'gluten').
+typeIngredient('barley flour', 'gluten').
+typeIngredient('plain flour', 'gluten').
+typeIngredient('self raising flour', 'gluten').
+typeIngredient('flour', 'gluten').
+typeIngredient('oats', 'gluten').
+typeIngredient('oat milk', 'gluten').
+typeIngredient('biscuits', 'gluten').
+typeIngredient('bread', 'gluten').
+typeIngredient('cake', 'gluten').
+typeIngredient('chapattis', 'gluten').
+typeIngredient('crackers', 'gluten').
+typeIngredient('muffins', 'gluten').
+typeIngredient('pastry', 'gluten').
+typeIngredient('pizza', 'gluten').
+typeIngredient('muesli', 'gluten').
+typeIngredient('pasta', 'gluten').
+typeIngredient('noodles', 'gluten').
+typeIngredient('batter', 'gluten').
+typeIngredient('soy sauce', 'gluten').
+typeIngredient('liquorice', 'gluten').
+typeIngredient('bread crumbs', 'gluten').
+
+
+%lactose 
+typeIngredient('milk', 'lactose').
+typeIngredient('cheese', 'lactose').
+typeIngredient('cream', 'lactose').
+typeIngredient('butter', 'lactose').
+typeIngredient('yogurt', 'lactose').
+typeIngredient('ghee', 'lactose').
+typeIngredient('whey', 'lactose').
+typeIngredient('ice cream', 'lactose').
+typeIngredient('condensed milk', 'lactose').
+typeIngredient('milk powder', 'lactose').
+typeIngredient('chocolate', 'lactose').
+typeIngredient('custard', 'lactose').
+typeIngredient('pudding', 'lactose').
+typeIngredient('milkshakes', 'lactose').
+
+%spicy 
+typeIngredient('chili pepper', 'spicy').
+typeIngredient('red chili', 'spicy').
+typeIngredient('green chili', 'spicy').
+typeIngredient('habanero', 'spicy').
+typeIngredient('jalapeno', 'spicy').
+typeIngredient('cayenne pepper', 'spicy').
+typeIngredient('paprika', 'spicy').
+typeIngredient('black pepper', 'spicy').
+typeIngredient('white pepper', 'spicy').
+typeIngredient('sichuan pepper', 'spicy').
+typeIngredient('bird’s eye chili', 'spicy').
+typeIngredient('serrano chili', 'spicy').
+typeIngredient('thai chili', 'spicy').
+typeIngredient('chipotle', 'spicy').
+typeIngredient('ghost pepper', 'spicy').
+typeIngredient('carolina reaper', 'spicy').
+typeIngredient('peri-peri', 'spicy').
+typeIngredient('tabasco sauce', 'spicy').
+typeIngredient('hot sauce', 'spicy').
+typeIngredient('sriracha', 'spicy').
+typeIngredient('wasabi', 'spicy').
+typeIngredient('horseradish', 'spicy').
+typeIngredient('mustard', 'spicy').
+typeIngredient('ginger', 'spicy').
+
+
+
 %%%
 % Add logic to conclude that if an ingredient is not non-vegetarian, it is vegetarian, etc.  
 %
@@ -333,8 +423,21 @@ typeIngredient('nduja', 'non-vegan').
 % Instruction: Add several rules to conclude that an ingredient fits into a diet that is:
 %		pescatarian (no meat), vegetarian, vegan.
 
+typeIngredient(Ingr, 'pescatarian'):- not(typeIngredient(Ingr, 'meat')), !. 
+typeIngredient(Ingr, 'pescatarian'):- typeIngredient(Ingr, 'non-vegetarian'), !. 
+typeIngredient(Ingr, 'vegan'):- not(typeIngredient(Ingr, 'non-vegan')), !.
+typeIngredient(Ingr, 'vegetarian') :- not(typeIngredient(Ingr, 'non-vegetarian')), !.
 
 
+
+typeIngredient(Ingredient, 'gluten-free') :-
+	not(typeIngredient(Ingredient, 'gluten')), !.
+
+typeIngredient(Ingredient, 'lactose-free') :- mnot(typeIngredient(Ingredient, 'dairy')), !.
+
+ typeIngredient(Ingredient, 'non-spicy') :- not(typeIngredient(Ingredient, 'spicy')), !.
+
+ 
 /**
  * hasIngredient(?RecipeID:atom, ?Ingr:atom)
  *
@@ -348,7 +451,7 @@ typeIngredient('nduja', 'non-vegan').
 % Instruction: Add two rules to verify that a recipe uses an ingredient (type). One rule
 %		for checking a plain ingredient, a second for checking an ingredient type.
 
-
+hasIgnredient(RecipeID,IgnrType) :- recipe(RecipeID, Ingredients,_,_),member(Ingr,Ingredients), typeIngredient(Ingr,IngrType).
 
 % Identify all filters that conflict with the (newly requested) Params. 
 conflicts([], _, []).
@@ -356,6 +459,8 @@ conflicts([ Param1 = Value1 | Params ], Filters, Conflicts) :-
 	conflicts(Param1, Value1, Filters, Conflicts1),
 	conflicts(Params, Filters, Conflicts2),
 	union(Conflicts1, Conflicts2, Conflicts).
+
+
 
 % Identify conflicts between (new) request (ParamName = Value) and filters (that are 
 % already in place).
@@ -367,6 +472,8 @@ conflicts(Param1, Value1, [ Param2 = Value2 | Filters ], [ Param2 = Value2 | Con
 conflicts(Param1, Value1, [ Param2 = Value2 | Filters ], Conflicts) :-
 	not(conflict(Param1 = Value1, Param2 = Value2)),
 	conflicts(Param1, Value1, Filters, Conflicts).
+
+
 
 % Define all possible conflicts
 conflict(ingredient = Value, excludeingredient = Value).
