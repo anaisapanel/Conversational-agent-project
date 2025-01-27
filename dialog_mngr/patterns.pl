@@ -80,12 +80,15 @@ slotFill(dummyP, dummyI).
 %	feature request; make sure the context is changed by inserting the a50recipeSelect 
 %	pattern again into the session.
 
+
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks about recipe preferences.
     [user, featureRequest],           % User specifies a feature (e.g., "with pasta").
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
     [agent, ackFilter],               % Agent acknowledges the filter.
-    [agent, featureInquiry]           % Agent asks if the user wants to add another feature.
-]).
+    [agent, insert(a50recipeSelect)]  % Agent resets the context to recipe selection.
+]) :-
+    currentTopLevel(a50recipeConfirm).
 
 % Variant where user requests a feature while already checking a recipe.
 % Example:
@@ -96,12 +99,18 @@ pattern([a21featureRequest,
 %	feature request; make sure the context is changed by inserting the a50recipeSelect 
 %	pattern again into the session.
 
+
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks about recipe preferences.
     [user, featureRequest],           % User specifies a feature.
-    [agent, noRecipesLeft],           % Agent informs no recipes match the filters.
-    [agent, insert(a50recipeSelect)]  % Agent resets the session to recipe selection.
-]).
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
+    [agent, noRecipesLeft],           % Agent informs that no recipes match the filters.
+    [agent, featureRemovalRequest],   % Agent optionally requests the user to remove a filter.
+    [agent, insert(a50recipeSelect)]  % Agent resets the context to recipe selection.
+]) :-
+    currentTopLevel(a50recipeConfirm), % This pattern applies only if the current context is a50recipeConfirm.
+    recipesFiltered([]).               % This applies only when no recipes match the filters.
+
 
 % Variant where user requests a feature while still in the recipe selection context.
 % Example:
@@ -113,10 +122,15 @@ pattern([a21featureRequest,
 
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks what recipe the user would like.
-    [user, featureRequest],           % User provides a specific feature (e.g., "with pasta").
-    [agent, ackFilter],               % Agent acknowledges the feature applied.
+    [user, featureRequest],           % User specifies a feature.
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
+    [agent, ackFilter],               % Agent acknowledges the filter.
     [agent, featureInquiry]           % Agent asks if the user wants to add another feature.
-]).
+]) :-
+    currentTopLevel(a50recipeSelect),
+    recipesFiltered(Recipes),
+    Recipes \= [].     
+
 
 % Variant where user requests a feature while still in the recipe selection context.
 % Example:
@@ -126,11 +140,16 @@ pattern([a21featureRequest,
 %	Add a pattern with pattern ID a21featureRequest here where the user makes a
 %	feature request.
 
+
+
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks what recipe the user would like.
-    [user, featureRequest],           % User provides a specific feature (e.g., "with pasta").
+    [user, featureRequest],           % User specifies a feature.
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
     [agent, noRecipesLeft]            % Agent informs the user that no recipes match the filters.
-]).
+]) :-
+    currentTopLevel(a50recipeSelect),
+    recipesFiltered([]).   
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Pattern: a21noMoreFilters								%%%
