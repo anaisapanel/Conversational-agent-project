@@ -156,9 +156,10 @@ text(recipeChoiceReceipt, Txt):- currentRecipe(Recipe), string_concat(Recipe, "i
 
 % Intent: recommend (a recipe)
 
-text(recommend,"What about this dish?").
-
-
+text(recommend, Txt) :-
+    currentRecipe(RecipeID),                
+    recipeName(RecipeID, RecipeName),
+    string_concat("What about ", RecipeName, Txt).
 
 % Intent: recipeCheck
 
