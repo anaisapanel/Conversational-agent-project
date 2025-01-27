@@ -398,7 +398,7 @@ typeIngredient('paprika', 'spicy').
 typeIngredient('black pepper', 'spicy').
 typeIngredient('white pepper', 'spicy').
 typeIngredient('sichuan pepper', 'spicy').
-typeIngredient('bird’s eye chili', 'spicy').
+typeIngredient("bird's eye chili", 'spicy').
 typeIngredient('serrano chili', 'spicy').
 typeIngredient('thai chili', 'spicy').
 typeIngredient('chipotle', 'spicy').
@@ -433,7 +433,7 @@ typeIngredient(Ingr, 'vegetarian') :- not(typeIngredient(Ingr, 'non-vegetarian')
 typeIngredient(Ingredient, 'gluten-free') :-
 	not(typeIngredient(Ingredient, 'gluten')), !.
 
-typeIngredient(Ingredient, 'lactose-free') :- mnot(typeIngredient(Ingredient, 'dairy')), !.
+typeIngredient(Ingredient, 'lactose-free') :- not(typeIngredient(Ingredient, 'dairy')), !.
 
  typeIngredient(Ingredient, 'non-spicy') :- not(typeIngredient(Ingredient, 'spicy')), !.
 
