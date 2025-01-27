@@ -80,12 +80,15 @@ slotFill(dummyP, dummyI).
 %	feature request; make sure the context is changed by inserting the a50recipeSelect 
 %	pattern again into the session.
 
+
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks about recipe preferences.
     [user, featureRequest],           % User specifies a feature (e.g., "with pasta").
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
     [agent, ackFilter],               % Agent acknowledges the filter.
-    [agent, featureInquiry]           % Agent asks if the user wants to add another feature.
-]).
+    [agent, insert(a50recipeSelect)]  % Agent resets the context to recipe selection.
+]) :-
+    currentTopLevel(a50recipeConfirm).
 
 % Variant where user requests a feature while already checking a recipe.
 % Example:
@@ -93,15 +96,21 @@ pattern([a21featureRequest,
 %	A: There are no recipes left. Please remove a feature.
 % Instruction:
 %	Add a pattern with pattern ID a21featureRequest here where the user makes a
-%	feature request; make sure the context is changed by inserting the a50recipeSelect 
+%	feature request; make sure the context is changed by inserting the a50recipeSelect
 %	pattern again into the session.
+
 
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks about recipe preferences.
     [user, featureRequest],           % User specifies a feature.
-    [agent, noRecipesLeft],           % Agent informs no recipes match the filters.
-    [agent, insert(a50recipeSelect)]  % Agent resets the session to recipe selection.
-]).
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
+    [agent, noRecipesLeft],           % Agent informs that no recipes match the filters.
+    [agent, featureRemovalRequest],   % Agent optionally requests the user to remove a filter.
+    [agent, insert(a50recipeSelect)]  % Agent resets the context to recipe selection.
+]) :-
+    currentTopLevel(a50recipeConfirm), % This pattern applies only if the current context is a50recipeConfirm.
+    recipesFiltered([]).               % This applies only when no recipes match the filters.
+
 
 % Variant where user requests a feature while still in the recipe selection context.
 % Example:
@@ -113,10 +122,15 @@ pattern([a21featureRequest,
 
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks what recipe the user would like.
-    [user, featureRequest],           % User provides a specific feature (e.g., "with pasta").
-    [agent, ackFilter],               % Agent acknowledges the feature applied.
+    [user, featureRequest],           % User specifies a feature.
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
+    [agent, ackFilter],               % Agent acknowledges the filter.
     [agent, featureInquiry]           % Agent asks if the user wants to add another feature.
-]).
+]) :-
+    currentTopLevel(a50recipeSelect),
+    recipesFiltered(Recipes),
+    Recipes \= [].
+
 
 % Variant where user requests a feature while still in the recipe selection context.
 % Example:
@@ -126,11 +140,16 @@ pattern([a21featureRequest,
 %	Add a pattern with pattern ID a21featureRequest here where the user makes a
 %	feature request.
 
+
+
 pattern([a21featureRequest,
     [agent, specifyGoal],             % Agent asks what recipe the user would like.
-    [user, featureRequest],           % User provides a specific feature (e.g., "with pasta").
+    [user, featureRequest],           % User specifies a feature.
+    [agent, removeConflicts(Params)], % Agent removes conflicting filters.
     [agent, noRecipesLeft]            % Agent informs the user that no recipes match the filters.
-]).
+]) :-
+    currentTopLevel(a50recipeSelect),
+    recipesFiltered([]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Pattern: a21noMoreFilters								%%%
@@ -138,7 +157,7 @@ pattern([a21featureRequest,
 % Pattern a21noMoreFilters: user indicates they do not want to add more feature requests.
 % Variant for when there are 100 or fewer recipes left.
 % Example:
-% 	U: I don't want to add anything else.
+% 	U: I don't want to add anything else.
 %	A: OK. Here is a list of recipes that you can choose from.
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
@@ -154,8 +173,8 @@ pattern([a21noMoreFilters,
 
 % Variant for when there are more than 100 recipes left.
 % Example:
-% 	U: I don't want to add anything else.
-% 	A: Sorry, there are still too many recipes left to show them all. 
+% 	U: I don't want to add anything else.
+% 	A: Sorry, there are still too many recipes left to show them all.
 %		Please add more preferences.
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
@@ -243,13 +262,13 @@ pattern([a21removeKeyFromMemory,
 % Instruction:
 %	Add three variants for the recipe confirmation pattern a50recipeConfirm.
 % Two variants where user confirms they like the recipe by either a confirmation or
-% appreciation intent. 
+% appreciation intent.
 
 
 pattern([a50recipeConfirm,
-    [agent, recipeCheck],             
-    [user, confirm],                  
-    [agent, farewell]                 
+    [agent, recipeCheck],
+    [user, confirm],
+    [agent, farewell]
 ]).
 
 % Variant where user disconfirms, i.e. expresses they do not like the recipe. The
@@ -257,9 +276,9 @@ pattern([a50recipeConfirm,
 
 
 pattern([a50recipeConfirm,
-    [agent, recipeCheck],             
-    [user, disconfirm],               
-    [agent, insert(a50recipeSelect)]  
+    [agent, recipeCheck],
+    [user, disconfirm],
+    [agent, insert(a50recipeSelect)]
 ]).
 
 % Pattern a50recipeSelect: user asks for a recipe.
@@ -270,9 +289,9 @@ pattern([a50recipeConfirm,
 %	A: What about ___*.
 % Instruction:
 %	Add a pattern with pattern ID a50recipeSelect here where the agent asks the user
-%	for input on what recipe to select and the user just asks for a recommendation.  
+%	for input on what recipe to select and the user just asks for a recommendation.
 
-pattern([a50recipeSelect, 
+pattern([a50recipeSelect,
     [agent, specifyGoal],         % Agent asks the user for preferences.
     [user, requestRecommendation], % User requests a random recipe.
     [agent, recommend],            % Agent recommends a random recipe.
@@ -289,7 +308,7 @@ pattern([a50recipeSelect,
 %	Add a pattern with pattern ID a50recipeSelect here where the agent asks the user
 %	for input on what recipe to select and the user asks for a specific recipe by name.
 
-%pattern([a50recipeSelect,[agent,specifyGoal],[user,recipeRequest],[agent,recipeChoiceReceipt],[agent,insert(a50recipeConfirm)]]). 
+pattern([a50recipeSelect,[agent,secifyGoal],[user,recipeRequest],[agent,recipeChoiceReceipt],[agent,insert(a50recipeConfirm)]]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Sequence Management Patterns (Moore Ch6)               %%%
@@ -301,7 +320,7 @@ pattern([a50recipeSelect,
 %	U: Have you read the Hobbit?
 %	A: What do you mean?
 % Instruction:
-% 	Add a pattern with pattern ID b12 here where the user expression is not recognized 
+% 	Add a pattern with pattern ID b12 here where the user expression is not recognized
 %	and the agent responds with a paraphraseRequest to the a fallback intent received.
 
 pattern([b12,[agent,paraphraseRequest],[user,fallbackIntent],[agent,paraphraseRequest]]).
@@ -346,7 +365,7 @@ pattern([b42,[user,appreciation],[agent,appreciationReceipt]]).
 % 	Add a pattern with pattern ID c10 here where the agent initiates (i.e.
 %	starts) greeting and then the user is expected to greet.
 
-pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
+pattern([c10, [agent, greeting],[user, greeting]]) :- agentName('').
 
 
 % Pattern C1.1: Opening Self-Identification (Agent)
@@ -358,19 +377,18 @@ pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
 %	A: My name is ...
 %	U: Hi!
 % Instruction:
-% 	Introduce an intent 'selfIdentification' for the second dialog move of the agent 
+% 	Introduce an intent 'selfIdentification' for the second dialog move of the agent
 %	and add a pattern with pattern id c10 where the agent initiates a greeting, then
 %	self-identifies, and then expects the user to greet.
 %
-% NB: We deviate here from Moore and Arar's taxonomy of pattern codes and also label this 
+% NB: We deviate here from Moore and Arar's taxonomy of pattern codes and also label this
 % 	pattern c10 to simplify things from an agenda management perspective.
 
 
-pattern([c10, 
-    [agent, greeting],            
-    [agent, selfIdentification],   
-    [user, greeting]               
-]) :- not(agentName('')).
+pattern([c10,
+    [agent, greeting],
+    [agent, selfIdentification],
+    [user, greeting]]) :- not(agentName('')).
 
 %%% C3 Patterns: Capabilities
 % Pattern C3.0: General Capability Check
@@ -389,7 +407,7 @@ pattern([c30,[user,checkCapability],[agent,describeCapability]]).
 %	A: goodbye.
 %	U: bye.
 % Instruction:
-% 	Add a pattern here where the agent initiates (i.e. starts) saying goodbye and then 
+% 	Add a pattern here where the agent initiates (i.e. starts) saying goodbye and then
 %	the user says goodbye.
 pattern([c43, [agent, farewell], [user, farewell]]).
 
