@@ -14,11 +14,7 @@
 % Project Assignment: Capability 2: Request a Recommendation
 %
 % Instruction: Add a definition for currentRecipe/1 here.
-
-currentRecipe(RecipeID) :-
-    memory([currentRecipe=RecipeID]).
-
-recipe(RecipeID, IngredientList, StepList, Servings).
+currentRecipe(RecipeID) :- memoryKeyValue('recipe', RecipeName), recipeName(RecipeID, RecipeName).
 
 /**
  * ingredients(+RecipeID:atom, -IngredientList:list)
@@ -35,13 +31,11 @@ recipe(RecipeID, IngredientList, StepList, Servings).
 %
 % Instruction: Add a definition for ingredients/2 here.
 
-ingredients(RecipeID, IngredientList):- recipe(RecipeID, IngredientList, _,_).
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
 % Instruction: Add a definition for nrOfIngredients(RecipeID, N) here.
 
-nrOfIngredients(RecipeID, N):- recipe(RecipeID, Ingredients,_,_),length(Ingredients,N).
 
 /**
  * steps(+RecipeID:atom, -StepList:list)
@@ -54,13 +48,11 @@ nrOfIngredients(RecipeID, N):- recipe(RecipeID, Ingredients,_,_),length(Ingredie
 %
 % Instruction: Add a definition for steps/2 here.
 
-steps(RecipeID, StepList):-recipe(RecipeID,_,StepList,_).
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps
 %
 % Instruction: Add a definition for nrOfSteps(RecipeID, N) here.
 
-nrOfSteps(RecipeID,N):-steps(RecipeID, StepList),length(StepList,N).
 
 /**
  * recipeIDs(-RecipeIDs:list)
@@ -73,26 +65,6 @@ nrOfSteps(RecipeID,N):-steps(RecipeID, StepList),length(StepList,N).
 %
 % Instruction: Add a definition for recipeIDs/1 here.
 
-recipeIDs(RecipeIDs):-findall(RecipeID, recipe(RecipeID,_,_,_),RecipeIDs).
-
-
-
-%predicates for hasIngredient
-hasIngredient(RecipeID, Ingredient) :- recipe(RecipeID, Ingredients, _,_),member(Ingredient, Ingredients).
-
-
-%predicate for hasIngredientType
-hasIngredientType(RecipeID, IngredientType) :- recipe(RecipeID, Ingredients, _,_),typeIngredient(Ingredient, IngredientType),member(Ingredient, Ingredients).
-
-%predidicate fo ingredientMeetDiet
-ingredientsMeetDiet([], _).
-ingredientsMeetDiet([Ingredient | Rest], Restriction) :-typeIngredient(Ingredient, Restriction),ingredientsMeetDiet(Rest, Restriction).
-
-
-%predicate for diet/2
-diet(RecipeID, DietaryRestriction) :-
-    findall(Ingredient, ingredient(RecipeID, Ingredient), IngredientList),
-    ingredientsMeetDiet(IngredientList, DietaryRestriction).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -123,8 +95,11 @@ recipeIDs(RecipeIDs) :- setof(RecipeID, recipeID(RecipeID), RecipeIDs).
 % retrieves all recipes that are filtered with the currently active feature selections 
 % this is done by retrieving all recipes and the memory, filtering the memory by feature selection parameters
 % and then recursively filter all recipes on the filters.
-
-recipesFiltered(RecipeIDs) :-recipeIDs(RecipeIDsAll),filters_from_memory(Filters), recipesFiltered(RecipeIDsAll, Filters, RecipeIDsFiltered),list_to_set(RecipeIDsFiltered, RecipeIDs).
+recipesFiltered(RecipeIDs) :-
+	recipeIDs(RecipeIDsAll),
+	filters_from_memory(Filters),
+	recipesFiltered(RecipeIDsAll, Filters, RecipeIDsFiltered),
+	list_to_set(RecipeIDsFiltered, RecipeIDs).
 
 
 /**
@@ -139,13 +114,6 @@ recipesFiltered(RecipeIDs) :-recipeIDs(RecipeIDsAll),filters_from_memory(Filters
  * @RecipeIDsFiltered
  *		A list of identifiers of recipes that match with all the filters.
 **/
-% Entry point: Applies all active filters to the list of all recipes.
-recipesFiltered(RecipeIDs) :-
-    recipeIDs(AllRecipeIDs),         % Retrieve all recipe IDs.
-    filters_from_memory(Filters),    % Retrieve active filters from memory.
-    recipesFiltered(AllRecipeIDs, Filters, RecipeIDsFiltered),
-    list_to_set(RecipeIDsFiltered, RecipeIDs). % Remove duplicates, if any.
-
 % Project Assignment: Capability 2: Request a Recommendation
 %
 % Recursively go through all user provided features to find those recipes that satisfy all
@@ -154,11 +122,9 @@ recipesFiltered(RecipeIDs, [], RecipeIDs).
 
 
 % Project Assignment: Capability 5: Filter Recipes by Ingredients
-%recipesFiltered(RecipeIDsIn, [ ParamName = Value | Filters], RemainingRecipeIDs) :-applyFilterCheck(ParamName, Value, RecipeIDsIn, RecipeIDsOut),recipesFiltered(RecipeIDsOut, Filters, RemainingRecipeIDs).
-
-recipesFiltered(RecipeIDsIn, [ParamName = Value | Filters], RecipeIDsFiltered) :-
-    applyFilter(ParamName, Value, RecipeIDsIn, RecipeIDsOut),
-    recipesFiltered(RecipeIDsOut, Filters, RecipeIDsFiltered).
+recipesFiltered(RecipeIDsIn, [ ParamName = Value | Filters], RemainingRecipeIDs) :-
+	applyFilterCheck(ParamName, Value, RecipeIDsIn, RecipeIDsOut),
+	recipesFiltered(RecipeIDsOut, Filters, RemainingRecipeIDs).
 
 
 /**
@@ -199,7 +165,7 @@ applyFilter('cuisine', Cuisine, RecipeIDsIn, RecipeIDsOut) :-
 %
 % Instruction: Add a clause for 
 %		applyFilter('excludecuisine', Ingredient, RecipeIDsIn, RecipeIDsOut)
-applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- findall(RecipeID, (member(RecipeID,RecipeIDsIn), \+ cuisine(RecipeID, Cuisine)), RecipeIDsOut).
+
 
 %%%
 % Apply filter checking that a recipe meets a dietary restriction such as vegetarian.
@@ -208,9 +174,10 @@ applyFilterer('excludecuisinecuisine', Ingredient,RecipeIDsIn,RecipeIDsOut):- fi
 %
 % Instruction: Add a clause for 
 %		applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut)
+% Apply filter to check dietary restrictions on recipes.
+applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut) :-
+    findall(RecipeID, (member(RecipeID, RecipeIDsIn), diet(RecipeID, Restriction)), RecipeIDsOut).
 
-
-applyFilter('dietaryrestriction', Value, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID, (member(RecipeID, RecipeIDsIn), diet(RecipeID, Value)), RecipeIDsOut).
 
 %%% 
 % Apply filter that excludes recipes that have a dietary restriction.
@@ -221,34 +188,27 @@ applyFilter('dietaryrestriction', Value, RecipeIDsIn, RecipeIDsOut) :- findall(R
 % Instruction: Add a clause for 
 %		applyFilter('excludedietaryrestriction', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('excludedietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut) :-
-    findall(RecipeID, 
-            (member(RecipeID, RecipeIDsIn), 
-             recipe(RecipeID, Ingredients, _,_), 
-             \+ ingredientsMeetDiet(Ingredients, Restriction)), 
-            RecipeIDsOut).
 
 % Project Assignment: Capability 7: Filter on Dietary Restrictions
 %
 % Instruction: Add a clause for the helper predicate diet(RecipeID, DietaryRestriction).
+% Checks if a recipe meets a given dietary restriction.
+diet(RecipeID, DietaryRestriction) :-
+    findall(Ingredient, ingredient(RecipeID, Ingredient), IngredientList),
+    ingredientsMeetDiet(IngredientList, DietaryRestriction).
 
-diet(RecipeID, Restriction) :-
-    recipe(RecipeID, Ingredients, _,_),
-    ingredientsMeetDiet(Ingredients, Restriction).
 
 % Project Assignment: Capability 7: Filter on Dietary Restrictions
 %
 % Instruction: Define a base and recursive clause for the helper predicate
 % 		ingredientsMeetDiet(IngredientList, DietaryRestriction).
 
-% Base case: An empty ingredient list always satisfies any dietary restriction.
+%An empty list trivially satisfies any dietary restriction, so this clause should succeed:
 ingredientsMeetDiet([], _).
 
-% Recursive case: Check the first ingredient and continue with the rest.
-ingredientsMeetDiet([Ingredient | Rest], Restriction) :-
-    typeIngredient(Ingredient, Restriction), % Check if the ingredient satisfies the restriction.
-    ingredientsMeetDiet(Rest, Restriction). % Continue with the remaining ingredients.
-
+ingredientsMeetDiet([Ingredient | Rest], DietaryRestriction) :-
+    typeIngredient(Ingredient, DietaryRestriction),
+    ingredientsMeetDiet(Rest, DietaryRestriction).
 
 %%%
 % Apply filter to filter for easy recipes.
@@ -265,9 +225,8 @@ ingredientsMeetDiet([Ingredient | Rest], Restriction) :-
 %
 % Instruction: Add a clause for 
 %		applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut)
-
-applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID, (member(RecipeID, RecipeIDsIn), hasIngredient(RecipeID, Ingredient)), RecipeIDsOut).
-
+applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :-
+	findall(RecipeID, (member(RecipeID, RecipeIDsIn), ingredient(RecipeID, Ingredient)), RecipeIDsOut).
 
 %%% 
 % Apply filter that excludes recipes that use a specific ingredient.
@@ -278,7 +237,6 @@ applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :- findall(Reci
 % Instruction: Add a clause for 
 %		applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID, (member(RecipeID,RecipeIDsIn), recipe(RecipeID,Ingredients,_,_),\+member(Ingredient,Ingredients)),RecipeIDsOut).
 
 %%%
 % Apply filter checking that a recipe uses an ingredient type.
@@ -287,8 +245,9 @@ applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut):-findall
 %
 % Instruction: Add a clause for 
 %		applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut)
+applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-
+	findall(RecipeID, (member(RecipeID, RecipeIDsIn), hasIngredient(RecipeID, IngredientType)), RecipeIDsOut).
 
-applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-findall(RecipeID, (member(RecipeID, RecipeIDsIn), hasIngredientType(RecipeID, IngredientType)), RecipeIDsOut).
 
 %%% 
 % Apply filter that excludes recipes that use a specific ingredient type.
@@ -299,18 +258,10 @@ applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-finda
 % Instruction: Add a clause for 
 %		applyFilter('excludeingredienttype', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('excludeingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-
-    findall(RecipeID, 
-            (member(RecipeID, RecipeIDsIn), 
-             recipe(RecipeID, Ingredients, _,_), 
-             \+ (member(Ingredient, Ingredients), typeIngredient(Ingredient, IngredientType))), 
-            RecipeIDsOut).
-
 
 %%%
 % Apply a filter on meal type (e.g., breakfast).
 
-applyFilter('mealType', MealType, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID, (member(RecipeID, RecipeIDsIn), mealType(RecipeID, MealType)), RecipeIDsOut).
 		
 %%% 
 % Apply filter to filter recipes on maximum number of ingredients.
@@ -320,7 +271,6 @@ applyFilter('mealType', MealType, RecipeIDsIn, RecipeIDsOut) :- findall(RecipeID
 % Instruction: Add a clause for 
 %		applyFilter('nrOfIngredients', Value, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('nrOfIngredients', Value, RecipeIDsIn, RecipeIDsOut):- findall(RecipeID,(member(RecipeID,RecipeIDsIn),recipe(RecipeID,Ingredients,_,_),length(Ingredients,Count),Count=<Value),RecipeIDsOut).
 
 %%% 
 % Apply filter to filter recipes on maximum number of recipe instruction steps.
@@ -330,7 +280,6 @@ applyFilter('nrOfIngredients', Value, RecipeIDsIn, RecipeIDsOut):- findall(Recip
 % Instruction: Add a clause for 
 %		applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID,(member(RecipeID,RecipeIDsIn),recipe(RecipeID,_, Steps, _), length(Steps, Count), Count<=Value),RecipeIDsOut). 
 
 %%% 
 % Apply filter to filter recipes on maximum duration.
@@ -340,29 +289,9 @@ applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut):-findall(RecipeID,(me
 % Instruction: Add a clause for 
 %		applyFilter('duration', MaxMinutes, RecipeIDsIn, RecipeIDsOut)
 
-applyFilter('duration', MaxMinutes, RecipeIDsIn, RecipeIDsOut) :-
-    findall(RecipeID, 
-            (member(RecipeID, RecipeIDsIn), 
-             recipe(RecipeID, _, Steps,_), 
-             totalDuration(Steps, Duration), 
-             Duration =< MaxMinutes), 
-            RecipeIDsOut).
-
-totalDuration(Steps, TotalDuration) :-
-    maplist(stepDuration, Steps, Durations),
-    sum_list(Durations, TotalDuration).
-
-stepDuration(step(_, _, Duration), Duration).
 
 %%%
 % Apply filter to select recipes that can be made fast (meaning e.g. under 30 minutes).
-applyFilter('fast', _, RecipeIDsIn, RecipeIDsOut) :-
-    findall(RecipeID,
-            (member(RecipeID, RecipeIDsIn),
-             recipe(RecipeID, _, Steps,_),
-             totalDuration(Steps, Duration),
-             Duration =< 30),
-            RecipeIDsOut).
 
 
 %%%
@@ -372,22 +301,11 @@ applyFilter('fast', _, RecipeIDsIn, RecipeIDsOut) :-
 %
 % Instruction: Add a clause for 
 %		applyFilter('servings', Value, RecipeIDsIn, RecipeIDsOut)
-applyFilter('servings', Value, RecipeIDsIn, RecipeIDsOut) :-
-    findall(RecipeID,
-            (member(RecipeID, RecipeIDsIn),
-             recipe(RecipeID, _, _, Servings),
-             Servings =< Value),
-            RecipeIDsOut).
 
 
 %%%
 % Apply filter to filter recipes on their tags.
 % Example: the user wants to filter on "pizza" dishes (recipes that have the "pizza" tag).
 % Check out the tart/2 predicate in the recipe database file.
-applyFilter('tag', Tag, RecipeIDsIn, RecipeIDsOut) :-
-    findall(RecipeID,
-            (member(RecipeID, RecipeIDsIn),
-             tag(RecipeID, Tag)),
-            RecipeIDsOut).
 
 
