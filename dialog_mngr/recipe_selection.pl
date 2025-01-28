@@ -90,8 +90,9 @@ ingredientsMeetDiet([Ingredient | Rest], Restriction) :-typeIngredient(Ingredien
 
 
 %predicate for diet/2
-diet(RecipeID, DietaryRestriction) :- recipeIngredients(RecipeID, Ingredients), ingredientsMeetDiet(Ingredients, DietaryRestriction).
-
+diet(RecipeID, DietaryRestriction) :-
+    findall(Ingredient, ingredient(RecipeID, Ingredient), IngredientList),
+    ingredientsMeetDiet(IngredientList, DietaryRestriction).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
