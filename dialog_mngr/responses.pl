@@ -68,22 +68,50 @@ text_generator(Intent, SelectedText) :-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Intent: appreciationReceipt
+text(appreciationReceipt, "You're welcome!").
+text(appreciationReceipt, "No problem!").
+text(appreciationReceipt, "Glad to help!").
+text(appreciationReceipt, "Happy to assist!").
 
 
 % Intent: contextMismatch(Intent)
 
+text(a50recipeSelect, contextMismatch(Intent), Txt) :-
+    recipesFiltered(Recipes), length(Recipes, L), L > 0,
+    convertIntent(Intent, IntentString),
+    string_concat("I'm not sure I got what you said. ", IntentString, Txt1),
+    string_concat(Txt1, ", but I was expecting you to add or remove recipe preferences.", Txt).
+
+text(a50recipeConfirm, contextMismatch(Intent), Txt) :-
+    convertIntent(Intent, IntentString),
+    string_concat("I'm not sure I understood you. ", IntentString, Txt1),
+    string_concat(Txt1, ", but I was expecting you to confirm or decline the recipe.", Txt).
+
+
+text(contextMismatch(greeting), "I wasn't expecting a greeting right now. Could you let me know which recipe you are looking for?").
+
+text(contextMismatch(requestDuration), "I wasn't expecting a question about cooking time here. Are you looking for a recipe with a specific duration?").
 
 % Intent: describeCapability
 
+text(c30, describeCapability, "I can assist with recipe selection, filtering by ingredients or dietary needs, and provide step-by-step guidance.").
+text(c30, describeCapability, "I help you find recipes, set preferences, and guide you through cooking. What do you need help with?").
+
+
 
 % Intent: farewell
-
+text(c43, farewell, "Goodbye! Have a nice day.").
+text(c43, farewell, "See you later!").
+text(c43, farewell, "Take care! Bye for now.").
+text(c43, farewell, "Enjoy your cooking adventure! Goodbye!").
+% Restart acknowledgment
+text(restart, "Okay, let's start from the beginning!").
 
 % Intent: greeting
 text(greeting, "Goodday!").
 
 % Intent: paraphraseRequest
-
+text(paraphraseRequest, "Sorry, I didn't catch that. Could you clarify your request?").
 
 % Intent: selfIdentification (for self-identification of the agent)
 
@@ -130,9 +158,40 @@ text(recommend, Txt) :-
 
 
 % Intent: recipeCheck
+text(a50recipeConfirm, recipeCheck, Txt) :-
+    currentRecipe(RecipeID),
+    recipeName(RecipeID, RecipeName),
+    string_concat("Can you confirm that ", RecipeName, Txt1),
+    string_concat(Txt1, " is the recipe you would like to cook?", Txt).
+
+text(a50recipeConfirm, confirmReceipt, "Great! Let's proceed.").
+
+text(a50recipeConfirm, disconfirmReceipt, "That is unfortunate. Let's choose a different recipe.").
 
 
 % Intent: specifyGoal (asking a user about recipe features they are looking for)
 text(specifyGoal, "What recipe would you like to make?").
+
+
+
+
+
+
+%Convert intent
+% Intent strings for out-of-context responses and capability descriptions
+convertIntent(appreciation, "You were expressing appreciation").
+convertIntent(checkCapability, "You asked what I can do for you").
+convertIntent(greeting, "You were saying Hi").
+convertIntent(requestRecommendation, "You were asking me to pick a recipe for you").
+convertIntent(recipeRequest, "You were asking for a specific recipe").
+convertIntent(recipeCheck, "You were trying to confirm a recipe").
+convertIntent(disconfirmReceipt, "You expressed that you did not like the current recipe").
+convertIntent(paraphraseRequest, "You were asking for clarification").
+convertIntent(featureRemovalRequest, "You were asking to remove a recipe requirement").
+convertIntent(noRecipesLeft, "You wanted a recipe that fits too many constraints").
+convertIntent(specifyGoal, "You were being asked to specify a recipe feature").
+convertIntent(addFilter, "You wanted to add recipe filters").
+
+
 
 text(clearMemory, ".").

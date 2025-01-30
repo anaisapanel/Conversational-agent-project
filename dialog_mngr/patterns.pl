@@ -230,11 +230,33 @@ pattern([a21removeKeyFromMemory,
 %	Add three variants for the recipe confirmation pattern a50recipeConfirm.
 % Two variants where user confirms they like the recipe by either a confirmation or
 % appreciation intent. 
+pattern([a50recipeConfirm,
+         [agent, recipeCheck], 
+         [user, yes], 
+         [agent, confirmReceipt],     
+         [agent, insert(a50recipeClose)]  
+        ]) :-
+    currentTopLevel(a50recipeConfirm).
+
+pattern([a50recipeConfirm,
+         [agent, recipeCheck],         
+         [user, appreciation], 
+         [agent, confirmReceipt],      
+         [agent, insert(a50recipeClose)]
+        ]) :-
+    currentTopLevel(a50recipeConfirm).
 
 
 
 % Variant where user disconfirms, i.e. expresses they do not like the recipe. The
 % conversation should move back to the recipe selection stage (a50recipeSelect).
+pattern([a50recipeConfirm,
+         [agent, recipeCheck],         
+         [user, no],                   % User rejects the recipe.
+         [agent, disconfirmReceipt],   % Agent acknowledges the rejection.
+         [agent, insert(a50recipeSelect)]  % Move back to recipe selection stage.
+        ]) :-
+    currentTopLevel(a50recipeConfirm).
 
 
 
@@ -287,7 +309,11 @@ pattern([a50recipeSelect,
 % 	Add a pattern with pattern ID b12 here where the user expression is not recognized 
 %	and the agent responds with a paraphraseRequest to the a fallback intent received.
 
-
+pattern([b12,
+         [user, fallbackIntent],            % The fallback intent received from Dialogflow
+         [agent, paraphraseRequest]         % The agent responds by requesting a rephrase
+        ]) :-
+    currentTopLevel(a50recipeSelect).
 % Pattern B1.3: Out of context dialog move
 % Example:
 %	A: What recipe would you like to cook?
@@ -297,7 +323,8 @@ pattern([a50recipeSelect,
 % 	Add a pattern with pattern ID b13 here where the user expression is recognized as
 %	an out of context Intent and the agent responds with a contextMismatch(Intent) to
 %	this intent.
-
+pattern([b13, [user, Intent], [agent, contextMismatch(Intent)]]) :-
+    (currentTopLevel(a50recipeSelect); currentTopLevel(a50recipeConfirm)).
 
 
 % Looks like user has repeated themselves b14.
@@ -311,6 +338,9 @@ pattern([a50recipeSelect,
 % Instruction:
 % 	Add a pattern with pattern ID b42 here where the users expresses appreciation first
 %	and the agent let's the user know it received this appreciation well.
+% Pattern B4.2: Sequence Closer Appreciation
+pattern([b42, [user, appreciation], [agent, appreciationReceipt]]) :-
+    (currentTopLevel(a50recipeSelect); currentTopLevel(a50recipeConfirm)).
 
 
 
@@ -353,6 +383,10 @@ pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
 % Instruction:
 % 	Add a pattern with pattern ID c30 here where the user requests more information
 %	about how the agent can assist and the agent provides an informative response.
+% Pattern C3.0: General Capability Check
+pattern([c30, [user, checkCapability], [agent, describeCapability]]) :-
+    currentTopLevel(c30).
+
 
 
 %%% C4 Patterns: Closing
@@ -364,6 +398,16 @@ pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
 % 	Add a pattern here where the agent initiates (i.e. starts) saying goodbye and then 
 %	the user says goodbye.
 
+pattern([c43, [agent, farewell], [user, farewell]]) :-
+    currentTopLevel(c43).
+
+
+% Pattern c43restart: Farewell with a restart
+pattern([c43restart, 
+    [agent, farewell],      
+    [user, restartRequest],        
+    [agent, restart]             
+]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Special Patterns									%%%
