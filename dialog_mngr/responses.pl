@@ -130,7 +130,24 @@ text(ackFilter, Txt) :-
 	string_concat(Txt1, ". Anything else I should add?", Txt).
 
 % Intent: featureInquiry
+text(featureInquiry, "What kind of recipe would you like?") :-
+    recipesFiltered(Recipes),
+    length(Recipes, Count),
+    Count > 800.
 
+text(featureInquiry, "What other preference would you like to add?") :-
+    recipesFiltered(Recipes),
+    length(Recipes, Count),
+    Count > 15, Count =< 800,
+    \+ memoryKeyValue('show', 'true'). 
+
+text(featureInquiry, "There are no recipes, please remove more requirements.") :-
+    recipesFiltered([]).
+
+text(featureInquiry, "Here are some recipes that fit your requirements.") :-
+    recipesFiltered(Recipes),
+    length(Recipes, Count),
+    (Count =< 15, Count > 0) ; memoryKeyValue('show', 'true').
 
 % Intent: featureRemovalRequest
 text(featureRemovalRequest, "Can you have a look again and remove one of your recipe requirements?").
