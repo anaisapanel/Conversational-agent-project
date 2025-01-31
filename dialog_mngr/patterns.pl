@@ -242,19 +242,15 @@ pattern([a21removeKeyFromMemory,
 % appreciation intent. 
 pattern([a50recipeConfirm,
          [agent, recipeCheck], 
-         [user, yes], 
-         [agent, confirmReceipt],     
-         [agent, insert(a50recipeClose)]  
-        ]) :-
-    currentTopLevel(a50recipeConfirm).
+         [user, confirmation], 
+         [agent, confirmReceipt]     
+        ]).
 
 pattern([a50recipeConfirm,
          [agent, recipeCheck],         
          [user, appreciation], 
-         [agent, confirmReceipt],      
-         [agent, insert(a50recipeClose)]
-        ]) :-
-    currentTopLevel(a50recipeConfirm).
+         [agent, confirmReceipt]
+        ]).
 
 
 
@@ -262,11 +258,10 @@ pattern([a50recipeConfirm,
 % conversation should move back to the recipe selection stage (a50recipeSelect).
 pattern([a50recipeConfirm,
          [agent, recipeCheck],         
-         [user, no],                   % User rejects the recipe.
+         [user, disconfirmation],                   % User rejects the recipe.
          [agent, disconfirmReceipt],   % Agent acknowledges the rejection.
          [agent, insert(a50recipeSelect)]  % Move back to recipe selection stage.
-        ]) :-
-    currentTopLevel(a50recipeConfirm).
+        ]).
 
 
 
@@ -408,16 +403,14 @@ pattern([c30, [user, checkCapability], [agent, describeCapability]]) :-
 % 	Add a pattern here where the agent initiates (i.e. starts) saying goodbye and then 
 %	the user says goodbye.
 
-pattern([c43, [agent, farewell], [user, farewell]]) :-
-    currentTopLevel(c43).
+pattern([c43, [agent, farewell], [user, farewell]]).
 
 
 % Pattern c43restart: Farewell with a restart
-pattern([c43restart, 
+pattern([c43, 
     [agent, farewell],      
-    [user, restartRequest],        
-    [agent, restart]             
-]).
+    [user, restart],        
+    [agent, restart]]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Special Patterns									%%%

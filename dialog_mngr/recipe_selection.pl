@@ -309,3 +309,4 @@ applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-
 % Check out the tart/2 predicate in the recipe database file.
 
 
+

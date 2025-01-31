@@ -299,8 +299,8 @@ module dialog_update {
             agenda(Agenda), initialAgenda(InitAgenda), memory(Params)
         then updateSession(agent, restart, [], '')
             + delete(agenda(Agenda)) + insert(agenda(InitAgenda))
-            + delete(memory(Params)) + insert(memory([])). 
-            %+ delete(session(List)) + insert(session(NewList)).
+            + delete(memory(Params)) + insert(memory([])).
+          %  + delete(session(List)) + insert(session(NewList)).
         
         % Empty the agent's memory    
         if Intent = clearMemory, 
@@ -337,4 +337,8 @@ module dialog_update {
 		then delete(recipeCounter(M))+insert(recipeCounter(N))+webinfo('recipecounter', N).
 		
 	if filters_to_strings(Strings) then webinfo('filters', Strings).  
+	
+	
+
+	
 }

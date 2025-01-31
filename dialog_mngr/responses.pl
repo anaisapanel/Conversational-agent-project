@@ -185,12 +185,9 @@ convertIntent(checkCapability, "You asked what I can do for you").
 convertIntent(greeting, "You were saying Hi").
 convertIntent(requestRecommendation, "You were asking me to pick a recipe for you").
 convertIntent(recipeRequest, "You were asking for a specific recipe").
-convertIntent(recipeCheck, "You were trying to confirm a recipe").
-convertIntent(disconfirmReceipt, "You expressed that you did not like the current recipe").
-convertIntent(paraphraseRequest, "You were asking for clarification").
-convertIntent(featureRemovalRequest, "You were asking to remove a recipe requirement").
-convertIntent(noRecipesLeft, "You wanted a recipe that fits too many constraints").
-convertIntent(specifyGoal, "You were being asked to specify a recipe feature").
+convertIntent(confirmation, "You were trying to confirm a recipe").
+convertIntent(disconfirmation, "You expressed that you did not like the current recipe").
+convertIntent(deleteFilterValue, "You were asking to remove a recipe requirement").
 convertIntent(addFilter, "You wanted to add recipe filters").
 
 

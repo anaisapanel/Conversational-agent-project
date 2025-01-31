@@ -1,10 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Recipe Confirmation</title>
+
+    <!-- Suppress favicon.ico request -->
+    <link rel="icon" href="data:;base64,iVBORw0KGgo="/>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="static/css/bootstrap.min.css"/>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="static/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- jQuery -->
+    <script src="static/js/jquery-3.7.1.min.js" defer></script>
+
+    <!-- Socket.IO -->
+    <script src="static/js/socket.io.min.js" defer></script>
+
+    <!-- Custom Project JS -->
+    <script src="static/js/pca.js" defer></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .content-container {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            color: white;
+            width: 90%;
+            margin: 5vh auto;
+        }
+
+        h2, h4 {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .recipe-card {
+            padding: 1rem;
+            margin: 1rem 0;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            color: #333;
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .card-section {
+            margin-top: 1.5rem;
+        }
+
+        .list-group {
+            text-align: left;
+        }
+
+        .mic-button {
+            padding: 0.8rem;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .mic-button img {
+            width: 1.5rem;
+        }
+    </style>
 </head>
 <body>
-$END$
+    <div id="main">
+        <!-- Navbar with microphone button -->
+        <nav class="navbar mb-1">
+            <button class="btn mic-button" id="mic">
+                <img id="micimg" src="static/images/mic_out.png" alt="Microphone Icon (off)" />
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container-fluid content-container">
+            <!-- Background Image -->
+            <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background image" />
+
+            <!-- Recipe Title and Image -->
+            <h2 id="recipeTitle">Recipe Name</h2>
+            <div class="recipe-card">
+                <img id="recipeImage" src="static/images/placeholder.png" alt="Recipe Image" />
+            </div>
+
+            <!-- Recipe Details -->
+            <div class="card-section">
+                <h4>Details</h4>
+                <p id="recipeDuration">Duration: 0 minutes</p>
+                <p id="recipeServings">Servings: 0</p>
+            </div>
+
+            <!-- Ingredients List -->
+            <div class="card-section">
+                <h4>Ingredients</h4>
+                <ul class="list-group" id="ingredientsList">
+                    <!-- Dynamic ingredients will be inserted here -->
+                </ul>
+            </div>
+
+            <!-- Instructions List -->
+            <div class="card-section">
+                <h4>Instructions</h4>
+                <ol class="list-group list-group-numbered" id="instructionsList">
+                    <!-- Dynamic instructions will be inserted here -->
+                </ol>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="fixed-bottom">
+            <p class="lead mb-0 bg-light text-center" id="transcript"></p>
+        </footer>
+    </div>
+
+    <script>
+        // Example socket code to dynamically add recipe details to the page
+        socket.on("recipeDetails", (recipeString) => {
+            const recipeData = JSON.parse(recipeString);  // Assume recipe details are sent as JSON
+
+            // Update recipe title and image
+            document.getElementById("recipeTitle").textContent = recipeData.name;
+            document.getElementById("recipeImage").src = recipeData.image;
+
+            // Update recipe details
+            document.getElementById("recipeDuration").textContent = `Duration: ${recipeData.duration} minutes`;
+            document.getElementById("recipeServings").textContent = `Servings: ${recipeData.servings}`;
+
+            // Update ingredients list
+            const ingredientsList = document.getElementById("ingredientsList");
+            ingredientsList.innerHTML = "";  // Clear previous ingredients
+            recipeData.ingredients.forEach(ingredient => {
+                const listItem = document.createElement("li");
+                listItem.classList.add("list-group-item");
+                listItem.textContent = `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`;
+                ingredientsList.appendChild(listItem);
+            });
+
+            // Update instructions list
+            const instructionsList = document.getElementById("instructionsList");
+            instructionsList.innerHTML = "";  // Clear previous instructions
+            recipeData.instructions.forEach((step, index) => {
+                const listItem = document.createElement("li");
+                listItem.classList.add("list-group-item");
+                listItem.textContent = step;
+                instructionsList.appendChild(listItem);
+            });
+        });
+    </script>
 </body>
 </html>
