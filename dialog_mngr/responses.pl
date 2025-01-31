@@ -108,7 +108,7 @@ text(c43, farewell, "Enjoy your cooking adventure! Goodbye!").
 text(restart, "Okay, let's start from the beginning!").
 
 % Intent: greeting
-text(greeting, "Goodday!").
+text(greeting, "Hi there!").
 
 % Intent: paraphraseRequest
 text(paraphraseRequest, "Sorry, I didn't catch that. Could you clarify your request?").
@@ -138,11 +138,12 @@ text(featureRemovalRequest, "Can you have a look again and remove one of your re
 % Intent: noRecipesLeft
 text(noRecipesLeft, "I added your request but I could not find a recipe that matches all of your preferences. Please remove a filter.") :-
     recipesFiltered([]).
+    
 % Intent: pictureGranted
-
+text(pictureGranted, "Here is a list of recipes that you can choose from.").
 
 % Intent: pictureNotGranted
-
+text(pictureNotGranted, "Sorry, there are still too many recipes left to show them all. Please add more preferences.").
 
 % Intent: recipeChoiceReceipt (acknowledge user's choice of recipe)
 text(recipeChoiceReceipt, Txt) :-

@@ -144,7 +144,12 @@ pattern([a21featureRequest,
 %	A: OK. Here is a list of recipes that you can choose from.
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
-
+pattern([a21noMoreFilters,
+	[user, noMoreFilters],
+	[agent, pictureGranted]]) :-
+	recipesFiltered(Recipes),
+    	length(Recipes, Count),
+    	Count =< 10.
 
 % Variant for when there are more than 100 recipes left.
 % Example:
@@ -153,7 +158,12 @@ pattern([a21featureRequest,
 %		Please add more preferences.
 % Instruction:
 %	Add a pattern with pattern ID a21noMoreFilters here.
-
+pattern([a21noMoreFilters,
+    [user, noMoreFilters],
+    [agent, pictureNotGranted]]) :-
+    recipesFiltered(Recipes),
+    length(Recipes, Count),
+    Count > 10.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
