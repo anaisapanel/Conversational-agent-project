@@ -314,7 +314,7 @@ applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-
 %
 % Instruction: Add a clause for 
 %		applyFilter('excludeingredienttype', Ingredient, RecipeIDsIn, RecipeIDsOut)
-applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :-
+applyFilter('excludeingredienttype', Ingredient, RecipeIDsIn, RecipeIDsOut) :-
     findall(RecipeID, (member(RecipeID, RecipeIDsIn), not(ingredient(RecipeID, Ingredient))), RecipeIDsOut).
 
 
