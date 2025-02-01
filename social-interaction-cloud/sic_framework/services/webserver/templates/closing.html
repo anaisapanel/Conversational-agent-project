@@ -137,40 +137,5 @@
             <p class="lead mb-0 bg-light text-center" id="transcript"></p>
         </footer>
     </div>
-
-    <script>
-        // Example socket code to dynamically add recipe details to the page
-        socket.on("recipeDetails", (recipeString) => {
-            const recipeData = JSON.parse(recipeString);  // Assume recipe details are sent as JSON
-
-            // Update recipe title and image
-            document.getElementById("recipeTitle").textContent = recipeData.name;
-            document.getElementById("recipeImage").src = recipeData.image;
-
-            // Update recipe details
-            document.getElementById("recipeDuration").textContent = `Duration: ${recipeData.duration} minutes`;
-            document.getElementById("recipeServings").textContent = `Servings: ${recipeData.servings}`;
-
-            // Update ingredients list
-            const ingredientsList = document.getElementById("ingredientsList");
-            ingredientsList.innerHTML = "";  // Clear previous ingredients
-            recipeData.ingredients.forEach(ingredient => {
-                const listItem = document.createElement("li");
-                listItem.classList.add("list-group-item");
-                listItem.textContent = `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`;
-                ingredientsList.appendChild(listItem);
-            });
-
-            // Update instructions list
-            const instructionsList = document.getElementById("instructionsList");
-            instructionsList.innerHTML = "";  // Clear previous instructions
-            recipeData.instructions.forEach((step, index) => {
-                const listItem = document.createElement("li");
-                listItem.classList.add("list-group-item");
-                listItem.textContent = step;
-                instructionsList.appendChild(listItem);
-            });
-        });
-    </script>
 </body>
 </html>

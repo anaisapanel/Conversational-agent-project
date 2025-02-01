@@ -95,12 +95,11 @@ class WebserverComponent(SICComponent):
             self.logger.info("Receiving HTML message: " + message.html)
 
         if is_sic_instance(message, SetTurnMessage):
-            pass  # ignore for now
-            # if message.user_turn:
-            #    self.logger.info("Handing back turn to the user")
-            # else:
-            #    self.logger.info("It is the agent's turn to talk now.")
-            # self.socketio.emit("set_turn", message.user_turn)
+            if message.user_turn:
+               self.logger.info("Handing back turn to the user")
+            else:
+               self.logger.info("It is the agent's turn to talk now.")
+            self.socketio.emit("set_turn", message.user_turn)
 
         if is_sic_instance(message, TranscriptMessage):
             self.logger.debug(f"Receiving transcript: {message.transcript}-------")

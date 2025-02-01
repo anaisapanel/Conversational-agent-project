@@ -11,11 +11,17 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css" />
 
+    <!--  toast  -->
+    <link rel="stylesheet" href="static/css/jquery.toast.min.css" />
+
     <!-- Bootstrap JS Bundle -->
     <script src="static/js/bootstrap.bundle.min.js" defer></script>
 
     <!-- jQuery from a CDN -->
     <script src="static/js/jquery-3.7.1.min.js" defer></script>
+
+    <!--  toast  -->
+     <script src="static/js/jquery.toast.min.js" defer></script>
 
     <!-- Socket.IO JS Bundle -->
     <script src="static/js/socket.io.min.js" defer></script>
@@ -79,30 +85,29 @@
     </style>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const username = "Guest";  // Replace with dynamic user data if available
-            document.querySelector("h2").textContent = `Welcome, ${username}! My name is Cookpanion.`;
+    document.addEventListener("DOMContentLoaded", function () {
+        var user_turn = false;
+        var micButton = document.getElementById('mic');
 
-            const micButton = document.getElementById("mic");
-            const micImage = document.getElementById("micimg");
-
-            let micActive = false;
-
-            micButton.addEventListener("click", function () {
-                micActive = !micActive;
-
-                if (micActive) {
-                    micImage.src = "static/images/mic_on.png";  // Active microphone image
-                    console.log("Microphone activated");
-                    // Add logic to start speech recognition here
+        if (micButton) {
+            micButton.addEventListener('click', function() {
+                if (!user_turn) {
+                   $.toast({
+                        heading: 'Information',
+                        text: 'Hello, and welcome to Cookpanion.\nTo proceed please start with a greeting!',
+                        showHideTransition: 'slide',
+                        hideAfter : 3000,
+                        icon: 'info',
+                        position: 'top-right'
+                    });
                 } else {
-                    micImage.src = "static/images/mic_out.png";  // Inactive microphone image
-                    console.log("Microphone deactivated");
-                    // Add logic to stop speech recognition here
+                    document.getElementById('micimg').src  = 'static/images/mic_on.png';
                 }
+
             });
-        });
-    </script>
+        }
+    });
+</script>
 </head>
 <body>
     <div id="main">

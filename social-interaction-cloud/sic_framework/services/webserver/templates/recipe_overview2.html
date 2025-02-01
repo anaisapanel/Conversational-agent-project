@@ -151,26 +151,5 @@
             <p class="lead mb-0 text-center" id="transcript"></p>
         </footer>
     </div>
-
-    <script>
-        // Handle incoming recipe data and dynamically create recipe cards
-        socket.on("recipes", (recipesString) => {
-            const recipesArray = JSON.parse(recipesString);  // Assume recipes are sent as JSON
-            const container = document.getElementById("recipesContainer");
-            container.innerHTML = "";  // Clear previous recipes
-
-            recipesArray.forEach(recipe => {
-                const template = document.querySelector("#recipeCardTemplate");
-                const card = template.content.cloneNode(true);
-
-                // Populate card with recipe data
-                card.querySelector("#recipeTitle").textContent = recipe.name;
-                card.querySelector("#recipeImage").src = recipe.image;
-                card.querySelector("#recipeDescription").textContent = `Time: ${recipe.time} min, Servings: ${recipe.servings}`;
-
-                container.appendChild(card);
-            });
-        });
-    </script>
 </body>
 </html>
