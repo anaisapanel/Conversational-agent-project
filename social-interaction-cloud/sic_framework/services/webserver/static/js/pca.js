@@ -118,6 +118,9 @@ socket.on("pattern", (pattern) => {
         case "a50recipeSelect":
             window.location.href = "recipe_overview.html";
             break;
+        case "a50recipeConfirm":
+            window.location.href = "recipe_confirmation.html";
+            break;
         default:
           window.location.href = "closing.html";
       }

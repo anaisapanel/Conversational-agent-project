@@ -149,7 +149,7 @@ pattern([a21noMoreFilters,
 	[agent, pictureGranted]]) :-
 	recipesFiltered(Recipes),
     	length(Recipes, Count),
-    	Count =< 10.
+    	Count =< 100.
 
 % Variant for when there are more than 100 recipes left.
 % Example:
@@ -163,7 +163,7 @@ pattern([a21noMoreFilters,
     [agent, pictureNotGranted]]) :-
     recipesFiltered(Recipes),
     length(Recipes, Count),
-    Count > 10.
+    Count > 100.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
