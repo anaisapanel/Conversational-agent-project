@@ -92,6 +92,12 @@ text(contextMismatch(greeting), "I wasn't expecting a greeting right now. Could 
 
 text(contextMismatch(requestDuration), "I wasn't expecting a question about cooking time here. Are you looking for a recipe with a specific duration?").
 
+text(c10, greetingFallback(Intent), Txt) :-
+    convertIntent(Intent, IntentString),
+    string_concat("I'm not sure I understood that. ", IntentString, Txt1),
+    string_concat(Txt1, ", but I was expecting a greeting or introduction.", Txt).
+
+
 % Intent: describeCapability
 
 text(c30, describeCapability, "I can assist with recipe selection, filtering by ingredients or dietary needs, and provide step-by-step guidance.").
@@ -112,6 +118,7 @@ text(greeting, "Hi there!").
 
 % Intent: paraphraseRequest
 text(paraphraseRequest, "Sorry, I didn't catch that. Could you clarify your request?").
+
 
 % Intent: selfIdentification (for self-identification of the agent)
 % Response for the 'greeting' intent
@@ -194,6 +201,8 @@ text(a50recipeConfirm, disconfirmReceipt, "That is unfortunate. Let's choose a d
 
 % Intent: specifyGoal (asking a user about recipe features they are looking for)
 text(specifyGoal, "What recipe would you like to make?").
+
+text(describeCapability, "I am your recipe assistant! I can help you browse, select, and confirm recipes, provide cooking instructions, list ingredients, and answer questions related to your chosen recipe. What would you like me to do for you?").
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

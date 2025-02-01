@@ -390,18 +390,31 @@ typeIngredient('bulgar wheat', 'gluten').
 %
 % Instruction: Add several rules to conclude that an ingredient fits into a diet that is:
 %		pescatarian (no meat), vegetarian, vegan.
+% Rules for dietary restrictions
 typeIngredient(Ingredient, 'vegetarian') :-
-	not(typeIngredient(Ingredient, 'non-vegetarian')), !.
+    typeIngredient(Ingredient, Type),
+    \+ (Type = 'non-vegetarian'),
+    \+ (Type = 'meat').
+
 typeIngredient(Ingredient, 'vegan') :-
-	not(typeIngredient(Ingredient, 'non-vegan')), !.
+    typeIngredient(Ingredient, Type),
+    \+ (Type = 'non-vegan'),
+    \+ (Type = 'dairy'),
+    \+ (Type = 'meat').
+
 typeIngredient(Ingredient, 'pescatarian') :-
-	not(typeIngredient(Ingredient, 'meat')), !.
+    typeIngredient(Ingredient, Type),
+    \+ (Type = 'meat').
+
 typeIngredient(Ingredient, 'gluten-free') :-
-	not(typeIngredient(Ingredient, 'gluten')), !.
+    \+ typeIngredient(Ingredient, 'gluten').
+
 typeIngredient(Ingredient, 'lactose-free') :-
-	not(typeIngredient(Ingredient, 'dairy')), !.
+    \+ typeIngredient(Ingredient, 'dairy').
+
 typeIngredient(Ingredient, 'mild') :-
-	not(typeIngredient(Ingredient, 'spicy')), !.
+    \+ typeIngredient(Ingredient, 'spicy').
+
 
 /**
  * hasIngredient(?RecipeID:atom, ?Ingr:atom)
@@ -473,7 +486,7 @@ conflict('vegan', 'non-vegan').
 conflict('non-vegan', 'vegan').
 
 conflict('vegatarian', 'non-vegetarian').
-conflict('non-vegetarian', 'vegatarian').
+conflict('non-vegetarian', 'vegetarian').
 
 conflict('mild','spicy').
 conflict('spicy','mild').	

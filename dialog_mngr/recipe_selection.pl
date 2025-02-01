@@ -62,6 +62,19 @@ steps(RecipeID, StepList) :-
 nrOfSteps(RecipeID, N) :-
     steps(RecipeID, StepList),
     length(StepList, N).
+    
+diet(RecipeID, Restriction) :-
+    findall(Ingredient, ingredient(RecipeID, Ingredient), IngredientList),
+    ingredientsMeetDiet(IngredientList, Restriction).
+
+% Base case: An empty ingredient list satisfies any restriction.
+ingredientsMeetDiet([], _).
+
+% Recursive case: Check that the current ingredient satisfies the restriction.
+ingredientsMeetDiet([Ingredient | Rest], Restriction) :-
+    typeIngredient(Ingredient, Restriction),
+    ingredientsMeetDiet(Rest, Restriction).
+
 
 
 /**
@@ -205,7 +218,6 @@ applyFilter('excludecuisine', ExcludedCuisine, RecipeIDsIn, RecipeIDsOut) :-
 
 
 %%%
-% Apply filter checking that a recipe meets a dietary restriction such as vegetarian.
 %
 % Project Assignment: Capability 7: Filter on Dietary Restrictions
 %
@@ -214,6 +226,7 @@ applyFilter('excludecuisine', ExcludedCuisine, RecipeIDsIn, RecipeIDsOut) :-
 % Apply filter to check dietary restrictions on recipes.
 applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut) :-
     findall(RecipeID, (member(RecipeID, RecipeIDsIn), diet(RecipeID, Restriction)), RecipeIDsOut).
+
 
 
 %%% 
