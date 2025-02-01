@@ -128,6 +128,28 @@ recipesFiltered(RecipeIDsIn, [ ParamName = Value | Filters], RemainingRecipeIDs)
 
 
 /**
+ * recipesFiltered(+RecipeIDsIn:list, +Filters:list, -RecipeIDsOut:list)
+ *
+ * Recursively filters a list of recipe identifiers based on user-provided constraints.
+ * It applies all filters specified in the `Filters` list to the input `RecipeIDsIn`
+ * and returns a new list `RecipeIDsOut` containing only the recipes that meet all criteria.
+ *
+ * @param RecipeIDsIn   The initial list of recipe identifiers before applying filters.
+ * @param Filters       A list of filtering conditions, formatted as `Feature=Value`.
+ *                      Example: ['nrOfSteps'=10, 'cuisine'='Italian']
+ * @param RecipeIDsOut  The final list of filtered recipe identifiers that satisfy all constraints.
+ *
+ * Example usage:
+ * ?- recipesFiltered(['1', '2', '3', '4'], ['nrOfSteps'=10], FilteredRecipes).
+ *    FilteredRecipes = ['1', '3'].   % Only recipes with ≤10 steps remain
+ **/
+
+% Apply the first filter, then proceed with the remaining filters
+recipesFiltered(RecipeIDsIn, [ParamName=Value | Filters], RecipeIDsOut) :-
+    applyFilterCheck(ParamName, Value, RecipeIDsIn, RecipeIDsFiltered),
+    recipesFiltered(RecipeIDsFiltered, Filters, RecipeIDsOut).
+
+/**
  * applyFilter(+ParamName, +Value, +RecipeIDs, -FilteredRecipes)
  *
  * Filters the recipes provided as input using the (Key) feature with associated value and
@@ -237,6 +259,13 @@ applyFilter('ingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :-
 % Instruction: Add a clause for 
 %		applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut)
 
+applyFilter('excludeingredient', Ingredient, RecipeIDsIn, RecipeIDsOut) :-
+    findall(RecipeID, 
+            (member(RecipeID, RecipeIDsIn), 
+             \+ ingredient(RecipeID, Ingredient)),  % Exclude recipes that have the ingredient
+            RecipeIDsOut).
+
+
 
 %%%
 % Apply filter checking that a recipe uses an ingredient type.
@@ -280,6 +309,12 @@ applyFilter('ingredienttype', IngredientType, RecipeIDsIn, RecipeIDsOut) :-
 % Instruction: Add a clause for 
 %		applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut)
 
+applyFilter('nrOfSteps', Value, RecipeIDsIn, RecipeIDsOut) :-
+    findall(RecipeID, 
+            (member(RecipeID, RecipeIDsIn), 
+             nrOfSteps(RecipeID, Steps), 
+             Steps =< MaxSteps), 
+            RecipeIDsOut).
 
 %%% 
 % Apply filter to filter recipes on maximum duration.
