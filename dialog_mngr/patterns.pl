@@ -444,3 +444,44 @@ pattern([terminate, [user, button], [agent, insert(terminated)]]) :-
 %%% Terminate Patterns
 % Pattern Terminated: Terminate (Agent)
 pattern([terminated, [agent, terminate]]).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Exclusion Patterns									%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Exclude Cuisine Pattern
+% Pattern: User wants to exclude a specific cuisine
+% Example:
+%	U: No Mexican food, please.
+%	A: I have removed all Mexican recipes.
+pattern([excludeCuisine, 
+    [user, specifyCuisineExclusion], 
+    [agent, applyCuisineExclusion]]).
+
+%%% Exclude Dietary Restriction Pattern
+% Pattern: User wants to exclude a dietary restriction
+% Example:
+%	U: I don't want any non-vegetarian recipes.
+%	A: I have removed all non-vegetarian recipes.
+pattern([excludeDietaryRestriction, 
+    [user, specifyDietExclusion], 
+    [agent, applyDietExclusion]]).
+
+%%% Exclude Ingredient Pattern
+% Pattern: User wants to exclude a specific ingredient
+% Example:
+%	U: I don't want any recipes with eggs.
+%	A: I have removed recipes that contain eggs.
+pattern([excludeIngredient, 
+    [user, specifyExclusion], 
+    [agent, applyExclusion]]).
+
+%%% Exclude Ingredient Type Pattern
+% Pattern: User wants to exclude a type of ingredient
+% Example:
+%	U: No recipes with dairy, please.
+%	A: I have removed all recipes containing dairy.
+pattern([excludeIngredientType, 
+    [user, specifyIngredientTypeExclusion], 
+    [agent, applyIngredientTypeExclusion]]).

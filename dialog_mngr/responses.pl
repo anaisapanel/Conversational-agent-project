@@ -196,7 +196,26 @@ text(a50recipeConfirm, disconfirmReceipt, "That is unfortunate. Let's choose a d
 text(specifyGoal, "What recipe would you like to make?").
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% Exclusion Filtering %%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+
+% Intent: excludeCuisine
+text(excludeCuisine, Txt) :-
+    format(string(Txt), "I have removed recipes from the ~w cuisine.", [Cuisine]).
+
+% Intent: excludeDietaryRestriction
+text(excludeDietaryRestriction, Txt) :-
+    format(string(Txt), "I have removed all ~w recipes.", [Restriction]).
+
+% Intent: excludeIngredient
+text(excludeIngredient, Txt) :-
+    format(string(Txt), "I have removed recipes that contain ~w.", [Ingredient]).
+
+% Intent: excludeIngredientType
+text(excludeIngredientType, Txt) :-
+    format(string(Txt), "I have removed recipes that contain any ~w.", [IngredientType]).
 
 
 
