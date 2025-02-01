@@ -315,7 +315,7 @@ pattern([a50recipeSelect,
 %	and the agent responds with a paraphraseRequest to the a fallback intent received.
 
 pattern([b12,
-         [user, fallbackIntent],            % The fallback intent received from Dialogflow
+         [user, fallback],            % The fallback intent received from Dialogflow
          [agent, paraphraseRequest]         % The agent responds by requesting a rephrase
         ]) :-
     currentTopLevel(a50recipeSelect).
