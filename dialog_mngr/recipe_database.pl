@@ -51471,6 +51471,144 @@ ingredientAndQuantity('891', 'olive oil').
 
 
 
+%%%% Student Recipes
+
+%%%% Recipe 892: Chai Spice Cheesecake (Snigdha) %%%% 
+
+recipeID('892'). 
+recipeName('892', 'chai spice cheesecake'). 
+picture('892', 'https://juliemarieeats.com/wp-content/uploads/2021/10/Chai-Spice-Cheesecake.jpg').
+time('892', 60). 
+servings('892', 8). 
+cuisine('892', 'American'). 
+step('892', 1, 'Preheat the oven to 325F (163C).'). 
+step('892', 2, 'Prepare the graham cracker crust and press it into the bottom of a springform pan.'). 
+step('892', 3, 'Bake the crust for 10 minutes, then set aside to cool.'). 
+step('892', 4, 'In a large mixing bowl, beat the cream cheese until smooth.'). 
+step('892', 5, 'Add sugar, chai spice mix, and vanilla extract, and mix until combined.'). 
+step('892', 6, 'Add eggs one at a time, mixing on low speed to avoid overmixing.'). 
+step('892', 7, 'Pour the cheesecake batter onto the cooled crust.'). 
+step('892', 8, 'Bake in a water bath for 50 minutes or until the center is slightly jiggly.'). 
+step('892', 9, 'Turn off the oven and let the cheesecake cool in the oven for an hour.'). 
+step('892', 10, 'Refrigerate the cheesecake for at least 4 hours or overnight before serving.'). 
+ingredient('892', 'graham crackers'). 
+ingredient('892', 'butter'). 
+ingredient('892', 'cream cheese'). 
+ingredient('892', 'sugar'). 
+ingredient('892', 'vanilla extract'). 
+ingredient('892', 'eggs'). 
+ingredient('892', 'chai spice mix'). 
+ingredient('892', 'water'). 
+ingredientAndQuantity('892', '1 1/2 cups graham cracker crumbs'). 
+ingredientAndQuantity('892', '1/4 cup melted butter'). 
+ingredientAndQuantity('892', '3 packages (8 oz each) cream cheese, softened'). 
+ingredientAndQuantity('892', '1 cup granulated sugar'). 
+ingredientAndQuantity('892', '1 tsp vanilla extract'). 
+ingredientAndQuantity('892', '3 large eggs'). 
+ingredientAndQuantity('892', '2 tsp chai spice mix'). 
+ingredientAndQuantity('892', 'Hot water for water bath').
+
+%%%% Recipe 893: Belarusian Honey Cake (Hanna) %%%% 
+
+recipeID('893'). 
+recipeName('893', 'Belarusian Honey Cake'). 
+picture('893', 'https://cdn.lifehacker.ru/wp-content/uploads/2022/11/shutterstock_2154067297_1668017816-1280x640.jpg'). 
+time('893', 60). 
+servings('893', 6). 
+cuisine('893', 'belarusian'). 
+step('893', 1, 'Mix honey with baking soda.'). 
+step('893', 2, 'Melt the butter.'). 
+step('893', 3, 'Mix eggs with sugar.'). 
+step('893', 4, 'Add the eggs mixture to the honey mixture.'). 
+step('893', 5, 'Add the melted butter to the mixture.'). 
+step('893', 6, 'Add the flour to the entire mixture.'). 
+step('893', 7, 'Divide the mixture into 6 parts and bake the layers.'). 
+step('893', 8, 'For the creme, mix sugar with butter.'). 
+step('893', 9, 'Add sour creme to the sugar and butter mixture.'). 
+ingredient('893', 'honey'). 
+ingredient('893', 'baking soda'). 
+ingredient('893', 'butter'). 
+ingredient('893', 'eggs'). 
+ingredient('893', 'sugar'). 
+ingredient('893', 'flour'). 
+ingredient('893', 'sour creme'). 
+ingredientAndQuantity('893', '1 spoon of honey'). 
+ingredientAndQuantity('893', '1 teaspoon of baking soda'). 
+ingredientAndQuantity('893', '1 pack of butter'). 
+ingredientAndQuantity('893', '3 eggs'). 
+ingredientAndQuantity('893', 'quarter of a cup of sugar'). 
+ingredientAndQuantity('893', '15 spoons of flour'). 
+ingredientAndQuantity('893', 'half a cup of sugar (for creme)'). 
+ingredientAndQuantity('893', 'half a litre of sour creme (for creme)').
+
+%%%% Recipe 894: Philly Cheesesteak (Mohamed)%%%%
+
+recipeID('894').
+recipeName('894', 'Philly Cheesesteak').
+picture('894', 'https://www.tamingtwins.com/wp-content/uploads/2023/02/Philly-Cheesesteak-Recipe-4.jpg').
+time('894', 30).
+servings('894', 4).
+cuisine('894', 'American').
+step('894', 1, 'Slice the steak thinly across the grain and season with salt and pepper.').
+step('894', 2, 'Heat oil in a large skillet over medium-high heat.').
+step('894', 3, 'Cook the steak slices until browned and just cooked through. Remove from the skillet.').
+step('894', 4, 'In the same skillet, add sliced onions and peppers. Sauté until softened.').
+step('894', 5, 'Return the steak to the skillet and mix with the vegetables.').
+step('894', 6, 'Layer slices of provolone cheese over the mixture and allow to melt.').
+step('894', 7, 'Toast hoagie rolls lightly and fill them with the steak and cheese mixture.').
+ingredient('894', 'steak').
+ingredient('894', 'salt').
+ingredient('894', 'pepper').
+ingredient('894', 'oil').
+ingredient('894', 'onions').
+ingredient('894', 'bell peppers').
+ingredient('894', 'provolone cheese').
+ingredient('894', 'hoagie rolls').
+ingredientAndQuantity('894', '500g steak').
+ingredientAndQuantity('894', 'Salt to taste').
+ingredientAndQuantity('894', 'Pepper to taste').
+ingredientAndQuantity('894', '1 tbsp oil').
+ingredientAndQuantity('894', '2 onions, sliced').
+ingredientAndQuantity('894', '2 bell peppers, sliced').
+ingredientAndQuantity('894', '8 slices of provolone cheese').
+ingredientAndQuantity('894', '4 hoagie rolls').
+
+%%%% Recipe 895: Fettuccine Alfredo (Hamza B) %%%%
+
+recipeID('895').
+recipeName('895', 'Fettuccine Alfredo').
+picture('895', 'https://www.allrecipes.com/thmb/bV2mszvgQ_qNcoVXsFPiF8m3NTM=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/23431-to-die-for-fettuccine-alfredo-mfs-4x3-2608-0317dd4b390e4d89b36b05429469d58c.jpg').
+time('895', 20).
+servings('895', 6).
+cuisine('895', 'Italian').
+step('895', 1, 'Bring a large pot of lightly salted water to a boil. Add the fettuccine and cook until tender but still firm to the bite, about 8-10 minutes. Drain.').
+step('895', 2, 'In a large saucepan, melt the butter over low heat.').
+step('895', 3, 'Stir in the cream, and season with salt, pepper, and garlic salt. Simmer for 3-5 minutes, stirring frequently.').
+step('895', 4, 'Mix in the grated Romano and Parmesan cheeses until melted and smooth.').
+step('895', 5, 'Toss the cooked fettuccine with the sauce until fully coated. Serve immediately.').
+ingredient('895', 'dry fettuccine pasta').
+ingredient('895', 'unsalted butter').
+ingredient('895', 'heavy cream').
+ingredient('895', 'salt').
+ingredient('895', 'pepper').
+ingredient('895', 'garlic salt').
+ingredient('895', 'grated Romano cheese').
+ingredient('895', 'grated Parmesan cheese').
+ingredientAndQuantity('895', '24 ounces dry fettuccine pasta').
+ingredientAndQuantity('895', '1 cup unsalted butter').
+ingredientAndQuantity('895', '3/4 pint heavy cream').
+ingredientAndQuantity('895', 'Salt to taste').
+ingredientAndQuantity('895', 'Pepper to taste').
+ingredientAndQuantity('895', '1 dash garlic salt').
+ingredientAndQuantity('895', '3/4 cup grated Romano cheese').
+ingredientAndQuantity('895', '1/2 cup grated Parmesan cheese').
+
+%%%% Recipe 896: Fettuccine Alfredo (Hamza O) %%%%
+
+
+%%%% Recipe 897: Fettuccine Alfredo (Yahya) %%%%
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%% Number of Steps per Recipe %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
