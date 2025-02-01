@@ -2,7 +2,7 @@ import os
 import redis
 from google.protobuf.json_format import MessageToDict
 import json
-import time
+import string
 import numpy as np
 from subprocess import call
 from sic_framework import SICComponentManager
@@ -11,15 +11,31 @@ from sic_framework.core.connector import SICConnector
 from sic_framework.core.message_python2 import\
     (SICConfMessage, SICMessage, SICRequest, TextMessage, TextRequest)
 from sic_framework.core.utils import is_sic_instance
-from sic_framework.devices.desktop import Desktop
 from sic_framework.devices.common_desktop.desktop_speakers import DesktopSpeakersActuator, SpeakersConf
 from sic_framework.services.text2speech.text2speech_service import \
-    (Text2Speech, Text2SpeechConf, GetSpeechRequest, SpeechResult)
+    (Text2Speech, Text2SpeechConf, GetSpeechRequest)
 from sic_framework.services.dialogflow.dialogflow import\
     (DialogflowConf, GetIntentRequest, StopListeningMessage, RecognitionResult, QueryResult, Dialogflow)
 from sic_framework.services.webserver.webserver_pca import \
     (ButtonClicked, HtmlMessage, SetTurnMessage, TranscriptMessage, WebInfoMessage, Webserver, WebserverConf)
+from importlib.resources import files
+from sic_framework.devices.desktop import Desktop
+from sic_framework.services.nlu.bert_nlu import (
+    NLU,
+    InferenceRequest,
+    InferenceResult,
+    NLUConf,
+)
+from sic_framework.services.openai_whisper_speech_to_text.whisper_speech_to_text import (
+    GetTranscript,
+    SICWhisper,
+)
+import threading
 
+
+# Note if the Transcription and Listening is taking too long for Whisper then in
+# social-interaction-cloud/sic_framework/services/openai_whisper_speech_to_text/whisper_speech_to_text.py
+# change line 68 to reduce chunk size def __init__(self, sample_rate=16000, sample_width=2, chunk_size=200):  #
 
 class EISConf(SICConfMessage):
     """
@@ -75,12 +91,23 @@ class EISComponent(SICComponent):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        # Track the last sent message for each label
+        #self._last_sent_message = None
+
+        # # Lock for thread-safe message handling
+        # self._lock = threading.Lock()
+
         # Init parameters
         # ASSUMPTION: Google TTS service will be used
         self.params.use_espeak = True
+
+        # If true then you use your intent and slot classifier including Whisper otherwise Dialogflow
+        self.params.nlu = True
+
         # Keyfile needed for Dialogflow and Google TTS
         # ASSUMPTION: This file is named 'dialogflow-keyfile.json' and added to the services/eis folder
-        self.keyfile_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dialogflow-keyfile.json")
+        if not self.params.nlu:
+            self.keyfile_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dialogflow-keyfile.json")
 
         # IP and port parameters
         # ASSUMPTION: code is run locally on a single machine, where Redis also runs
@@ -100,7 +127,10 @@ class EISComponent(SICComponent):
         self._setup_hardware()
         if not self.params.use_espeak:
             self._setup_text_to_speech()
-        self._setup_dialogflow()
+        if not self.params.nlu:
+            self._setup_dialogflow()
+        else:
+            self._setup_nlu()
         self._setup_webserver()
 
         # self.web_server.send_message(SetTurnMessage(user_turn=self.user_turn))
@@ -140,6 +170,16 @@ class EISComponent(SICComponent):
         self.dialogflow.connect(self.desktop.mic)
         self.dialogflow.register_callback(self.on_dialog)
         self.conversation_id = np.random.randint(10000)
+
+    def _setup_nlu(self):
+        self.whisper = SICWhisper()
+        self.whisper.connect(self.desktop.mic)
+        # add path to ontology and model.
+        model_path = str(files("sic_framework.services.nlu.utils.checkpoints").joinpath("model_checkpoint.pt"))
+        ontology_path = str(files("sic_framework.services.nlu.utils.data").joinpath("ontology.json"))
+        nlu_conf = NLUConf(ontology_path=ontology_path, model_path=model_path)
+        self.nlu = NLU(conf=nlu_conf)
+
 
     def on_dialog(self, message):
         if is_sic_instance(message, RecognitionResult):
@@ -194,16 +234,11 @@ class EISComponent(SICComponent):
 
         # Extract and process message content
         content = self._extract_content(message.text)
+        # Proceed with processing the message
         if content.startswith("say"):
-            # if self.user_turn:
-            #    self.logger.info("Received " + content + ", but ignoring this as it is not the agent's turn")
-            #    self.logger.info("Sending event: TextDone")  # Inform agent that we are done with their request...
-            #    self.redis_client.publish(self.marbel_channel, "event('TextDone')")
-            # else:
-                self._handle_say_command(content)
+            self._handle_say_command(content)
         elif content.startswith("webinfo"):
             self._handle_web_info_command(content)
-        # What follows is OLD
         elif content.startswith("startListening"):
             self._handle_start_listening_command()
         elif content.startswith("stopListening"):
@@ -260,10 +295,20 @@ class EISComponent(SICComponent):
         parameter_text = command.replace("webinfo(", "", 1)[:-1]
         label = parameter_text[:parameter_text.find(",")]
         message = parameter_text.replace(label+",", "", 1)
+
+
         self.logger.info(f"Sending message {message} for label {label} to server")
         self.web_server.send_message(WebInfoMessage(label, message))
 
+
     def _handle_start_listening_command(self):
+        if self.params.nlu:
+            self._nlu_handle_start_listening_command()
+        else:
+            self._dialogflow_handle_start_listening_command()
+
+
+    def _dialogflow_handle_start_listening_command(self):
         """Process 'startListening' command by interacting with Dialogflow."""
 
         # send event to MARBEL agent
@@ -292,6 +337,52 @@ class EISComponent(SICComponent):
         self.user_turn = False  # Only agent saying something can hand back turn to user (see _handle_say below)
         self.redis_client.publish(self.marbel_channel, "event('AgentTurn')")
         self.web_server.send_message(SetTurnMessage(user_turn=self.user_turn))
+        self.web_server.send_message(SetTurnMessage(user_turn=self.user_turn))
+
+    def _nlu_handle_start_listening_command(self):
+        """Process 'startListening' command by interacting with Whisper and NLU."""
+        try:
+            # Send event to MARBEL agent
+            self.logger.info("Sending event: ListeningStarted")
+            self.redis_client.publish(self.marbel_channel, "event('ListeningStarted')")
+
+            # Perform Whisper transcription
+            self.logger.info("Requesting transcript from Whisper...")
+            transcript_response = self.whisper.request(GetTranscript(timeout=3, phrase_time_limit=2))
+            transcript = getattr(transcript_response, "transcript", None)
+
+            if transcript is None or not isinstance(transcript, str):
+                raise ValueError(f"Invalid transcript: expected a string, got {type(transcript).__name__}")
+
+            self.logger.info(f"Received transcript: {transcript}")
+
+            # Send transcript to webserver
+            self.web_server.send_message(TranscriptMessage(transcript=transcript))
+
+            # Perform NLU inference
+            self.logger.info("Sending transcript to NLU for inference...")
+            result = self.nlu.request(InferenceRequest(inference_text=transcript))
+
+            # Convert NLU result to MARBEL format
+            intent_str = self._nlu_intent_string(result, transcript)
+            self.logger.info(f"Inferred intent: {intent_str}")
+
+            # Send intent percept to MARBEL agent
+            self.redis_client.publish(self.marbel_channel, intent_str)
+
+            # Finalize
+            self.logger.info("Sending event: ListeningDone")
+            self.redis_client.publish(self.marbel_channel, "event('ListeningDone')")
+            self.user_turn = False
+            self.redis_client.publish(self.marbel_channel, "event('AgentTurn')")
+            self.web_server.send_message(SetTurnMessage(user_turn=self.user_turn))
+
+        except Exception as e:
+            # Log any errors that occur during processing
+            self.logger.error(f"Error in NLU handling: {e}")
+            self.logger.debug("Exception details", exc_info=True)
+            # Optionally, send error event to MARBEL or webserver
+            self.redis_client.publish(self.marbel_channel, "event('ErrorOccurred')")
 
     def _intent_string(self, query_result: QueryResult) -> str:
         """"Process QueryResult(SICMessage) from Dialogflow component"""
@@ -310,15 +401,35 @@ class EISComponent(SICComponent):
         # Use double quotes around transcript, as transcript might include single quotes
         return f"intent({intent_name}#1#[{entities_str}]#1#{confidence}#1#\"{transcript}\"#1#{source})"
 
+    def _nlu_intent_string(self, inference_result: InferenceResult, transcript) -> str:
+        """"Process InferenceResult(SICMessage) from nlu-bert component"""
+        intent_name = inference_result.intent
+        entities_str = ""
+        if inference_result.slots:
+            entities_str = self._process_parameters(inference_result.slots)
+        confidence = round(float(inference_result.intent_confidence), 2)
+        source = "speech"  # Simply assume that speech has been used to get NLU results
+        if entities_str:
+            self.logger.info(f"Received entities: {entities_str}")
+        # Use double quotes around transcript, as transcript might include single quotes
+        return f"intent({intent_name}#1#[{entities_str}]#1#{confidence}#1#\"{transcript}\"#1#{source})"
+
     def _process_parameters(self, parameters) -> str:
         processed_entities = []
-        # Remove empty values
+        # Create a translation table to remove punctuation
+        translator = str.maketrans('', '', string.punctuation)
+
+        # Remove empty values and sanitize values
         for key, value in parameters.items():
             if isinstance(value, list) and value:
-                list_values = "#3#".join(value)
+                # Remove punctuation from each item in the list
+                sanitized_list = [item.translate(translator) for item in value]
+                list_values = "#3#".join(sanitized_list)
                 processed_entities.append(f"{key}=[{list_values}]")  # Turn list into string
             elif isinstance(value, str) and value:
-                processed_entities.append(f"{key}={value}")
+                # Remove punctuation from the string
+                sanitized_value = value.translate(translator)
+                processed_entities.append(f"{key}={sanitized_value}")
         return "#2#".join(processed_entities)
 
     def _handle_stop_listening_command(self):
@@ -373,6 +484,22 @@ class EISComponent(SICComponent):
 
 class EISConnector(SICConnector):
     component_class = EISComponent
+
+    def close(self):
+        """Ensure cleanup of the component."""
+        if hasattr(self, "component") and self.component:
+            try:
+                self.component.close()  # Close the main component
+                print("Component closed successfully.")
+            except AttributeError:
+                print("Error: Component does not have a 'close' method.")
+            except Exception as e:
+                print(f"An unexpected error occurred while closing the component: {e}")
+
+        # Notify threads to terminate
+        if hasattr(self, "shutdown_event"):
+            self.shutdown_event.set()  # Signal threads to stop
+
 
 
 def main():
