@@ -52,6 +52,13 @@
 **/
 
 /**
+* nrOfSteps(ID, Steps).
+* Represents the number of steps in a specific recipe.
+* @param ID The recipe's ID.
+* @param Steps The number of steps in the recipe.
+**/
+
+/**
 * ingredient(ID, Ingredient).
 * Represents the ingredient that is used in a specific recipe
 * @param ID The recipe's ID.
@@ -51461,3 +51468,1045 @@ ingredientAndQuantity('891', '4 frozen cod fillets').
 ingredientAndQuantity('891', 'salt'). 
 ingredientAndQuantity('891', 'pepper'). 
 ingredientAndQuantity('891', 'olive oil'). 
+
+
+
+%%%% Student Recipes
+
+%%%% Recipe 892: Chai Spice Cheesecake (Snigdha) %%%% 
+
+recipeID('892'). 
+recipeName('892', 'chai spice cheesecake'). 
+picture('892', 'https://juliemarieeats.com/wp-content/uploads/2021/10/Chai-Spice-Cheesecake.jpg').
+time('892', 60). 
+servings('892', 8). 
+cuisine('892', 'American'). 
+step('892', 1, 'Preheat the oven to 325F (163C).'). 
+step('892', 2, 'Prepare the graham cracker crust and press it into the bottom of a springform pan.'). 
+step('892', 3, 'Bake the crust for 10 minutes, then set aside to cool.'). 
+step('892', 4, 'In a large mixing bowl, beat the cream cheese until smooth.'). 
+step('892', 5, 'Add sugar, chai spice mix, and vanilla extract, and mix until combined.'). 
+step('892', 6, 'Add eggs one at a time, mixing on low speed to avoid overmixing.'). 
+step('892', 7, 'Pour the cheesecake batter onto the cooled crust.'). 
+step('892', 8, 'Bake in a water bath for 50 minutes or until the center is slightly jiggly.'). 
+step('892', 9, 'Turn off the oven and let the cheesecake cool in the oven for an hour.'). 
+step('892', 10, 'Refrigerate the cheesecake for at least 4 hours or overnight before serving.'). 
+ingredient('892', 'graham crackers'). 
+ingredient('892', 'butter'). 
+ingredient('892', 'cream cheese'). 
+ingredient('892', 'sugar'). 
+ingredient('892', 'vanilla extract'). 
+ingredient('892', 'eggs'). 
+ingredient('892', 'chai spice mix'). 
+ingredient('892', 'water'). 
+ingredientAndQuantity('892', '1 1/2 cups graham cracker crumbs'). 
+ingredientAndQuantity('892', '1/4 cup melted butter'). 
+ingredientAndQuantity('892', '3 packages (8 oz each) cream cheese, softened'). 
+ingredientAndQuantity('892', '1 cup granulated sugar'). 
+ingredientAndQuantity('892', '1 tsp vanilla extract'). 
+ingredientAndQuantity('892', '3 large eggs'). 
+ingredientAndQuantity('892', '2 tsp chai spice mix'). 
+ingredientAndQuantity('892', 'Hot water for water bath').
+
+%%%% Recipe 893: Belarusian Honey Cake (Hanna) %%%% 
+
+recipeID('893'). 
+recipeName('893', 'Belarusian Honey Cake'). 
+picture('893', 'https://cdn.lifehacker.ru/wp-content/uploads/2022/11/shutterstock_2154067297_1668017816-1280x640.jpg'). 
+time('893', 60). 
+servings('893', 6). 
+cuisine('893', 'belarusian'). 
+step('893', 1, 'Mix honey with baking soda.'). 
+step('893', 2, 'Melt the butter.'). 
+step('893', 3, 'Mix eggs with sugar.'). 
+step('893', 4, 'Add the eggs mixture to the honey mixture.'). 
+step('893', 5, 'Add the melted butter to the mixture.'). 
+step('893', 6, 'Add the flour to the entire mixture.'). 
+step('893', 7, 'Divide the mixture into 6 parts and bake the layers.'). 
+step('893', 8, 'For the creme, mix sugar with butter.'). 
+step('893', 9, 'Add sour creme to the sugar and butter mixture.'). 
+ingredient('893', 'honey'). 
+ingredient('893', 'baking soda'). 
+ingredient('893', 'butter'). 
+ingredient('893', 'eggs'). 
+ingredient('893', 'sugar'). 
+ingredient('893', 'flour'). 
+ingredient('893', 'sour creme'). 
+ingredientAndQuantity('893', '1 spoon of honey'). 
+ingredientAndQuantity('893', '1 teaspoon of baking soda'). 
+ingredientAndQuantity('893', '1 pack of butter'). 
+ingredientAndQuantity('893', '3 eggs'). 
+ingredientAndQuantity('893', 'quarter of a cup of sugar'). 
+ingredientAndQuantity('893', '15 spoons of flour'). 
+ingredientAndQuantity('893', 'half a cup of sugar (for creme)'). 
+ingredientAndQuantity('893', 'half a litre of sour creme (for creme)').
+
+%%%% Recipe 894: Philly Cheesesteak (Mohamed)%%%%
+
+recipeID('894').
+recipeName('894', 'Philly Cheesesteak').
+picture('894', 'https://www.tamingtwins.com/wp-content/uploads/2023/02/Philly-Cheesesteak-Recipe-4.jpg').
+time('894', 30).
+servings('894', 4).
+cuisine('894', 'American').
+step('894', 1, 'Slice the steak thinly across the grain and season with salt and pepper.').
+step('894', 2, 'Heat oil in a large skillet over medium-high heat.').
+step('894', 3, 'Cook the steak slices until browned and just cooked through. Remove from the skillet.').
+step('894', 4, 'In the same skillet, add sliced onions and peppers. Sauté until softened.').
+step('894', 5, 'Return the steak to the skillet and mix with the vegetables.').
+step('894', 6, 'Layer slices of provolone cheese over the mixture and allow to melt.').
+step('894', 7, 'Toast hoagie rolls lightly and fill them with the steak and cheese mixture.').
+ingredient('894', 'steak').
+ingredient('894', 'salt').
+ingredient('894', 'pepper').
+ingredient('894', 'oil').
+ingredient('894', 'onions').
+ingredient('894', 'bell peppers').
+ingredient('894', 'provolone cheese').
+ingredient('894', 'hoagie rolls').
+ingredientAndQuantity('894', '500g steak').
+ingredientAndQuantity('894', 'Salt to taste').
+ingredientAndQuantity('894', 'Pepper to taste').
+ingredientAndQuantity('894', '1 tbsp oil').
+ingredientAndQuantity('894', '2 onions, sliced').
+ingredientAndQuantity('894', '2 bell peppers, sliced').
+ingredientAndQuantity('894', '8 slices of provolone cheese').
+ingredientAndQuantity('894', '4 hoagie rolls').
+
+%%%% Recipe 895: Fettuccine Alfredo (Hamza B) %%%%
+
+recipeID('895').
+recipeName('895', 'Fettuccine Alfredo').
+picture('895', 'https://www.allrecipes.com/thmb/bV2mszvgQ_qNcoVXsFPiF8m3NTM=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/23431-to-die-for-fettuccine-alfredo-mfs-4x3-2608-0317dd4b390e4d89b36b05429469d58c.jpg').
+time('895', 20).
+servings('895', 6).
+cuisine('895', 'Italian').
+step('895', 1, 'Bring a large pot of lightly salted water to a boil. Add the fettuccine and cook until tender but still firm to the bite, about 8-10 minutes. Drain.').
+step('895', 2, 'In a large saucepan, melt the butter over low heat.').
+step('895', 3, 'Stir in the cream, and season with salt, pepper, and garlic salt. Simmer for 3-5 minutes, stirring frequently.').
+step('895', 4, 'Mix in the grated Romano and Parmesan cheeses until melted and smooth.').
+step('895', 5, 'Toss the cooked fettuccine with the sauce until fully coated. Serve immediately.').
+ingredient('895', 'dry fettuccine pasta').
+ingredient('895', 'unsalted butter').
+ingredient('895', 'heavy cream').
+ingredient('895', 'salt').
+ingredient('895', 'pepper').
+ingredient('895', 'garlic salt').
+ingredient('895', 'grated Romano cheese').
+ingredient('895', 'grated Parmesan cheese').
+ingredientAndQuantity('895', '24 ounces dry fettuccine pasta').
+ingredientAndQuantity('895', '1 cup unsalted butter').
+ingredientAndQuantity('895', '3/4 pint heavy cream').
+ingredientAndQuantity('895', 'Salt to taste').
+ingredientAndQuantity('895', 'Pepper to taste').
+ingredientAndQuantity('895', '1 dash garlic salt').
+ingredientAndQuantity('895', '3/4 cup grated Romano cheese').
+ingredientAndQuantity('895', '1/2 cup grated Parmesan cheese').
+
+%%%% Recipe 896: Fettuccine Alfredo (Hamza O) %%%%
+
+
+%%%% Recipe 897: Fettuccine Alfredo (Yahya) %%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% Number of Steps per Recipe %%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+nrOfSteps('1', 19).
+nrOfSteps('2', 22).
+nrOfSteps('3', 26).
+nrOfSteps('4', 15).
+nrOfSteps('5', 14).
+nrOfSteps('6', 16).
+nrOfSteps('7', 14).
+nrOfSteps('8', 18).
+nrOfSteps('9', 15).
+nrOfSteps('10', 8).
+nrOfSteps('11', 27).
+nrOfSteps('12', 15).
+nrOfSteps('13', 19).
+nrOfSteps('14', 18).
+nrOfSteps('15', 9).
+nrOfSteps('16', 11).
+nrOfSteps('17', 21).
+nrOfSteps('18', 12).
+nrOfSteps('19', 19).
+nrOfSteps('20', 16).
+nrOfSteps('21', 20).
+nrOfSteps('22', 12).
+nrOfSteps('23', 21).
+nrOfSteps('24', 10).
+nrOfSteps('25', 17).
+nrOfSteps('26', 12).
+nrOfSteps('27', 19).
+nrOfSteps('28', 10).
+nrOfSteps('29', 10).
+nrOfSteps('30', 10).
+nrOfSteps('31', 13).
+nrOfSteps('32', 13).
+nrOfSteps('33', 14).
+nrOfSteps('34', 19).
+nrOfSteps('35', 12).
+nrOfSteps('36', 12).
+nrOfSteps('37', 27).
+nrOfSteps('38', 11).
+nrOfSteps('39', 27).
+nrOfSteps('40', 5).
+nrOfSteps('41', 14).
+nrOfSteps('42', 11).
+nrOfSteps('43', 19).
+nrOfSteps('44', 10).
+nrOfSteps('45', 14).
+nrOfSteps('46', 15).
+nrOfSteps('47', 19).
+nrOfSteps('48', 5).
+nrOfSteps('49', 11).
+nrOfSteps('50', 10).
+nrOfSteps('51', 9).
+nrOfSteps('52', 8).
+nrOfSteps('53', 10).
+nrOfSteps('54', 10).
+nrOfSteps('55', 14).
+nrOfSteps('56', 8).
+nrOfSteps('57', 8).
+nrOfSteps('58', 11).
+nrOfSteps('59', 15).
+nrOfSteps('60', 15).
+nrOfSteps('61', 7).
+nrOfSteps('62', 14).
+nrOfSteps('63', 16).
+nrOfSteps('64', 10).
+nrOfSteps('65', 16).
+nrOfSteps('66', 10).
+nrOfSteps('67', 22).
+nrOfSteps('68', 11).
+nrOfSteps('69', 7).
+nrOfSteps('70', 13).
+nrOfSteps('71', 12).
+nrOfSteps('72', 19).
+nrOfSteps('73', 12).
+nrOfSteps('74', 13).
+nrOfSteps('75', 32).
+nrOfSteps('76', 10).
+nrOfSteps('77', 18).
+nrOfSteps('78', 13).
+nrOfSteps('79', 7).
+nrOfSteps('80', 17).
+nrOfSteps('81', 33).
+nrOfSteps('82', 26).
+nrOfSteps('83', 14).
+nrOfSteps('84', 22).
+nrOfSteps('85', 12).
+nrOfSteps('86', 10).
+nrOfSteps('87', 17).
+nrOfSteps('88', 16).
+nrOfSteps('89', 29).
+nrOfSteps('90', 17).
+nrOfSteps('91', 12).
+nrOfSteps('92', 17).
+nrOfSteps('93', 22).
+nrOfSteps('94', 22).
+nrOfSteps('95', 16).
+nrOfSteps('96', 16).
+nrOfSteps('97', 24).
+nrOfSteps('98', 15).
+nrOfSteps('99', 12).
+nrOfSteps('100', 13).
+nrOfSteps('101', 10).
+nrOfSteps('102', 13).
+nrOfSteps('103', 9).
+nrOfSteps('104', 30).
+nrOfSteps('105', 9).
+nrOfSteps('106', 10).
+nrOfSteps('107', 8).
+nrOfSteps('108', 11).
+nrOfSteps('109', 6).
+nrOfSteps('110', 15).
+nrOfSteps('111', 20).
+nrOfSteps('112', 10).
+nrOfSteps('113', 9).
+nrOfSteps('114', 13).
+nrOfSteps('115', 13).
+nrOfSteps('116', 20).
+nrOfSteps('117', 10).
+nrOfSteps('118', 11).
+nrOfSteps('119', 12).
+nrOfSteps('120', 18).
+nrOfSteps('121', 15).
+nrOfSteps('122', 15).
+nrOfSteps('123', 24).
+nrOfSteps('124', 19).
+nrOfSteps('125', 17).
+nrOfSteps('126', 17).
+nrOfSteps('127', 18).
+nrOfSteps('128', 13).
+nrOfSteps('129', 12).
+nrOfSteps('130', 22).
+nrOfSteps('131', 8).
+nrOfSteps('132', 17).
+nrOfSteps('133', 20).
+nrOfSteps('134', 18).
+nrOfSteps('135', 13).
+nrOfSteps('136', 29).
+nrOfSteps('137', 11).
+nrOfSteps('138', 14).
+nrOfSteps('139', 20).
+nrOfSteps('140', 11).
+nrOfSteps('141', 11).
+nrOfSteps('142', 13).
+nrOfSteps('143', 10).
+nrOfSteps('144', 24).
+nrOfSteps('145', 16).
+nrOfSteps('146', 18).
+nrOfSteps('147', 17).
+nrOfSteps('148', 12).
+nrOfSteps('149', 18).
+nrOfSteps('150', 26).
+nrOfSteps('151', 17).
+nrOfSteps('152', 16).
+nrOfSteps('153', 11).
+nrOfSteps('154', 13).
+nrOfSteps('155', 16).
+nrOfSteps('156', 14).
+nrOfSteps('157', 28).
+nrOfSteps('158', 16).
+nrOfSteps('159', 17).
+nrOfSteps('160', 23).
+nrOfSteps('161', 17).
+nrOfSteps('162', 9).
+nrOfSteps('163', 11).
+nrOfSteps('164', 20).
+nrOfSteps('165', 18).
+nrOfSteps('166', 19).
+nrOfSteps('167', 18).
+nrOfSteps('168', 21).
+nrOfSteps('169', 17).
+nrOfSteps('170', 18).
+nrOfSteps('171', 11).
+nrOfSteps('172', 17).
+nrOfSteps('173', 28).
+nrOfSteps('174', 13).
+nrOfSteps('175', 15).
+nrOfSteps('176', 20).
+nrOfSteps('177', 23).
+nrOfSteps('178', 26).
+nrOfSteps('179', 22).
+nrOfSteps('180', 18).
+nrOfSteps('181', 14).
+nrOfSteps('182', 17).
+nrOfSteps('183', 19).
+nrOfSteps('184', 13).
+nrOfSteps('185', 14).
+nrOfSteps('186', 14).
+nrOfSteps('187', 18).
+nrOfSteps('188', 20).
+nrOfSteps('189', 17).
+nrOfSteps('190', 17).
+nrOfSteps('191', 11).
+nrOfSteps('192', 14).
+nrOfSteps('193', 20).
+nrOfSteps('194', 8).
+nrOfSteps('195', 14).
+nrOfSteps('196', 19).
+nrOfSteps('197', 14).
+nrOfSteps('198', 22).
+nrOfSteps('199', 14).
+nrOfSteps('200', 32).
+nrOfSteps('201', 16).
+nrOfSteps('202', 15).
+nrOfSteps('203', 13).
+nrOfSteps('204', 19).
+nrOfSteps('205', 21).
+nrOfSteps('206', 13).
+nrOfSteps('207', 15).
+nrOfSteps('208', 19).
+nrOfSteps('209', 11).
+nrOfSteps('210', 19).
+nrOfSteps('211', 8).
+nrOfSteps('212', 21).
+nrOfSteps('213', 18).
+nrOfSteps('214', 14).
+nrOfSteps('215', 19).
+nrOfSteps('216', 16).
+nrOfSteps('217', 13).
+nrOfSteps('218', 18).
+nrOfSteps('219', 7).
+nrOfSteps('220', 20).
+nrOfSteps('221', 30).
+nrOfSteps('222', 20).
+nrOfSteps('223', 15).
+nrOfSteps('224', 26).
+nrOfSteps('225', 34).
+nrOfSteps('226', 20).
+nrOfSteps('227', 16).
+nrOfSteps('228', 18).
+nrOfSteps('229', 12).
+nrOfSteps('230', 11).
+nrOfSteps('231', 21).
+nrOfSteps('232', 13).
+nrOfSteps('233', 15).
+nrOfSteps('234', 19).
+nrOfSteps('235', 12).
+nrOfSteps('236', 11).
+nrOfSteps('237', 20).
+nrOfSteps('238', 14).
+nrOfSteps('239', 23).
+nrOfSteps('240', 19).
+nrOfSteps('241', 12).
+nrOfSteps('242', 19).
+nrOfSteps('243', 21).
+nrOfSteps('244', 13).
+nrOfSteps('245', 25).
+nrOfSteps('246', 14).
+nrOfSteps('247', 24).
+nrOfSteps('248', 40).
+nrOfSteps('249', 16).
+nrOfSteps('250', 15).
+nrOfSteps('251', 13).
+nrOfSteps('252', 18).
+nrOfSteps('253', 19).
+nrOfSteps('254', 23).
+nrOfSteps('255', 16).
+nrOfSteps('256', 9).
+nrOfSteps('257', 8).
+nrOfSteps('258', 15).
+nrOfSteps('259', 15).
+nrOfSteps('260', 17).
+nrOfSteps('261', 29).
+nrOfSteps('262', 30).
+nrOfSteps('263', 14).
+nrOfSteps('264', 20).
+nrOfSteps('265', 17).
+nrOfSteps('266', 14).
+nrOfSteps('267', 29).
+nrOfSteps('268', 13).
+nrOfSteps('269', 27).
+nrOfSteps('270', 30).
+nrOfSteps('271', 13).
+nrOfSteps('272', 10).
+nrOfSteps('273', 14).
+nrOfSteps('274', 15).
+nrOfSteps('275', 12).
+nrOfSteps('276', 15).
+nrOfSteps('277', 23).
+nrOfSteps('278', 19).
+nrOfSteps('279', 15).
+nrOfSteps('280', 20).
+nrOfSteps('281', 14).
+nrOfSteps('282', 10).
+nrOfSteps('283', 15).
+nrOfSteps('284', 19).
+nrOfSteps('285', 19).
+nrOfSteps('286', 23).
+nrOfSteps('287', 14).
+nrOfSteps('288', 16).
+nrOfSteps('289', 16).
+nrOfSteps('290', 19).
+nrOfSteps('291', 14).
+nrOfSteps('292', 11).
+nrOfSteps('293', 13).
+nrOfSteps('294', 17).
+nrOfSteps('295', 21).
+nrOfSteps('296', 22).
+nrOfSteps('297', 21).
+nrOfSteps('298', 18).
+nrOfSteps('299', 17).
+nrOfSteps('300', 20).
+nrOfSteps('301', 13).
+nrOfSteps('302', 21).
+nrOfSteps('303', 10).
+nrOfSteps('304', 17).
+nrOfSteps('305', 12).
+nrOfSteps('306', 10).
+nrOfSteps('307', 19).
+nrOfSteps('308', 18).
+nrOfSteps('309', 25).
+nrOfSteps('310', 9).
+nrOfSteps('311', 10).
+nrOfSteps('312', 38).
+nrOfSteps('313', 17).
+nrOfSteps('314', 28).
+nrOfSteps('315', 12).
+nrOfSteps('316', 13).
+nrOfSteps('317', 33).
+nrOfSteps('318', 25).
+nrOfSteps('319', 14).
+nrOfSteps('320', 23).
+nrOfSteps('321', 20).
+nrOfSteps('322', 18).
+nrOfSteps('323', 16).
+nrOfSteps('324', 22).
+nrOfSteps('325', 17).
+nrOfSteps('326', 22).
+nrOfSteps('327', 25).
+nrOfSteps('328', 23).
+nrOfSteps('329', 5).
+nrOfSteps('330', 23).
+nrOfSteps('331', 37).
+nrOfSteps('332', 15).
+nrOfSteps('333', 21).
+nrOfSteps('334', 16).
+nrOfSteps('335', 17).
+nrOfSteps('336', 31).
+nrOfSteps('337', 19).
+nrOfSteps('338', 10).
+nrOfSteps('339', 17).
+nrOfSteps('340', 9).
+nrOfSteps('341', 10).
+nrOfSteps('342', 18).
+nrOfSteps('343', 21).
+nrOfSteps('344', 11).
+nrOfSteps('345', 29).
+nrOfSteps('346', 10).
+nrOfSteps('347', 12).
+nrOfSteps('348', 14).
+nrOfSteps('349', 17).
+nrOfSteps('350', 23).
+nrOfSteps('351', 16).
+nrOfSteps('352', 29).
+nrOfSteps('353', 12).
+nrOfSteps('354', 17).
+nrOfSteps('355', 35).
+nrOfSteps('356', 9).
+nrOfSteps('357', 14).
+nrOfSteps('358', 26).
+nrOfSteps('359', 20).
+nrOfSteps('360', 22).
+nrOfSteps('361', 14).
+nrOfSteps('362', 19).
+nrOfSteps('363', 16).
+nrOfSteps('364', 21).
+nrOfSteps('365', 19).
+nrOfSteps('366', 35).
+nrOfSteps('367', 9).
+nrOfSteps('368', 23).
+nrOfSteps('369', 14).
+nrOfSteps('370', 27).
+nrOfSteps('371', 15).
+nrOfSteps('372', 19).
+nrOfSteps('373', 8).
+nrOfSteps('374', 21).
+nrOfSteps('375', 12).
+nrOfSteps('376', 15).
+nrOfSteps('377', 28).
+nrOfSteps('378', 12).
+nrOfSteps('379', 20).
+nrOfSteps('380', 17).
+nrOfSteps('381', 23).
+nrOfSteps('382', 20).
+nrOfSteps('383', 23).
+nrOfSteps('384', 16).
+nrOfSteps('385', 23).
+nrOfSteps('386', 15).
+nrOfSteps('387', 17).
+nrOfSteps('388', 11).
+nrOfSteps('389', 19).
+nrOfSteps('390', 28).
+nrOfSteps('391', 23).
+nrOfSteps('392', 12).
+nrOfSteps('393', 20).
+nrOfSteps('394', 21).
+nrOfSteps('395', 13).
+nrOfSteps('396', 16).
+nrOfSteps('397', 13).
+nrOfSteps('398', 13).
+nrOfSteps('399', 10).
+nrOfSteps('400', 14).
+nrOfSteps('401', 14).
+nrOfSteps('402', 27).
+nrOfSteps('403', 21).
+nrOfSteps('404', 14).
+nrOfSteps('405', 14).
+nrOfSteps('406', 17).
+nrOfSteps('407', 17).
+nrOfSteps('408', 16).
+nrOfSteps('409', 12).
+nrOfSteps('410', 12).
+nrOfSteps('411', 25).
+nrOfSteps('412', 5).
+nrOfSteps('413', 11).
+nrOfSteps('414', 21).
+nrOfSteps('415', 13).
+nrOfSteps('416', 13).
+nrOfSteps('417', 22).
+nrOfSteps('418', 18).
+nrOfSteps('419', 13).
+nrOfSteps('420', 15).
+nrOfSteps('421', 11).
+nrOfSteps('422', 17).
+nrOfSteps('423', 9).
+nrOfSteps('424', 18).
+nrOfSteps('425', 14).
+nrOfSteps('426', 20).
+nrOfSteps('427', 12).
+nrOfSteps('428', 11).
+nrOfSteps('429', 21).
+nrOfSteps('430', 34).
+nrOfSteps('431', 24).
+nrOfSteps('432', 19).
+nrOfSteps('433', 9).
+nrOfSteps('434', 20).
+nrOfSteps('435', 31).
+nrOfSteps('436', 12).
+nrOfSteps('437', 12).
+nrOfSteps('438', 18).
+nrOfSteps('439', 20).
+nrOfSteps('440', 16).
+nrOfSteps('441', 16).
+nrOfSteps('442', 13).
+nrOfSteps('443', 15).
+nrOfSteps('444', 19).
+nrOfSteps('445', 16).
+nrOfSteps('446', 18).
+nrOfSteps('447', 25).
+nrOfSteps('448', 32).
+nrOfSteps('449', 7).
+nrOfSteps('450', 19).
+nrOfSteps('451', 15).
+nrOfSteps('452', 21).
+nrOfSteps('453', 17).
+nrOfSteps('454', 22).
+nrOfSteps('455', 15).
+nrOfSteps('456', 30).
+nrOfSteps('457', 15).
+nrOfSteps('458', 16).
+nrOfSteps('459', 15).
+nrOfSteps('460', 17).
+nrOfSteps('461', 17).
+nrOfSteps('462', 16).
+nrOfSteps('463', 20).
+nrOfSteps('464', 18).
+nrOfSteps('465', 15).
+nrOfSteps('466', 6).
+nrOfSteps('467', 7).
+nrOfSteps('468', 14).
+nrOfSteps('469', 16).
+nrOfSteps('470', 16).
+nrOfSteps('471', 9).
+nrOfSteps('472', 7).
+nrOfSteps('473', 20).
+nrOfSteps('474', 22).
+nrOfSteps('475', 14).
+nrOfSteps('476', 23).
+nrOfSteps('477', 20).
+nrOfSteps('478', 14).
+nrOfSteps('479', 9).
+nrOfSteps('480', 22).
+nrOfSteps('481', 30).
+nrOfSteps('482', 18).
+nrOfSteps('483', 16).
+nrOfSteps('484', 32).
+nrOfSteps('485', 39).
+nrOfSteps('486', 21).
+nrOfSteps('487', 14).
+nrOfSteps('488', 23).
+nrOfSteps('489', 16).
+nrOfSteps('490', 10).
+nrOfSteps('491', 24).
+nrOfSteps('492', 10).
+nrOfSteps('493', 25).
+nrOfSteps('494', 11).
+nrOfSteps('495', 17).
+nrOfSteps('496', 17).
+nrOfSteps('497', 31).
+nrOfSteps('498', 21).
+nrOfSteps('499', 22).
+nrOfSteps('500', 10).
+nrOfSteps('501', 10).
+nrOfSteps('502', 16).
+nrOfSteps('503', 11).
+nrOfSteps('504', 15).
+nrOfSteps('505', 23).
+nrOfSteps('506', 11).
+nrOfSteps('507', 18).
+nrOfSteps('508', 23).
+nrOfSteps('509', 27).
+nrOfSteps('510', 19).
+nrOfSteps('511', 7).
+nrOfSteps('512', 32).
+nrOfSteps('513', 11).
+nrOfSteps('514', 9).
+nrOfSteps('515', 26).
+nrOfSteps('516', 19).
+nrOfSteps('517', 28).
+nrOfSteps('518', 37).
+nrOfSteps('519', 14).
+nrOfSteps('520', 18).
+nrOfSteps('521', 32).
+nrOfSteps('522', 26).
+nrOfSteps('523', 15).
+nrOfSteps('524', 10).
+nrOfSteps('525', 14).
+nrOfSteps('526', 15).
+nrOfSteps('527', 10).
+nrOfSteps('528', 12).
+nrOfSteps('529', 23).
+nrOfSteps('530', 11).
+nrOfSteps('531', 11).
+nrOfSteps('532', 23).
+nrOfSteps('533', 10).
+nrOfSteps('534', 20).
+nrOfSteps('535', 23).
+nrOfSteps('536', 10).
+nrOfSteps('537', 22).
+nrOfSteps('538', 11).
+nrOfSteps('539', 17).
+nrOfSteps('540', 11).
+nrOfSteps('541', 6).
+nrOfSteps('542', 10).
+nrOfSteps('543', 19).
+nrOfSteps('544', 16).
+nrOfSteps('545', 23).
+nrOfSteps('546', 20).
+nrOfSteps('547', 23).
+nrOfSteps('548', 11).
+nrOfSteps('549', 15).
+nrOfSteps('550', 15).
+nrOfSteps('551', 17).
+nrOfSteps('552', 17).
+nrOfSteps('553', 12).
+nrOfSteps('554', 19).
+nrOfSteps('555', 16).
+nrOfSteps('556', 19).
+nrOfSteps('557', 19).
+nrOfSteps('558', 24).
+nrOfSteps('559', 13).
+nrOfSteps('560', 11).
+nrOfSteps('561', 17).
+nrOfSteps('562', 20).
+nrOfSteps('563', 9).
+nrOfSteps('564', 44).
+nrOfSteps('565', 12).
+nrOfSteps('566', 16).
+nrOfSteps('567', 10).
+nrOfSteps('568', 18).
+nrOfSteps('569', 17).
+nrOfSteps('570', 15).
+nrOfSteps('571', 9).
+nrOfSteps('572', 13).
+nrOfSteps('573', 10).
+nrOfSteps('574', 23).
+nrOfSteps('575', 15).
+nrOfSteps('576', 23).
+nrOfSteps('577', 11).
+nrOfSteps('578', 17).
+nrOfSteps('579', 10).
+nrOfSteps('580', 15).
+nrOfSteps('581', 13).
+nrOfSteps('582', 15).
+nrOfSteps('583', 19).
+nrOfSteps('584', 17).
+nrOfSteps('585', 17).
+nrOfSteps('586', 18).
+nrOfSteps('587', 9).
+nrOfSteps('588', 17).
+nrOfSteps('589', 9).
+nrOfSteps('590', 22).
+nrOfSteps('591', 14).
+nrOfSteps('592', 26).
+nrOfSteps('593', 40).
+nrOfSteps('594', 21).
+nrOfSteps('595', 19).
+nrOfSteps('596', 23).
+nrOfSteps('597', 29).
+nrOfSteps('598', 17).
+nrOfSteps('599', 13).
+nrOfSteps('600', 11).
+nrOfSteps('601', 16).
+nrOfSteps('602', 7).
+nrOfSteps('603', 24).
+nrOfSteps('604', 15).
+nrOfSteps('605', 21).
+nrOfSteps('606', 25).
+nrOfSteps('607', 26).
+nrOfSteps('608', 18).
+nrOfSteps('609', 23).
+nrOfSteps('610', 16).
+nrOfSteps('611', 10).
+nrOfSteps('612', 19).
+nrOfSteps('613', 22).
+nrOfSteps('614', 22).
+nrOfSteps('615', 7).
+nrOfSteps('616', 24).
+nrOfSteps('617', 21).
+nrOfSteps('618', 12).
+nrOfSteps('619', 46).
+nrOfSteps('620', 17).
+nrOfSteps('621', 18).
+nrOfSteps('622', 18).
+nrOfSteps('623', 24).
+nrOfSteps('624', 20).
+nrOfSteps('625', 14).
+nrOfSteps('626', 12).
+nrOfSteps('627', 22).
+nrOfSteps('628', 23).
+nrOfSteps('629', 18).
+nrOfSteps('630', 49).
+nrOfSteps('631', 23).
+nrOfSteps('632', 23).
+nrOfSteps('633', 15).
+nrOfSteps('634', 20).
+nrOfSteps('635', 18).
+nrOfSteps('636', 23).
+nrOfSteps('637', 15).
+nrOfSteps('638', 15).
+nrOfSteps('639', 11).
+nrOfSteps('640', 16).
+nrOfSteps('641', 30).
+nrOfSteps('642', 15).
+nrOfSteps('643', 7).
+nrOfSteps('644', 12).
+nrOfSteps('645', 16).
+nrOfSteps('646', 20).
+nrOfSteps('647', 23).
+nrOfSteps('648', 20).
+nrOfSteps('649', 11).
+nrOfSteps('650', 24).
+nrOfSteps('651', 17).
+nrOfSteps('652', 19).
+nrOfSteps('653', 17).
+nrOfSteps('654', 18).
+nrOfSteps('655', 20).
+nrOfSteps('656', 19).
+nrOfSteps('657', 16).
+nrOfSteps('658', 12).
+nrOfSteps('659', 16).
+nrOfSteps('660', 15).
+nrOfSteps('661', 22).
+nrOfSteps('662', 18).
+nrOfSteps('663', 11).
+nrOfSteps('664', 12).
+nrOfSteps('665', 29).
+nrOfSteps('666', 15).
+nrOfSteps('667', 16).
+nrOfSteps('668', 11).
+nrOfSteps('669', 16).
+nrOfSteps('670', 25).
+nrOfSteps('671', 18).
+nrOfSteps('672', 11).
+nrOfSteps('673', 15).
+nrOfSteps('674', 13).
+nrOfSteps('675', 18).
+nrOfSteps('676', 16).
+nrOfSteps('677', 24).
+nrOfSteps('678', 18).
+nrOfSteps('679', 24).
+nrOfSteps('680', 14).
+nrOfSteps('681', 22).
+nrOfSteps('682', 9).
+nrOfSteps('683', 19).
+nrOfSteps('684', 17).
+nrOfSteps('685', 17).
+nrOfSteps('686', 17).
+nrOfSteps('687', 13).
+nrOfSteps('688', 19).
+nrOfSteps('689', 17).
+nrOfSteps('690', 14).
+nrOfSteps('691', 18).
+nrOfSteps('692', 16).
+nrOfSteps('693', 17).
+nrOfSteps('694', 17).
+nrOfSteps('695', 18).
+nrOfSteps('696', 12).
+nrOfSteps('697', 14).
+nrOfSteps('698', 14).
+nrOfSteps('699', 31).
+nrOfSteps('700', 17).
+nrOfSteps('701', 22).
+nrOfSteps('702', 12).
+nrOfSteps('703', 17).
+nrOfSteps('704', 25).
+nrOfSteps('705', 22).
+nrOfSteps('706', 14).
+nrOfSteps('707', 19).
+nrOfSteps('708', 20).
+nrOfSteps('709', 16).
+nrOfSteps('710', 20).
+nrOfSteps('711', 25).
+nrOfSteps('712', 27).
+nrOfSteps('713', 13).
+nrOfSteps('714', 23).
+nrOfSteps('715', 16).
+nrOfSteps('716', 16).
+nrOfSteps('717', 19).
+nrOfSteps('718', 12).
+nrOfSteps('719', 14).
+nrOfSteps('720', 14).
+nrOfSteps('721', 13).
+nrOfSteps('722', 19).
+nrOfSteps('723', 16).
+nrOfSteps('724', 28).
+nrOfSteps('725', 26).
+nrOfSteps('726', 24).
+nrOfSteps('727', 12).
+nrOfSteps('728', 31).
+nrOfSteps('729', 26).
+nrOfSteps('730', 26).
+nrOfSteps('731', 15).
+nrOfSteps('732', 13).
+nrOfSteps('733', 21).
+nrOfSteps('734', 24).
+nrOfSteps('735', 16).
+nrOfSteps('736', 17).
+nrOfSteps('737', 10).
+nrOfSteps('738', 30).
+nrOfSteps('739', 15).
+nrOfSteps('740', 33).
+nrOfSteps('741', 20).
+nrOfSteps('742', 15).
+nrOfSteps('743', 25).
+nrOfSteps('744', 14).
+nrOfSteps('745', 22).
+nrOfSteps('746', 15).
+nrOfSteps('747', 13).
+nrOfSteps('748', 21).
+nrOfSteps('749', 15).
+nrOfSteps('750', 20).
+nrOfSteps('751', 25).
+nrOfSteps('752', 15).
+nrOfSteps('753', 24).
+nrOfSteps('754', 15).
+nrOfSteps('755', 14).
+nrOfSteps('756', 15).
+nrOfSteps('757', 16).
+nrOfSteps('758', 13).
+nrOfSteps('759', 18).
+nrOfSteps('760', 27).
+nrOfSteps('761', 23).
+nrOfSteps('762', 23).
+nrOfSteps('763', 32).
+nrOfSteps('764', 14).
+nrOfSteps('765', 18).
+nrOfSteps('766', 21).
+nrOfSteps('767', 24).
+nrOfSteps('768', 33).
+nrOfSteps('769', 27).
+nrOfSteps('770', 33).
+nrOfSteps('771', 20).
+nrOfSteps('772', 8).
+nrOfSteps('773', 16).
+nrOfSteps('774', 15).
+nrOfSteps('775', 15).
+nrOfSteps('776', 9).
+nrOfSteps('777', 12).
+nrOfSteps('778', 13).
+nrOfSteps('779', 11).
+nrOfSteps('780', 20).
+nrOfSteps('781', 17).
+nrOfSteps('782', 20).
+nrOfSteps('783', 18).
+nrOfSteps('784', 22).
+nrOfSteps('785', 15).
+nrOfSteps('786', 19).
+nrOfSteps('787', 15).
+nrOfSteps('788', 21).
+nrOfSteps('789', 14).
+nrOfSteps('790', 19).
+nrOfSteps('791', 28).
+nrOfSteps('792', 23).
+nrOfSteps('793', 16).
+nrOfSteps('794', 17).
+nrOfSteps('795', 12).
+nrOfSteps('796', 17).
+nrOfSteps('797', 19).
+nrOfSteps('798', 23).
+nrOfSteps('799', 12).
+nrOfSteps('800', 30).
+nrOfSteps('801', 21).
+nrOfSteps('802', 16).
+nrOfSteps('803', 21).
+nrOfSteps('804', 19).
+nrOfSteps('805', 17).
+nrOfSteps('806', 17).
+nrOfSteps('807', 20).
+nrOfSteps('808', 24).
+nrOfSteps('809', 22).
+nrOfSteps('810', 18).
+nrOfSteps('811', 18).
+nrOfSteps('812', 26).
+nrOfSteps('813', 26).
+nrOfSteps('814', 26).
+nrOfSteps('815', 14).
+nrOfSteps('816', 18).
+nrOfSteps('817', 22).
+nrOfSteps('818', 15).
+nrOfSteps('819', 18).
+nrOfSteps('820', 14).
+nrOfSteps('821', 25).
+nrOfSteps('822', 22).
+nrOfSteps('823', 31).
+nrOfSteps('824', 29).
+nrOfSteps('825', 16).
+nrOfSteps('826', 17).
+nrOfSteps('827', 29).
+nrOfSteps('828', 15).
+nrOfSteps('829', 16).
+nrOfSteps('830', 23).
+nrOfSteps('831', 24).
+nrOfSteps('832', 26).
+nrOfSteps('833', 28).
+nrOfSteps('834', 14).
+nrOfSteps('835', 14).
+nrOfSteps('836', 29).
+nrOfSteps('837', 22).
+nrOfSteps('838', 12).
+nrOfSteps('839', 23).
+nrOfSteps('840', 24).
+nrOfSteps('841', 27).
+nrOfSteps('842', 45).
+nrOfSteps('843', 22).
+nrOfSteps('844', 18).
+nrOfSteps('845', 24).
+nrOfSteps('846', 18).
+nrOfSteps('847', 19).
+nrOfSteps('848', 25).
+nrOfSteps('849', 17).
+nrOfSteps('850', 27).
+nrOfSteps('851', 27).
+nrOfSteps('852', 26).
+nrOfSteps('853', 29).
+nrOfSteps('854', 15).
+nrOfSteps('855', 27).
+nrOfSteps('856', 17).
+nrOfSteps('857', 29).
+nrOfSteps('858', 20).
+nrOfSteps('859', 23).
+nrOfSteps('860', 22).
+nrOfSteps('861', 27).
+nrOfSteps('862', 13).
+nrOfSteps('863', 11).
+nrOfSteps('864', 9).
+nrOfSteps('865', 13).
+nrOfSteps('866', 8).
+nrOfSteps('867', 12).
+nrOfSteps('868', 23).
+nrOfSteps('869', 15).
+nrOfSteps('870', 34).
+nrOfSteps('871', 31).
+nrOfSteps('872', 24).
+nrOfSteps('873', 27).
+nrOfSteps('874', 14).
+nrOfSteps('875', 21).
+nrOfSteps('876', 9).
+nrOfSteps('877', 26).
+nrOfSteps('878', 22).
+nrOfSteps('879', 27).
+nrOfSteps('880', 27).
+nrOfSteps('881', 9).
+nrOfSteps('882', 16).
+nrOfSteps('883', 24).
+nrOfSteps('884', 27).
+nrOfSteps('885', 21).
+nrOfSteps('886', 15).
+nrOfSteps('887', 15).
+nrOfSteps('888', 17).
+nrOfSteps('889', 15).
+nrOfSteps('890', 4).
+nrOfSteps('891', 12).
+nrOfSteps('892', 10).
+nrOfSteps('893', 9).
+nrOfSteps('894', 7).
+nrOfSteps('895', 5).
+nrOfSteps('896', X).
+nrOfSteps('897', Y).
