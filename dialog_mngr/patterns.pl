@@ -149,7 +149,7 @@ pattern([a21noMoreFilters,
 	[agent, pictureGranted]]) :-
 	recipesFiltered(Recipes),
     	length(Recipes, Count),
-    	Count =< 10.
+    	Count =< 100.
 
 % Variant for when there are more than 100 recipes left.
 % Example:
@@ -163,7 +163,7 @@ pattern([a21noMoreFilters,
     [agent, pictureNotGranted]]) :-
     recipesFiltered(Recipes),
     length(Recipes, Count),
-    Count > 10.
+    Count > 100.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -315,7 +315,7 @@ pattern([a50recipeSelect,
 %	and the agent responds with a paraphraseRequest to the a fallback intent received.
 
 pattern([b12,
-         [user, fallbackIntent],            % The fallback intent received from Dialogflow
+         [user, fallback],            % The fallback intent received from Dialogflow
          [agent, paraphraseRequest]         % The agent responds by requesting a rephrase
         ]) :-
     currentTopLevel(a50recipeSelect).
@@ -375,6 +375,13 @@ pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
 % 	Introduce an intent 'selfIdentification' for the second dialog move of the agent 
 %	and add a pattern with pattern id c10 where the agent initiates a greeting, then
 %	self-identifies, and then expects the user to greet.
+% Define the pattern C10 for opening self-identification
+pattern([c10, 
+    [agent, greeting],              % Agent initiates with a greeting
+    [agent, selfIdentification],    % Agent follows up with self-identification
+    [user, greeting]                % Agent expects the user to respond with a greeting
+]).
+
 %
 % NB: We deviate here from Moore and Arar's taxonomy of pattern codes and also label this 
 % 	pattern c10 to simplify things from an agenda management perspective.
@@ -389,8 +396,7 @@ pattern([c10, [agent, greeting], [user, greeting]]) :- agentName('').
 % 	Add a pattern with pattern ID c30 here where the user requests more information
 %	about how the agent can assist and the agent provides an informative response.
 % Pattern C3.0: General Capability Check
-pattern([c30, [user, checkCapability], [agent, describeCapability]]) :-
-    currentTopLevel(c30).
+pattern([c30, [user, checkCapability], [agent, describeCapability]]).
 
 
 

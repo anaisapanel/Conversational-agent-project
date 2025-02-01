@@ -11,11 +11,17 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css"/>
 
+    <!-- Toast CSS -->
+    <link rel="stylesheet" href="static/css/jquery.toast.min.css" />
+
     <!-- Bootstrap JS Bundle -->
     <script src="static/js/bootstrap.bundle.min.js" defer></script>
 
     <!-- jQuery -->
     <script src="static/js/jquery-3.7.1.min.js" defer></script>
+
+    <!-- Toast JS -->
+    <script src="static/js/jquery.toast.min.js" defer></script>
 
     <!-- Socket.IO -->
     <script src="static/js/socket.io.min.js" defer></script>
@@ -102,6 +108,18 @@
             padding: 0.5rem;
             margin: 0;
         }
+
+        #catalogCount {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        #noFilters {
+            font-size: 1.2rem;
+            color: #ffffffcc;
+        }
     </style>
 </head>
 <body>
@@ -121,11 +139,19 @@
             <!-- Title -->
             <h2>What kind of recipe are you looking for?</h2>
 
+            <!-- Catalog Count -->
+            <p id="catalogCount">Catalog of 891 recipes</p>
+
             <!-- Recipe Counter -->
             <div class="alert bg-secondary text-white mx-auto">
                 <h5>
                     <span id="recipecounter"></span> recipes have the following features:
                 </h5>
+            </div>
+
+            <!-- No Filters Message -->
+            <div>
+                <p id="noFilters"></p>
             </div>
 
             <!-- Filters Section -->
@@ -134,7 +160,7 @@
                 <template id="filterCardTemplate">
                     <div class="card text-center">
                         <div class="card-body">
-                            <p class="card-text" id="filterText">Without garlic</p>
+                            <p class="card-text" id="filterText"></p>
                         </div>
                     </div>
                 </template>
@@ -146,24 +172,5 @@
             <p class="lead mb-0 text-center" id="transcript"></p>
         </footer>
     </div>
-
-    <script>
-        // Example socket code to dynamically add filters to the page
-        socket.on("filters", (filterString) => {
-            const filtersArray = filterString.split(",");  // Assume filters are comma-separated
-            const container = document.getElementById("addFiltersHere");
-            container.innerHTML = "";  // Clear previous filters
-
-            filtersArray.forEach(filter => {
-                const template = document.querySelector("#filterCardTemplate");
-                const card = template.content.cloneNode(true);
-                card.querySelector("#filterText").textContent = filter.trim();
-                container.appendChild(card);
-            });
-
-            // Update recipe counter (example: dynamically setting number)
-            document.getElementById("recipecounter").textContent = filtersArray.length;
-        });
-    </script>
 </body>
 </html>

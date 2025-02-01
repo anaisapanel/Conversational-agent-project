@@ -1,6 +1,7 @@
 import io
 import queue
 import wave
+import logging
 
 import numpy as np
 import speech_recognition as sr
@@ -14,9 +15,9 @@ from sic_framework.core.message_python2 import AudioMessage, SICMessage, SICRequ
 
 class WhisperConf(SICConfMessage):
     """
-    Provide either an openai key or a model name to run locally
-    :param openai_key: your secret OpenAI key, see https://platform.openai.com/docs/quickstart
-    :param local_model: Local OpenAI model to use, see https://github.com/openai/whisper#available-models-and-languages
+    Provide either an OpenAI key or a local model name to run Whisper locally.
+    :param openai_key: Your secret OpenAI key.
+    :param local_model: Local Whisper model name (e.g., 'tiny', 'base.en', 'small').
     """
 
     def __init__(self, openai_key=None, local_model="base.en"):
@@ -28,18 +29,16 @@ class WhisperConf(SICConfMessage):
 class GetTranscript(SICRequest):
     def __init__(self, timeout=None, phrase_time_limit=None):
         """
-        The ``timeout`` parameter is the maximum number of seconds that this will wait for a phrase to start before giving up and throwing an ``speech_recognition.WaitTimeoutError`` exception. If ``timeout`` is ``None``, there will be no wait timeout.
-        The ``phrase_time_limit`` parameter is the maximum number of seconds that this will allow a phrase to continue before stopping and returning the part of the phrase processed before the time limit was reached. The resulting audio will be the phrase cut off at the time limit. If ``phrase_timeout`` is ``None``, there will be no phrase time limit.
+        Request to get a transcript.
+        :param timeout: Maximum seconds to wait for input before timing out.
+        :param phrase_time_limit: Maximum duration for recording a phrase.
         """
         super().__init__()
-
         self.timeout = timeout
         self.phrase_time_limit = phrase_time_limit
 
 
 class Transcript(SICMessage):
-    """ """
-
     def __init__(self, transcript):
         super().__init__()
         self.transcript = transcript
@@ -58,42 +57,39 @@ class RemoteAudioDevice(sr.AudioSource):
             self.queue.put(bytes)
 
         def read(self, n_bytes):
-            # todo check n_bytes equeals chunk_size
             return self.queue.get()
 
-    def __init__(self, sample_rate=16000, sample_width=2, chunk_size=2730):
+    def __init__(self, sample_rate=16000, sample_width=2, chunk_size=4096):
         """
-        This class imitates a pyaudio device to use the speech recoginizer API
-        Default parameters are for NAO and Pepper
+        Simulates a PyAudio device for use with the speech recognizer API.
+        :param sample_rate: Audio sample rate in Hz.
+        :param sample_width: Audio sample width in bytes (default: 2 for 16-bit audio).
+        :param chunk_size: Size of audio chunks to be processed at a time.
         """
         self.SAMPLE_RATE = sample_rate
         self.SAMPLE_WIDTH = sample_width
-
         self.CHUNK = chunk_size
         self.stream = self.Stream()
 
 
 class WhisperComponent(SICComponent):
-    """
-    Dummy SICAction
-    """
-
     COMPONENT_STARTUP_TIMEOUT = 5
 
     def __init__(self, *args, **kwargs):
         super(WhisperComponent, self).__init__(*args, **kwargs)
 
-        # self.model = whisper.load_model("base.en")
+        # Initialize logging
+        self.logger = logging.getLogger(__name__)
+        self.logger.setLevel(logging.INFO)
+
+        # Initialize Whisper model or OpenAI client
         if self.params.openai_key:
             self.client = OpenAI(api_key=self.params.openai_key)
 
+        # Initialize recognizer and audio source
         self.recognizer = sr.Recognizer()
-
         self.source = RemoteAudioDevice()
-
         self.parameters_are_inferred = False
-
-        self.i = 0
 
     @staticmethod
     def get_inputs():
@@ -108,72 +104,83 @@ class WhisperComponent(SICComponent):
         return WhisperConf()
 
     def on_message(self, message):
+        """
+        Processes incoming audio messages to prepare for transcription.
+        Infers parameters such as sample rate and chunk size if not already set.
+        """
         if not self.parameters_are_inferred:
             self.source.SAMPLE_RATE = message.sample_rate
-            self.source.CHUNK = min(len(message.waveform), self.source.CHUNK)
+            self.source.CHUNK = max(min(len(message.waveform), self.source.CHUNK), 1024)
             self.parameters_are_inferred = True
             self.logger.info(
-                "Inferred sample rate: {} and chunk size: {}".format(
-                    self.source.SAMPLE_RATE, self.source.CHUNK
-                )
+                f"Inferred sample rate: {self.source.SAMPLE_RATE}, chunk size: {self.source.CHUNK}"
             )
 
         self.source.stream.write(message.waveform)
 
     def on_request(self, request):
+        """
+        Handles transcription requests by recording and transcribing audio.
+        Supports both local and OpenAI Whisper models.
+        """
         self.source.stream.clear()
-        print("Listening")
-        audio = self.recognizer.listen(
-            self.source,
-            timeout=request.timeout,
-            phrase_time_limit=request.phrase_time_limit,
-        )
-        print("Transcribing")
-        if self.params.openai_key:
-            wav_data = io.BytesIO(audio.get_wav_data())
-            wav_data.name = "SpeechRecognition_audio.wav"
-            response = self.client.audio.transcriptions.create(
-                model="whisper-1",
-                file=wav_data,
-                response_format="verbose_json",
+        self.logger.info("Listening for input...")
+        try:
+            audio = self.recognizer.listen(
+                self.source,
+                timeout=request.timeout,
+                phrase_time_limit=request.phrase_time_limit,
             )
-            transcript = response.text
-            no_speech_prob = np.mean(
-                [segment.no_speech_prob for segment in response.segments]
-            )
-            print("using online openai model")
-        else:
-            response = self.recognizer.recognize_whisper(
-                audio, language="english", model=self.params.model, show_dict=True
-            )
-            transcript = response["text"]
+            self.logger.info("Transcribing...")
 
-            no_speech_prob = np.mean(
-                [segment["no_speech_prob"] for segment in response["segments"]]
-            )
-        # print("FULL RESPONSE", response)
+            transcript = ""
+            no_speech_prob = 1.0
 
-        if no_speech_prob > 0.5:
-            print("Whisper heard silence")
-            return Transcript("")
-        print("Whisper thinks you said: " + transcript)
+            if self.params.openai_key:
+                # Use OpenAI Whisper API
+                wav_data = io.BytesIO(audio.get_wav_data())
+                wav_data.name = "SpeechRecognition_audio.wav"
+                response = self.client.audio.transcriptions.create(
+                    model="whisper-1",
+                    file=wav_data,
+                    response_format="verbose_json",
+                )
+                transcript = response.text
+                no_speech_prob = np.mean(
+                    [segment.no_speech_prob for segment in response.segments]
+                )
+                self.logger.info("Transcribed using OpenAI Whisper API")
+            else:
+                # Use local Whisper model
+                response = self.recognizer.recognize_whisper(
+                    audio, language="english", model=self.params.model, show_dict=True
+                )
+                transcript = response["text"]
+                no_speech_prob = np.mean(
+                    [segment["no_speech_prob"] for segment in response["segments"]]
+                )
+                self.logger.info("Transcribed using local Whisper model")
 
-        # with wave.open(f"audio{self.i}.wav", "wb") as f:
-        #     f.setnchannels(1)
-        #     f.setsampwidth(self.source.SAMPLE_WIDTH)  # number of bytes
-        #     f.setframerate(self.source.SAMPLE_RATE)
-        #     f.writeframesraw(audio.frame_data)
-        # self.i += 1
+            if no_speech_prob > 0.5:
+                self.logger.warning("High no-speech probability detected.")
+                return Transcript("")
 
-        return Transcript(transcript)
+            self.logger.info(f"Transcript: {transcript.strip()}")
+            return Transcript(transcript.strip())
 
+        except sr.WaitTimeoutError:
+            self.logger.error("Timeout while waiting for input.")
+            return Transcript("Timeout: No speech detected.")
+        except Exception as e:
+            self.logger.error(f"Error during transcription: {e}")
+            return Transcript("Error during transcription.")
 
 class SICWhisper(SICConnector):
-
     component_class = WhisperComponent
 
 
 def main():
+    logging.basicConfig(level=logging.INFO)
     SICComponentManager([WhisperComponent])
 
 
