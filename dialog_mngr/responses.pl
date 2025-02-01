@@ -114,6 +114,11 @@ text(greeting, "Hi there!").
 text(paraphraseRequest, "Sorry, I didn't catch that. Could you clarify your request?").
 
 % Intent: selfIdentification (for self-identification of the agent)
+% Response for the 'greeting' intent
+text(selfIdentification, Txt) :-
+    agentName(Name),
+    string_concat("My name is ", Name, Txt).
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
