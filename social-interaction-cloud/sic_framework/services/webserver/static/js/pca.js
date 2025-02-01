@@ -41,26 +41,6 @@ for (var i = 0; i < elements.length; i++) {
     elements[i].addEventListener('click', sendButtonClick, false);
 }
 
-
-// Check if the page is either closing.html or recipe_overview.html
-const isTargetPage = window.location.pathname.endsWith('closing.html') ||
-                     window.location.pathname.endsWith('recipe_overview2.html');
-
-// set to false to turn off this intercept otherwise set if statement to isTargetPage to check all incoming sockets
-if (isTargetPage) {
-    // Intercept all incoming WebSocket events
-    socket.onevent = (packet) => {
-        const eventName = packet.data[0];  // Event name
-        const eventData = packet.data.slice(1); // Event payload
-
-        console.log(`📡 Incoming WebSocket Event: ${eventName}`, eventData);
-    };
-
-    console.log("✅ WebSocket listener activated for this page.");
-} else {
-    console.log("❌ WebSocket listener not active on this page.");
-}
-
 // Dedicated event listeners for two SPECIAL BUTTONS: the 'mic' button.
 // Event listener for the mic button to toggle from off to on
 // - We need to check if button is available on the webpage, as this may not be the case, e.g. not on start webpage.
@@ -69,24 +49,15 @@ var micButton = document.getElementById('mic');
 
 if (micButton) {
     micButton.addEventListener('click', function() {
-       const isRecipeOverview = window.location.pathname.endsWith('recipe_overview.html');
-
-        if (!user_turn && isRecipeOverview) {
-           $.toast({
-                heading: 'Information',
-                text: 'It is not your turn please wait until Cookpanion is done talking.',
-                showHideTransition: 'slide',
-                hideAfter : 2000,
-                icon: 'info',
-                position: 'top-right'
-            });
-        } else {
+        if (user_turn) {
             document.getElementById('micimg').src  = 'static/images/mic_on.png';
+        } else {
+            alert("It is not your turn.")
         }
-
     });
 }
-
+let steps = [];
+let currentStepIndex = 0;
 // Event handler for successful connection
 socket.on('connect', function() {
     console.log('Connected to the server.');
@@ -128,7 +99,11 @@ socket.on("pattern", (pattern) => {
 
 // Event handler for switching turns
 socket.on("set_turn", (whoseturn) => {
-    user_turn = whoseturn === "true";
+    if (whoseturn=="true") {
+        user_turn = true;
+    } else {
+        user_turn = false;
+    }
     // If it's not the user's turn (any more), then make sure the microphone icon is mic_out
     if (!user_turn) {
         document.getElementById('micimg').src  = 'static/images/mic_out.png';
@@ -140,89 +115,89 @@ socket.on("recipecounter", (number) => {
     document.getElementById("recipecounter").innerHTML = recipecounter;
 })
 
-// Example socket code to dynamically add filters to the page
+// Example showing how to work with templates
+// Adding filters to a card deck on an HTML page
 socket.on("filters", (filterString) => {
-    const container = document.getElementById("addFiltersHere");
-    const containerNoFilters = document.getElementById("noFilters");
-    const recipeCounter = document.getElementById("recipecounter");
-
-    console.log("Received filterString:", filterString); // Debugging
-
-    // Check if filterString is empty or just contains brackets []
-    if (!filterString || filterString.trim() === "[]" || filterString.trim().length <= 2) {
-        container.innerHTML = ""; // Clear any existing filters
-        containerNoFilters.textContent = "No filters added"; // Show no filters message
-        recipeCounter.textContent = "0"; // Reset recipe counter
-        return;
+    const filtersString = filterString.substring(1, filterString.length-1);
+    if (filterString.length != 0) {
+        const filters = filtersString.split(',');
+        document.getElementById("addFiltersHere").innerHTML = "";
+        filters.forEach((element) => {
+            filterCard(element);
+        });
     }
-
-    // Clear previous filters
-    container.innerHTML = "";
-    containerNoFilters.textContent = ""; // Hide "No filters added" message
-
-    // Remove surrounding brackets if they exist and split into array
-    let cleanedFilterString = filterString.replace(/^\[|\]$/g, ''); // Remove leading and trailing []
-    const filtersArray = cleanedFilterString.split(",").map(filter => filter.trim());
-
-    // Add filters dynamically
-    filtersArray.forEach(filter => {
-        const template = document.querySelector("#filterCardTemplate");
-        const card = template.content.cloneNode(true);
-        card.querySelector("#filterText").textContent = filter;
-        container.appendChild(card);
-    });
+})
+socket.on("recipename", (recipeName) => {
+    recipeName = capitalizeWords(recipeName);
+    document.getElementById("recipe-name").innerText = recipeName;
 });
 
-// Example socket code to dynamically add recipe details to the page
-socket.on("recipeDetails", (recipeString) => {
-    console.log(recipeString)
-    const recipeData = JSON.parse(recipeString);  // Assume recipe details are sent as JSON
+socket.on("recipePicture", (imageUrl) => {
+    document.getElementById("recipe-image").src = imageUrl;
+});
+socket.on("recipeTime", (duration) => {
+    document.getElementById("recipeDuration").innerHTML = `Duration: ${duration} minutes.`;
+});
+socket.on("recipeServings", (servings) => {
+    document.getElementById("recipeServings").innerHTML = `Servings: ${servings}.`;
+});
+socket.on("recipeSteps", (recipeSteps) => {
+    recipeSteps = recipeSteps.slice(1, -1);  // Remove brackets
+    steps = recipeSteps
+        .split(/(?<=[.!])\s*,\s*/)
+        .map(step => capitalizeFirstLetter(step.trim()));
 
-    // Update recipe title and image
-    document.getElementById("recipeTitle").textContent = recipeData.name;
-    document.getElementById("recipeImage").src = recipeData.image;
-
-    // Update recipe details
-    document.getElementById("recipeDuration").textContent = `Duration: ${recipeData.duration} minutes`;
-    document.getElementById("recipeServings").textContent = `Servings: ${recipeData.servings}`;
-
-    // Update ingredients list
-    const ingredientsList = document.getElementById("ingredientsList");
-    ingredientsList.innerHTML = "";  // Clear previous ingredients
-    recipeData.ingredients.forEach(ingredient => {
+    currentStepIndex = 0;
+    document.getElementById("current-step-number").innerText = `Step 1 of ${steps.length}`;
+    document.getElementById("current-step").innerText = steps[currentStepIndex];
+    updateNavigationButtons();
+});
+socket.on("recipeIngredients", (ingredientsData) => {
+    ingredientsData = ingredientsData.slice(1, -1);
+    const ingredients = ingredientsData.split(',').map(ingredient => ingredient.trim());
+    const ingredientsList = document.getElementById("recipe-ingredients");
+    ingredientsList.innerHTML = "";
+    ingredients.forEach(ingredient => {
         const listItem = document.createElement("li");
-        listItem.classList.add("list-group-item");
-        listItem.textContent = `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`;
+        listItem.innerText = capitalizeFirstLetter( ingredient);
         ingredientsList.appendChild(listItem);
     });
+});
+// Create and add a single card for a filter based on the template in the HTML file
+// See also https://www.w3schools.com/tags/tag_template.asp
+function filterCard(filter) {
+    let filterTemplate = document.querySelector('#filterCardTemplate');
+    const card = filterTemplate.content.cloneNode(true);
+    card.querySelector('#filterText').innerHTML = filter;
+    document.getElementById("addFiltersHere").appendChild(card);
+}
+function capitalizeFirstLetter(str) {
+    if (!str) return "";
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
 
-    // Update instructions list
-    const instructionsList = document.getElementById("instructionsList");
-    instructionsList.innerHTML = "";  // Clear previous instructions
-    recipeData.instructions.forEach((step, index) => {
-        const listItem = document.createElement("li");
-        listItem.classList.add("list-group-item");
-        listItem.textContent = step;
-        instructionsList.appendChild(listItem);
-    });
+function capitalizeWords(str) {
+    return str.split(' ').map(word => capitalizeFirstLetter(word)).join(' ');
+}
+function updateNavigationButtons() {
+    document.querySelector('[data-role="prev-step"]').disabled = currentStepIndex === 0;
+    document.querySelector('[data-role="next-step"]').disabled = currentStepIndex === steps.length - 1;
+}
+
+document.querySelector('[data-role="next-step"]').addEventListener("click", () => {
+    if (currentStepIndex < steps.length - 1) {
+        currentStepIndex++;
+        document.getElementById("current-step").innerText = steps[currentStepIndex];
+        document.getElementById("current-step-number").innerText = `Step ${currentStepIndex + 1} of ${steps.length}`;
+        updateNavigationButtons();
+    }
 });
 
-// Handle incoming recipe data and dynamically create recipe cards
-socket.on("recipes", (recipesString) => {
-    console.log(recipesString)
-    const recipesArray = JSON.parse(recipesString);  // Assume recipes are sent as JSON
-    const container = document.getElementById("recipesContainer");
-    container.innerHTML = "";  // Clear previous recipes
-
-    recipesArray.forEach(recipe => {
-        const template = document.querySelector("#recipeCardTemplate");
-        const card = template.content.cloneNode(true);
-
-        // Populate card with recipe data
-        card.querySelector("#recipeTitle").textContent = recipe.name;
-        card.querySelector("#recipeImage").src = recipe.image;
-        card.querySelector("#recipeDescription").textContent = `Time: ${recipe.time} min, Servings: ${recipe.servings}`;
-
-        container.appendChild(card);
-    });
+document.querySelector('[data-role="prev-step"]').addEventListener("click", () => {
+    if (currentStepIndex > 0) {
+        currentStepIndex--;
+        document.getElementById("current-step").innerText = steps[currentStepIndex];
+        document.getElementById("current-step-number").innerText = `Step ${currentStepIndex + 1} of ${steps.length}`;
+        updateNavigationButtons();
+    }
 });

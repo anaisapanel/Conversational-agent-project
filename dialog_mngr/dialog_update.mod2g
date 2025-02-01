@@ -337,7 +337,8 @@ module dialog_update {
 		then delete(recipeCounter(M))+insert(recipeCounter(N))+webinfo('recipecounter', N).
 		
 	if filters_to_strings(Strings) then webinfo('filters', Strings).  
-	
+	if currentRecipe(RecipeID), recipeName(RecipeID, RecipeName ), picture(RecipeID, Picture), time(RecipeID, Time), servings(RecipeID, N), steps(RecipeID, Steps), ingredientsAndQuantity(RecipeID, Ingredients)
+		then webinfo('recipename', RecipeName) + webinfo('recipePicture', Picture) + webinfo('recipeTime', Time) + webinfo('recipeServings', N) + webinfo('recipeSteps',Steps) + webinfo('recipeIngredients',Ingredients).
 	
 
 	

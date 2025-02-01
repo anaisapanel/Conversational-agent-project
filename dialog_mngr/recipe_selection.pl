@@ -32,6 +32,10 @@ currentRecipe(RecipeID) :- memoryKeyValue('recipe', RecipeName), recipeName(Reci
 % Instruction: Add a definition for ingredients/2 here.
 ingredients(RecipeID, IngredientList) :-
     findall(Ingredient, ingredient(RecipeID, Ingredient), IngredientList).
+    
+
+ingredientsAndQuantity(RecipeID, IngredientList) :-
+    findall(Ingredient, ingredientAndQuantity(RecipeID, Ingredient), IngredientList).
 
 
 % Project Assignment: Capability 6: Filter by Number of Ingredients & Recipe Steps

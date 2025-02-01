@@ -60,21 +60,42 @@
             background-color: #f8f9fa;
             border-radius: 10px;
             color: #333;
+            width: 85vw;
         }
 
-        .card img {
-            max-width: 100%;
-            border-radius: 10px;
+        .recipe-card img {
+            width: 100%;
+            max-height: 300px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
         }
 
         .card-section {
             margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .list-group {
             text-align: left;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
         }
 
+        .list-group li {
+            padding: 0.5rem 1rem;
+            background-color: #ffffff;
+            color:black;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
         .mic-button {
             padding: 0.8rem;
             background-color: #007bff;
@@ -103,33 +124,35 @@
             <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background image" />
 
             <!-- Recipe Title and Image -->
-            <h2 id="recipeTitle">Recipe Name</h2>
+            <h2 id="recipe-name">Loading recipe...</h2>
             <div class="recipe-card">
-                <img id="recipeImage" src="static/images/placeholder.png" alt="Recipe Image" />
+                <img id="recipe-image" src="https://i.pinimg.com/originals/ee/1d/08/ee1d081c5bdf966b058c1a6588e73e8a.gif" alt="Recipe Image" />
             </div>
+
 
             <!-- Recipe Details -->
             <div class="card-section">
                 <h4>Details</h4>
-                <p id="recipeDuration">Duration: 0 minutes</p>
-                <p id="recipeServings">Servings: 0</p>
+                <p id="recipeDuration">Loading duration...</p>
+                <p id="recipeServings">Loading servings...</p>
             </div>
 
             <!-- Ingredients List -->
             <div class="card-section">
                 <h4>Ingredients</h4>
-                <ul class="list-group" id="ingredientsList">
-                    <!-- Dynamic ingredients will be inserted here -->
+                <ul class="list-group" id="recipe-ingredients">
                 </ul>
             </div>
 
             <!-- Instructions List -->
             <div class="card-section">
                 <h4>Instructions</h4>
-                <ol class="list-group list-group-numbered" id="instructionsList">
-                    <!-- Dynamic instructions will be inserted here -->
-                </ol>
+                <p id="current-step-number"></p>
+                <p id="current-step"></p>
+                <button data-role="prev-step" class="btn mic-button" disabled>Previous Step</button>
+                <button data-role="next-step" class="btn mic-button" >Next Step</button>
             </div>
+
         </main>
 
         <!-- Footer -->
