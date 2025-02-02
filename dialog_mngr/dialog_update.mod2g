@@ -323,6 +323,7 @@ module dialog_update {
 	%%% SEND INFO TO WEBSERVER															%%%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% Agent coordinates turn taking
+	if expectedIntent(Actor, Intent), Actor = agent, Intent=pictureGranted then webinfo('picture', 'granted').
 	if expectedIntent(agent, _), userTurn
 		then delete(userTurn) + webinfo('set_turn', false).
 	if expectedIntent(user, _), not(userTurn)

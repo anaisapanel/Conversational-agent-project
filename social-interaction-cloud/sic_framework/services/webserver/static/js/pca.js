@@ -114,7 +114,11 @@ socket.on("recipecounter", (number) => {
     recipecounter = number;
     document.getElementById("recipecounter").innerHTML = recipecounter;
 })
-
+socket.on("picture", (granted) => {
+    if(granted==="granted"){
+        window.location.href = "recipe_overview2.html";
+    }
+});
 // Example showing how to work with templates
 // Adding filters to a card deck on an HTML page
 socket.on("filters", (filterString) => {
