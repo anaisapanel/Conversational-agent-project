@@ -239,6 +239,7 @@ By addressing these limitations and continuously refining its capabilities, Tony
 
 ## Appendix 
 
+#### Analysis of the response time of the agent in the pilot study 
 Conversation 1 (dialogmngr\_25-01-28\_17.41.27.cvs):
 
 | Time | Text |  |  |  |  |  | Response time |
@@ -280,9 +281,14 @@ Conversation 3 (dialogmngr\_25-01-28\_18.04.39):
 | 18:05:11 | agent says: "pepperoni pizza pasta is a great choice" |  |  |  |  |  |  |
 | Average |  |  |  |  |  |  | 00:00:12 |
 
-Survey:  
+#### Survey that was used for the pilot study: 
+<img width="690" alt="Screenshot 2025-02-02 at 22 22 29" src="https://github.com/user-attachments/assets/001e3ec1-f7e2-4e8a-8492-e4877c7cabd7" />
 
-Recipes for which the YouTube link is available:
+<img width="690" alt="Screenshot 2025-02-02 at 22 23 08" src="https://github.com/user-attachments/assets/8d5c9568-4d97-4e59-af4e-3b5ef5a17776" />
+
+<img width="690" alt="Screenshot 2025-02-02 at 22 23 13" src="https://github.com/user-attachments/assets/017703ea-8894-4f8c-b201-80e05dd4165b" />
+
+#### Recipes for which the YouTube link is available:
 crispy pork spring rolls
 mapu tofu
 crispy sausage peanut noodles
