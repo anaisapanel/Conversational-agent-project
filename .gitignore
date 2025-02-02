@@ -181,3 +181,4 @@ cython_debug/
 
 *.bat
 *.bat
+/social-interaction-cloud/sic_framework/services/nlu/utils/checkpoints
