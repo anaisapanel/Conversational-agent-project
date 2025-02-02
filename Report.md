@@ -14,9 +14,14 @@ Hamza el Bouazzati hbo226 h.el.bouazzati@studen.vu.nl
 
 ## Introduction 
 
+### Introduction to the Project 
+
 Conversational agent is one of the most ambitious technologies for communication, as it implements the conversation, an essential aspect of communication, to build a relationship with humans \[2\]. To understand the user’s input and to be able to process it, conversational agents use Natural Language Understanding(NLU). The functions that NLU performs are intensifying the user’s intent and identifying key entities \[4\]. Agents can be general or topic specific. A general conversational agent can use visual and verbal tools for a conversation across various topics, whereas a topic specific agent focuses on the conversations about a particular topic. For example, a conversational recipe recommendation agent focuses on tailoring the user preferences regarding the recipe preference \[1\]. The purpose of the recipe recommending agent is to create personalised dish recommendations. Ultimately, conversational agents, like recipe recommendation ones, aim to enhance the personalized interactions through NLU and some by concentrating on certain subjects.   
 
 Task-Oriented Spoken Dialogue Systems(TOSDS) are used for task specific requests to achieve a specific goal. They are not used to converse on a wide range of topics, but rather task specific preferences with the agenda of reaching a defined goal. The difference between topic specific conversational agents and TOSDS is that conversational agents are non-task based while TOSDS are task-based \[5\]. TOSDS usually guide the conversation by providing information to efficiently complete the dialog. In the case of handling recipe recommendations, TOSDS focus on aiding the user with meal selection based on a variety of filters. To manage the structured tasks TOSDS use NLU and dialog management, in recipe selection TOSDS guide the conversation by ensuring that the user provides relevant information to finish the task \[3\].   
+
+### Goals of the Research
+
 The objective of this report is to create an agent that effectively and efficiently fulfils user requirements for recipe filtering. The agent will be capable of accommodating user preferences  by filtering recipes based on various criteria: cuisine, ingredients, dietary restrictions, duration, type of the meal, etc. It will be able to offer both inclusion, which lets users choose their favourite ingredients or cuisines, and exclusion filtering, which allows undesirable items to be removed from search results.  
 
 It will be able to filter out the recipes by inclusion, including the ingredients or cuisines that the user prefers, or by exclusion, avoiding the undesirable elements.
@@ -121,11 +126,15 @@ To assess the effectiveness of the intent and slot classifier, standard performa
 
 
 ## Exclusion 
-
+### Implementation
 The exclusions implemented to the agent include filtering by ingredient, cuisines, diet restrictions and ingredient type. The exclusion for the ingredient filtering requires the user to request the agent to filter out the recipes that do not include that specific ingredient. Similarly, the filtering by cuisines aids the user to exclude dishes from a particular cuisine. The exclusion of dietary restriction allows the user to remove the recipes that belong to a specific diet. For example, if the user does not like vegan food, then the agent will filter out all the vegan recipes. Additionally, the filtering of the ingredient type enables the user to filter out the recipes containing a category of ingredients. For example, the user does not prefer to consume chicken, so the agent would filter out all the recipes that include chicken breast, wings, etc.   
 The approaches used to implement the exclusions in the model are negation-slot approach and rule-based approach. These approaches include modifications of Prolog rules and ontology updates. New rules were added to the recipe filtering file to allow exclusion rules as the inverse of filtering by inclusion. In the result, four more rules were added for the recipe selection. Additionally, to ensure proper filtering by exclusion, the ontology was updated. The updated ontology now includes the slot for negation, enabling the agent to identify when the user specifies exclusions using words like ‘not’, ‘without’ and similar. If the ontology was not updated, then the agent would have not been able to correctly recognize the input from the user and it would lead to  errors.   
 
-The strength of the exclusion mechanism that was chosen are improved user experience, structured rules and dynamic filtering. The exclusions allow the user to exclude ingredients, cuisines without having to manually check the recipes themselves, which improves the experience. The structured rules have an explicit definition of the rules, allowing effective filtering. The agent is also able to adapt to the modifications dynamically, enchanting a personalized experience.   
+### Advantages and Disadvantages
+
+The strength of the exclusion mechanism that was chosen are improved user experience, structured rules and dynamic filtering. The exclusions allow the user to exclude ingredients, cuisines without having to manually check the recipes themselves, which improves the experience. The structured rules have an explicit definition of the rules, allowing effective filtering. The agent is also able to adapt to the modifications dynamically, enchanting a personalized experience.  
+
+### Limitations of Exclusions and Performance Analysis
 
 The limitations of the exclusion mechanism include dependence on the ontology and limit in interpreting complex sentences. Since a new slot for negation had to be introduced, requiring a creation of a new example dataset for training and additional training, which results in more computational power. Additionally, the agent struggles with complex sentences and is not able to process the request properly. For example, if the user asks for a recipe that avoids all dairy except the aged cheeses, which are virtually lactose free, the agent would just remove all recipes with dairy in them rather than correctly applying the exception.   
 
@@ -138,13 +147,15 @@ The inclusion-only model is more limited in the capabilities than a model that c
 
 The extensions to the pipeline enhanced the recipe filtering capabilities and user interaction. These features add on to the baseline requirements, making the agent more dynamic, user-friendly and flexible. 
 
-The new features that were added include adding a YouTube link for some recipes and embedding it into the page to make it more interactive. This allows the users to have an option of watching the recipe video, so the dish preparation is easier to make. Another feature is also interactive, it lets the user click on the recipe and considers it as confirmation, so the user does not have to confirm it verbally. The recipe filtering has been expanded as well, allowing for more personalisation and adaptability to the users requests. There are some new modifications to the visual aspect, now when the recipe is chosen, the user can guide through the steps using additional buttons. Moreover, when the user reaches the end of the conversation, it is now possible to restart the agent and return to the starting page, allowing for a smoother interaction. 
+The new features that were added include adding a YouTube link, as detailed in the appendix, for some recipes and embedding it into the page to make it more interactive. This allows the users to have an option of watching the recipe video, so the dish preparation is easier to make. Another feature is also interactive, it lets the user click on the recipe and considers it as confirmation, so the user does not have to confirm it verbally. The recipe filtering has been expanded as well, allowing for more personalisation and adaptability to the users requests. There are some new modifications to the visual aspect, now when the recipe is chosen, the user can guide through the steps using additional buttons. Moreover, when the user reaches the end of the conversation, it is now possible to restart the agent and return to the starting page, allowing for a smoother interaction. 
 
 The motivation behind these extensions was to make the users experience more customised and engaging. The added criterias make the agent more accessible, due to the video integration that makes cooking easier as users can follow video tutorials. Moreover, the agent is now more efficient, as the users have an option to filter by more features that fulfil more of their preferences. The user experience is enhanced as the agent is faster and it also can be used as a learning technique, so the agent has the potential to improve based on that feedback. 
 
 The extensions make the agent stand out by offering a highly interactive and intelligent recipe filtering that goes beyond the basic requirements. The improvements offer a wider customisation and interactivity capabilities. The improved recipe filtering, the incorporation of additional visual features make the agent more engaging and personalised. The updates make the platform not just more user friendly and approachable, but also give a more dynamic and effective system, improving the users cooking abilities and experience. 
 
 ## Pilot User Study
+
+### Setup of the Research
 
 The users for the pilot study consisted of university students. The users were asked to perform tasks focused on recipe filtering by inclusion by ingredients, cuisine and dietary restriction.   
 Methodology:   
@@ -180,7 +191,9 @@ Extra case: Filtering by specific name
 
 1. The user says a specific name of a recipe from the database  
 2. The agent filters recipes to find that specific one   
-3. The agent provides the recipe card 
+3. The agent provides the recipe card
+
+### Results and Analysis
 
 For quantitative data the logs files from the conversations were analysed. The evaluation was focused on success rate, error rate and average response time analysis. From the total of 30 conversational logs recorded, the agent successfully responded and processed intents in only 9 cases. However, only 3 conversations resulted in successfully providing a recipe for the user’s preference. The response time for the cuisine filtering (conversation 2\) took the longest due to a conflict between two cuisines.As the result, the agent had to revert the initial filter and add the new one, increasing the processing time. Additionally, the quickest response occurred when the agent searched for a recipe based on a name. However, there is a limitation to this method, as other trials were unsuccessful because the agent required an exact name match to retrieve the correct recipe.    
 For qualitative data collection surveys and observations were used. The surveys aid in collecting user feedback and observations outline the errors and how robust and effective the user agent interaction is.   
@@ -198,13 +211,30 @@ Filtering by diet preference was the most challenging task. The agent was unable
 
 ## Conclusion
 
-Conclusion 
+### Conclusion 
+In conclusion, the agent created extends beyond the basic requirements by enhancing the user experience and making the interaction smoother. There were new features added such as having a youtube link to the tutorial, improved personalisation and interaction improvements. The exclusion mechanisms allowed a more customizable approach, as the user is able to filter out the unwanted ingredients, cuisines and dietary restrictions.  The agent is able to perform the filtering by inclusion, as the pilot study shows the agent can perform the majority of filtering seamlessly. However, the results have also shown that there is room for improvement, particularly with response time, dietary restrictions and managing user requests. The results show that despite certain limitations, the agent has a potential to be more flexible and valuable to the users. Further enhancements and modifications may improve the agent’s performance and adaptability. 
 
-Strengths and weaknesses 
+### Strengths and weaknesses 
+Overall, the things that went well include innovative solutions. For example, the ideas for the extensions include some creative solutions like adding a link to the video tutorial or adding features for following the instructions of the recipe with the help of extra buttons. 
+The challenges that were faced include insufficient communication and technical issues. In some parts of the development of the agent there was miscommunication that caused a lot of drawbacks. Additionally, there was a decision made on switching from Dialog Flow to NLU and Whisper that affected the response time of the agent, causing it to be slower. Additionally it affected the pilot study too, as the agent would pick up everything it would hear which led to a lot of spoiled trials. 
 
-Limitations and Future Works  
+### Limitations and Future Works  
 Tony Macaroni currently faces challenges with ambiguous user queries. If a request lacks specificity, the agent may require multiple clarification steps, potentially reducing efficiency. Additionally, when no matching recipes are found, the system prompts users to adjust their criteria, but future improvements could enhance how suggestions are generated.  
 Another limitation is the lack of real-time feedback mechanisms that allow users to rate and refine their preferences dynamically. Enhancing user interaction with AI-driven feedback loops could further improve personalization and recommendation accuracy.  
 Future iterations of Tony Macaroni will focus on enhancing natural language processing (NLP) capabilities, incorporating more advanced AI models for better intent classification and response generation. Improving voice interaction technology and integrating a robust user feedback system will further enhance the experience, making Tony Macaroni more adaptive and user-friendly.  
 By addressing these limitations and continuously refining its capabilities, Tony Macaroni aims to become a more powerful and personalized conversational agent for recipe recommendations.
+
+## Reference List: 
+
+\[1\] Álvaro Mendes Samagaio, Henrique Lopes Cardoso, and David S.M. Ribeiro, “A Chatbot for Recipe Recommendation and Preference Modeling,” pp. 389–402, Jan. 2021, doi: [https://doi.org/10.1007/978-3-030-86230-5\_31](https://doi.org/10.1007/978-3-030-86230-5_31). 
+
+\[2\] L. Clark *et al.*, “What Makes a Good Conversation?,” *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems \- CHI ’19*, 2019, doi: [https://doi.org/10.1145/3290605.3300705](https://doi.org/10.1145/3290605.3300705). 
+
+\[3\] W. Wang, Z. Zhang, J. Guo, Y. Dai, B. Chen, and W. Luo, “Task-Oriented Dialogue System as Natural Language Generation,” *Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval*, Jul. 2022, doi: [https://doi.org/10.1145/3477495.3531920](https://doi.org/10.1145/3477495.3531920). 
+
+\[4\] X. Liu, Arash Eshghi, Pawel Swietojanski, and V. Rieser, “Benchmarking Natural Language Understanding Services for Building Conversational Agents,” *Lecture notes in electrical engineering*, pp. 165–183, Jan. 2021, doi: [https://doi.org/10.1007/978-981-15-9323-9\_15](https://doi.org/10.1007/978-981-15-9323-9_15). 
+
+\[5\] Y. Jiang Zhao, Y. Ling Li, and M. Lin, “A Review of the Research on Dialogue Management of Task-Oriented Systems,” *Journal of Physics: Conference Series*, vol. 1267, p. 012025, Jul. 2019, doi: [https://doi.org/10.1088/1742-6596/1267/1/012025](https://doi.org/10.1088/1742-6596/1267/1/012025). 
+
+
 
