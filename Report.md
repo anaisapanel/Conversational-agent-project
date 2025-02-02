@@ -1,3 +1,17 @@
+# Title 
+
+### Group M5
+
+### Members:
+
+Snigdha Sharma ssh378 s.sharma7@student.vu.nl  
+Hanna Miranovich hmi103 h.s.miranovich@student.vu.nl  
+Mohamed Marghich mma759 m.marghich@student.vu.nl  
+Hamza el Otmani hot201 h.el.otmani2@student.vu.nl  
+Yahya Addahmani yad202 y.addahmani@student.vu.nl  
+Hamza el Bouazzati hbo226 h.el.bouazzati@studen.vu.nl
+
+
 ## How the Conversational Agent Works
 
 The conversational agent is designed to assist users in discovering and selecting recipes tailored to their preferences. It supports various filtering options, such as dietary restrictions, ingredient exclusions, and cuisine preferences, while also providing structured cooking instructions to enhance user experience. The agent interacts dynamically with users, ensuring an intuitive and adaptable flow.
