@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Recipe Overview</title>
+    <title>Recipe Overview 2</title>
 
     <!-- Suppress favicon.ico request -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo="/>
@@ -11,11 +11,17 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css"/>
 
+    <!-- Toast CSS -->
+    <link rel="stylesheet" href="static/css/jquery.toast.min.css" />
+
     <!-- Bootstrap JS Bundle -->
     <script src="static/js/bootstrap.bundle.min.js" defer></script>
 
     <!-- jQuery -->
     <script src="static/js/jquery-3.7.1.min.js" defer></script>
+
+    <!-- Toast JS -->
+    <script src="static/js/jquery.toast.min.js" defer></script>
 
     <!-- Socket.IO -->
     <script src="static/js/socket.io.min.js" defer></script>
@@ -26,12 +32,11 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
             text-align: center;
-            margin: 0;
-            padding: 0;
             height: 100vh;
             overflow: hidden;
-            background: linear-gradient(to bottom, #3a3a3a, #1f1f1f);
+            margin: 0;
         }
 
         .bg-image {
@@ -42,46 +47,34 @@
             height: 100vh;
             z-index: -1;
             object-fit: cover;
-            filter: brightness(0.5);
+            filter: brightness(0.6);
         }
 
         .content-container {
-            margin-top: 8vh;
+            margin-top: 5vh;
             padding: 2rem;
-            background: rgba(0, 0, 0, 0.8);
-            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
             color: white;
-            max-width: 90%;
+            width: 75%;
             margin-left: auto;
             margin-right: auto;
         }
 
         .navbar {
             background-color: transparent;
-            padding: 1rem;
         }
 
         h2 {
             color: white;
-            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
         }
 
         .card {
-            border: 2px solid #07bc4c;
-            margin: 1rem;
-            max-width: 16rem;
             background-color: #f8f9fa;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-        }
-
-        .card img {
-            max-height: 10rem;
-            object-fit: cover;
+            border: 2px solid #07bc4c;
+            margin: 0.5rem;
+            max-width: 12rem;
         }
 
         .card-body {
@@ -89,7 +82,7 @@
             font-size: 1rem;
         }
 
-        .mic-button {
+        #mic {
             padding: 0.8rem;
             background-color: #007bff;
             border: none;
@@ -97,18 +90,18 @@
             transition: background-color 0.3s ease;
         }
 
-        .mic-button img {
+        #mic img {
             width: 1.5rem;
         }
 
-        .alert {
-            padding: 1rem;
-            font-size: 1.2rem;
+        footer {
+            background: #000;
+            color: white;
         }
 
-        footer {
-            background: rgba(255, 255, 255, 0.9);
-            font-weight: bold;
+        #transcript {
+            padding: 0.5rem;
+            margin: 0;
         }
     </style>
 </head>
@@ -116,7 +109,7 @@
     <div id="main">
         <!-- Navbar with microphone button -->
         <nav class="navbar mb-1">
-            <button class="btn mic-button" id="mic">
+            <button class="btn" id="mic">
                 <img id="micimg" src="static/images/mic_out.png" alt="Microphone Icon (off)" />
             </button>
         </nav>
@@ -127,23 +120,21 @@
             <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background image" />
 
             <!-- Title -->
-            <h2>Here are some recipes you might like!</h2>
+            <h2>Here are recipes that match your criteria!</h2>
 
-            <!-- Recipe Cards Container -->
-            <div class="row justify-content-center" id="recipesContainer">
-                <!-- Dynamic recipe cards will be inserted here -->
-            </div>
-
-            <!-- Recipe Card Template -->
-            <template id="recipeCardTemplate">
-                <div class="card text-center">
-                    <img class="card-img-top" id="recipeImage" src="static/images/placeholder.png" alt="Recipe Image" />
-                    <div class="card-body">
-                        <h5 class="card-title" id="recipeTitle">Recipe Name</h5>
-                        <p class="card-text" id="recipeDescription">Time: X min, Servings: Y</p>
+            <!-- Recipe Cards Section -->
+            <div class="row justify-content-center">
+                <div class="card-deck" id="addRecipesHere"></div>
+                <template id="recipeCardTemplate">
+                    <div class="card text-center">
+                        <img src="static/images/placeholder.png" class="card-img-top" alt="Recipe Image" />
+                        <div class="card-body">
+                            <h5 class="card-title" id="recipeTitle">Recipe Name</h5>
+                            <p class="card-text" id="recipeDetails">Time: N/A, Servings: N/A</p>
+                        </div>
                     </div>
-                </div>
-            </template>
+                </template>
+            </div>
         </main>
 
         <!-- Footer -->
@@ -151,5 +142,34 @@
             <p class="lead mb-0 text-center" id="transcript"></p>
         </footer>
     </div>
+
+    <script>
+        // Function to dynamically add recipe cards
+        function addRecipeCards(recipes) {
+            const container = document.getElementById("addRecipesHere");
+            container.innerHTML = "";  // Clear existing cards
+
+            recipes.forEach(recipe => {
+                const template = document.getElementById("recipeCardTemplate").content.cloneNode(true);
+                
+                // Fill in recipe data
+                template.querySelector("img").src = recipe.image || "static/images/placeholder.png";
+                template.querySelector("#recipeTitle").textContent = recipe.name || "Recipe Name";
+                template.querySelector("#recipeDetails").textContent = `Time: ${recipe.time || "N/A"} min, Servings: ${recipe.servings || "N/A"}`;
+
+                // Add card to the container
+                container.appendChild(template);
+            });
+        }
+
+        // Example usage with dummy recipes (replace with socket data)
+        const dummyRecipes = [
+            { name: "Spaghetti Bolognese", image: "https://via.placeholder.com/150", time: 30, servings: 4 },
+            { name: "Chicken Curry", image: "https://via.placeholder.com/150", time: 45, servings: 3 }
+        ];
+
+        // Add dummy recipes to the page for testing
+        addRecipeCards(dummyRecipes);
+    </script>
 </body>
 </html>

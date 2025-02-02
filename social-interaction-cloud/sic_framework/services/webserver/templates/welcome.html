@@ -93,10 +93,10 @@
             micButton.addEventListener('click', function() {
                 if (!user_turn) {
                    $.toast({
-                        heading: 'Information',
-                        text: 'Hello, and welcome to Cookpanion.\nTo proceed please start with a greeting!',
+                        heading: 'Important!',
+                        text: 'Hello, and welcome to Tony.\nTo proceed please start with a greeting!',
                         showHideTransition: 'slide',
-                        hideAfter : 3000,
+                        hideAfter : 10000,
                         icon: 'info',
                         position: 'top-right'
                     });
@@ -114,7 +114,7 @@
         <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background image" />
 
         <main class="container-fluid">
-            <h2>WELCOME, my name is Cookpanion</h2>
+            <h2>WELCOME, my name is Tony Macaroni</h2>
         </main>
 
         <button class="btn" id="mic">
@@ -123,7 +123,7 @@
 
         <!-- Footer for transcript -->
         <footer class="fixed-bottom">
-            <p class="lead mb-0 bg-dark text-center" id="transcript">Transcript will appear here...</p>
+            <p class="lead mb-0 bg-dark text-center" id="transcript">Your transcript will appear here...</p>
         </footer>
     </div>
 </body>
