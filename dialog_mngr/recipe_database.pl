@@ -52504,9 +52504,3 @@ nrOfSteps('888', 17).
 nrOfSteps('889', 15).
 nrOfSteps('890', 4).
 nrOfSteps('891', 12).
-nrOfSteps('892', 10).
-nrOfSteps('893', 9).
-nrOfSteps('894', 7).
-nrOfSteps('895', 5).
-nrOfSteps('896', X).
-nrOfSteps('897', Y).
