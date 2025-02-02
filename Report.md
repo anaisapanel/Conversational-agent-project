@@ -12,6 +12,15 @@ Yahya Addahmani yad202 y.addahmani@student.vu.nl
 Hamza el Bouazzati hbo226 h.el.bouazzati@studen.vu.nl
 
 
+## Introduction 
+
+Conversational agent is one of the most ambitious technologies for communication, as it implements the conversation, an essential aspect of communication, to build a relationship with humans \[2\]. To understand the user’s input and to be able to process it, conversational agents use Natural Language Understanding(NLU). The functions that NLU performs are intensifying the user’s intent and identifying key entities \[4\]. Agents can be general or topic specific. A general conversational agent can use visual and verbal tools for a conversation across various topics, whereas a topic specific agent focuses on the conversations about a particular topic. For example, a conversational recipe recommendation agent focuses on tailoring the user preferences regarding the recipe preference \[1\]. The purpose of the recipe recommending agent is to create personalised dish recommendations. Ultimately, conversational agents, like recipe recommendation ones, aim to enhance the personalized interactions through NLU and some by concentrating on certain subjects.   
+Task-Oriented Spoken Dialogue Systems(TOSDS) are used for task specific requests to achieve a specific goal. They are not used to converse on a wide range of topics, but rather task specific preferences with the agenda of reaching a defined goal. The difference between topic specific conversational agents and TOSDS is that conversational agents are non-task based while TOSDS are task-based \[5\]. TOSDS usually guide the conversation by providing information to efficiently complete the dialog. In the case of handling recipe recommendations, TOSDS focus on aiding the user with meal selection based on a variety of filters. To manage the structured tasks TOSDS use NLU and dialog management, in recipe selection TOSDS guide the conversation by ensuring that the user provides relevant information to finish the task \[3\].   
+The objective of this report is to create an agent that effectively and efficiently fulfils user requirements for recipe filtering. The agent will be capable of accommodating user preferences  by filtering recipes based on various criteria: cuisine, ingredients, dietary restrictions, duration, type of the meal, etc. It will be able to offer both inclusion, which lets users choose their favourite ingredients or cuisines, and exclusion filtering, which allows undesirable items to be removed from search results.   
+It will be able to filter out the recipes by inclusion, including the ingredients or cuisines that the user prefers, or by exclusion, avoiding the undesirable elements.
+
+
+
 ## How the Conversational Agent Works
 
 The conversational agent is designed to assist users in discovering and selecting recipes tailored to their preferences. It supports various filtering options, such as dietary restrictions, ingredient exclusions, and cuisine preferences, while also providing structured cooking instructions to enhance user experience. The agent interacts dynamically with users, ensuring an intuitive and adaptable flow.
