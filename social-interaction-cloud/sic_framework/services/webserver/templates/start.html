@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Conversational Agents - Start</title>
 
-    <!-- Suppress favicon.ico request -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+    <!-- Favicon -->
+    <link rel="icon" href="static/images/favicon.ico" />
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css" />
@@ -14,23 +14,24 @@
     <!-- Bootstrap JS Bundle -->
     <script src="static/js/bootstrap.bundle.min.js" defer></script>
 
-    <!-- jQuery from a CDN -->
+    <!-- jQuery -->
     <script src="static/js/jquery-3.7.1.min.js" defer></script>
 
-    <!-- Socket.IO JS Bundle -->
+    <!-- Socket.IO JS -->
     <script src="static/js/socket.io.min.js" defer></script>
 
-    <!-- JS for Project Conversational Agents -->
+    <!-- Custom Project JS -->
     <script src="static/js/pca.js" defer></script>
 
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: white;
+            color: #f0f0f0;
             text-align: center;
             overflow: hidden;
             height: 100vh;
             margin: 0;
+            background-color: #181818;
         }
 
         .bg-image {
@@ -41,89 +42,132 @@
             height: 100vh;
             z-index: -1;
             object-fit: cover;
-            filter: brightness(0.5);
+            filter: brightness(0.4);
         }
 
         .content-container {
-            margin-top: 15vh;
-            padding: 2rem;
-            background: rgba(245, 222, 179, 0.85); /* Light background with transparency */
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            width: 70%;
+            margin-top: 10vh;
+            padding: 3rem 2rem;
+            background: rgba(87, 57, 7, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+            width: 65%;
             margin-left: auto;
             margin-right: auto;
         }
 
-        h1, h3 {
-            color: #fff;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: #266dbe;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 2rem;
         }
 
         h4 {
-            margin-top: 1.5rem;
-            color: #3b3b3b;
+            font-size: 1.5rem;
+            color: #8d8d8d;
+            font-weight: 600;
+            margin-bottom: 1rem;
         }
 
         .instructions {
             margin: 2rem 0;
             font-size: 1.2rem;
-            color: #3b3b3b;
-            line-height: 1.6;
+            color: #d6d6d6;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .instructions p {
+            margin-bottom: 1.2rem;
         }
 
         .img-icon {
-            width: 1.5rem;
-            margin: 0 0.3rem;
+            width: 2rem;
+            margin: 0 0.5rem;
+            vertical-align: middle;
         }
 
         #start {
-            margin-top: 2rem;
-            padding: 0.8rem 2rem;
-            font-size: 1.2rem;
+            margin-top: 2.5rem;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.4rem;
             font-weight: bold;
             color: #fff;
-            background-color: #007bff;
+            background: linear-gradient(to right, #007bff, #0056b3);
             border: none;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
+            border-radius: 12px;
+            transition: background 0.3s ease, transform 0.2s;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
         }
 
         #start:hover {
-            background-color: #0056b3;
+            background: linear-gradient(to right, #0056b3, #003f88);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        #start:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #90caf9;
+            width: 60%;
+            margin: 2rem auto;
         }
     </style>
 </head>
 <body>
     <div id="main">
-        <!-- Background image -->
-        <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background image" />
+        <!-- Background Image -->
+        <img class="bg-image" src="static/images/background.png" alt="Background image" />
 
         <!-- Main Content -->
         <main class="content-container">
-            <h1>Welcome i'm Tony</h1>
+            <h1>Welcome! I'm Tony</h1>
 
             <div class="instructions">
                 <p>
-                    You are about to interact with <strong>Toni Macaroni</strong>. Your online chatbot, ready to recommend and help you find recipes to your taste.
+                    You are about to interact with <strong>Toni Macaroni</strong>, your online chatbot. I am here to help you find and recommend recipes that suit your taste.
                 </p>
+
                 <hr />
-                <h4>Instructions</h4>
+
+                <h4>What can I do?</h4>
                 <p>
-                    On the pages that follow, push the microphone button
-                    <img class="img-icon" src="static/images/mic_out.png" alt="Microphone icon (off)" />
-                    to talk to the agent when it is your turn to speak.
+                    I can suggest recipes based on your preferences, help you find ingredients, and guide you through the steps to prepare a delicious meal.
                 </p>
+
+                <h4>How to interact with me?</h4>
                 <p>
-                    When you see
-                    <img class="img-icon" src="static/images/mic_on.png" alt="Microphone icon (on)" />
-                    the agent is listening to you.
+                    On the next pages, you can speak to me by clicking the microphone button
+                    <img class="img-icon" src="static/images/mic_out.png" alt="Microphone icon (off)" />.
+                    When the microphone icon turns on
+                    <img class="img-icon" src="static/images/mic_on.png" alt="Microphone icon (on)" />, I am ready to listen to you.
                 </p>
+
+                <h4>Tips for better interaction:</h4>
+                <ul style="text-align: left; margin: 1rem auto; padding-left: 20px; font-size: 1.1rem; color: #d4d4d4;">
+                    <li>Speak clearly and at a moderate pace.</li>
+                    <li>Use short, simple phrases to improve accuracy.</li>
+                    <li>If I don't understand, try rephrasing your request.</li>
+                </ul>
             </div>
 
             <!-- Start Button -->
-            <h3>Done reading? Press start to begin</h3>
-            <button class="btn btn-lg btn-info" id="start">Start</button>
+            <h3>Ready to begin? Press Start</h3>
+            <button class="btn btn-lg" id="start">Start</button>
         </main>
     </div>
 </body>
