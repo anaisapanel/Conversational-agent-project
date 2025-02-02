@@ -6814,6 +6814,15 @@
             "sichuan aubergines",
             "Pasta with pesto",
             "Crispy salmon bento bowl"
+        ],
+        "negation": [
+            "no",
+            "without",
+            "none",
+            "exclude",
+            "not",
+            "avoid"
         ]
+            
     }
 }
