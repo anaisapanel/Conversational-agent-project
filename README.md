@@ -1,28 +1,50 @@
+# Tony Macaroni Conversational Agent
 
-# Project Conversational Agents Repository
+## Overview
+Tony Macaroni is an advanced conversational agent designed to assist users in discovering and selecting recipes tailored to their preferences. It utilizes Natural Language Understanding (NLU) to process user input dynamically and provides recipe recommendations based on user-defined criteria such as ingredients, cuisine, dietary restrictions, and more. 
 
-Welcome to the repository for the **Project Conversational Agents** course. This project focuses on developing a conversational agent capable of recommending recipes from a database of nearly 1,000 options. The agent will use **speech** as its primary interaction mode, supported by a **visual interface** for displaying relevant information.
+## Features
 
-### **Project Goals**
-- Understand user preferences and constraints (e.g., ingredients, cooking time, dish type).
-- Reason over a large recipe database to provide accurate recommendations.
-- Handle diverse conversational styles while maintaining task focus.
+### Recipe Filtering and Recommendations
+- **Ingredient Filtering**: Users can specify desired or undesired ingredients (e.g., "Find me a recipe with chicken" or "Without onions").
+- **Cuisine-Based Selection**: Users can request recipes from specific cuisines (e.g., "Show me Italian dishes").
+- **Dietary Preferences**: Supports filtering by dietary needs (e.g., "Find me a vegan meal").
+- **Exclusion Filtering**: While the agent supports inclusion filtering seamlessly, exclusion filtering does not function correctly.
+- **Ingredient Type Filtering**: Enables filtering by broader categories (e.g., "No dairy products").
+- **Adaptive Filtering**: If there are more than 100 results, the agent prompts the user to apply more filters. If 100 or fewer recipes remain, it switches pages and presents all available options.
+- **Specific Recipe Search**: Users can request a specific recipe by name, though the name must match exactly as stored in the database.
 
-Starting from a **Prolog database** and a basic agent template, students will develop core functionalities, systematically test the agent, and refine its performance. Teams are encouraged to add creative features to enhance usability and functionality.
+### Interaction and User Experience
+- **Context-Aware Conversations**: Dynamically adjusts responses based on user input and prevents irrelevant greetings when not expected.
+- **Self-Identification**: The agent can describe its capabilities when asked.
+- **Dynamic Fallbacks**: Provides meaningful responses when faced with unexpected inputs (e.g., if greeted when not expecting a greeting).
+- **Step-by-Step Cooking Assistance**: Offers structured, interactive cooking guidance.
+- **Restart Option**: Users can restart the conversation at the final selection stage by saying "Restart," which resets the session.
+- **Pleasant Toast Messages**: The agent provides helpful notifications, including reminders to greet the agent at the beginning.
+- **Speaking Indicator**: Displays waiting messages when the agent is processing a request.
+- **Loading Animations**: Animations appear when retrieving recipe results to enhance the user experience.
 
-### **Resources**
-- **Course Confluence Home**: [https://socialrobotics.atlassian.net/wiki/spaces/PCA2/overview](https://socialrobotics.atlassian.net/wiki/spaces/PCA2/overview)
-- **Canvas Course Page**: [https://canvas.vu.nl/courses/77576](https://canvas.vu.nl/courses/77576)
+### Technical Features
+- **Intent & Slot Classification**: Utilizes a transformer-based model (BERT) to classify user intents and extract relevant information.
+- **Ontology-Driven Filtering**: Implements structured ontology rules for recipe selection.
+- **Negation Handling**: Recognizes negation words like "not" or "without" to refine filtering requests.
+- **Proactive Query Refinement**: If an initial request lacks specificity, the agent prompts users to refine search criteria.
+- **Real-Time Filtering Adjustments**: Users can modify filters dynamically during conversation without restarting the session.
+- **Efficient Query Handling**: If no matching recipes are found, the agent suggests modifications instead of returning empty results.
+- **Multimodal Interaction**: Supports both text-based and voice-based input for accessibility.
 
-Collaborate effectively, track contributions, and make regular commits to ensure a successful project!
+## How It Works
+1. **Greeting**: The user must greet the agent to begin the conversation.
+2. **Recipe Selection**: The agent prompts the user to define their preferences.
+3. **Filtering Process**: The agent refines results based on the specified criteria.
+4. **Displaying Recipes**: If fewer than 100 recipes remain, the agent shows all available options. If more than 100 remain, the agent asks for further filtering.
+5. **Cooking Assistance**: Once a recipe is selected, the agent provides structured, step-by-step cooking guidance.
+6. **Restart Option**: At the end of a selection, users can restart the conversation by saying "Restart."
 
----
-## Files You Need for the Project
-sic = [social interaction cloud](https://socialrobotics.atlassian.net/wiki/spaces/CBSR/overview)
-We use V2.
-- `sic_applications/demo_asr_nlu.py`
-- `BellaBot-PCA-2025.zip`
-- `environment.yaml`
-- `Report.md`
-- `sic-student-version/sic_framework/services/nlu/*`
-- `sic-student-version/sic_framework/services/webserver/*`
+## Limitations & Future Improvements
+- **Exclusion Filtering Issues**: Exclusion-based filtering does not work correctly.
+- **Exact Recipe Name Matching**: The agent requires exact recipe names to retrieve specific dishes.
+- **Response Time Optimization**: Future updates will focus on reducing processing time.
+- **Enhanced NLP Capabilities**: Future iterations will incorporate more advanced NLP techniques for improved intent classification and filtering accuracy.
+
+Tony Macaroni is designed to enhance the recipe selection experience through dynamic filtering and interactive guidance. By continuously improving its natural language processing capabilities and expanding its features, it aims to become a more personalized and efficient tool for culinary exploration.
