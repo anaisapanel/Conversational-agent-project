@@ -280,6 +280,7 @@ servings('4', 4).
 cuisine('4', 'asian'). 
 mealType('4', 'dinner'). 
 mealType('4', 'dinnerparty'). 
+youtube('4','https://youtu.be/HBQHCHr-rpQ').
 step('4', 1, 'finely chop the bacon, spring onions, chilli, carrot and watercress.'). 
 step('4', 2, 'add this into a bowl along with the minced pork.'). 
 step('4', 3, 'grate in the garlic and ginger, and mix in eggs, cornflour, soy sauce, fish sauce.'). 
@@ -553,6 +554,7 @@ picture('9', 'https://files.mob-cdn.co.uk/recipes/9K8A0311-3.jpg').
 time('9', 45). 
 servings('9', 4). 
 cuisine('9', 'chinese'). 
+youtube('9','https://youtu.be/j_jQUz6aOkg').
 step('9', 1, 'finely slice your spring onions, separating the whites to the greens.'). 
 step('9', 2, 'mince your ginger and garlic.'). 
 step('9', 3, 'grind your sichuan peppercorns in a pestle and mortar.'). 
@@ -736,6 +738,7 @@ mealType('12', 'dinner').
 mealType('12', 'dinnerparty'). 
 mealType('12', 'lunch'). 
 tag('12', 'noodles'). 
+youtube('12', 'https://youtu.be/rVqod3lmu6E').
 step('12', 1, 'add the peanut butter, soy sauce, sugar, apple cider vinegar and 250ml water to a bowl and whisk until smooth.'). 
 step('12', 2, 'heat a splash of vegetable oil in a large frying pan or wok over high heat.'). 
 step('12', 3, 'add the spring onions and cook, turning occasionally, until softened and nicely charred.'). 
@@ -1040,6 +1043,7 @@ picture('18', 'https://files.mob-cdn.co.uk/recipes/9K8A0804.jpg').
 time('18', 30). 
 servings('18', 4). 
 mealType('18', 'side'). 
+youtube('18', 'https://youtu.be/aGQgtiEdEz8').
 step('18', 1, 'in a large mixing bowl, combine the water, yeast and sugar and stir to combine.'). 
 step('18', 2, 'add the flour and salt and use your hand to mix the ingredients together and form a shaggy dough.'). 
 step('18', 3, 'turn the dough out onto a lightly floured surface and knead for 8-10 mins until smooth and springy.'). 
@@ -1408,6 +1412,7 @@ servings('25', 4).
 cuisine('25', 'asian'). 
 mealType('25', 'barbecue'). 
 tag('25', 'salad'). 
+youtube('25', "https://youtu.be/5Y3UIc6Gr1M").
 step('25', 1, 'dice chicken thighs into little chunks.'). 
 step('25', 2, 'throw into a bowl.'). 
 step('25', 3, 'grate in a red chilli, your clove of garlic and a large knob of ginger.'). 
@@ -1467,6 +1472,7 @@ picture('26', 'https://files.mob-cdn.co.uk/recipes/9K8A9719-12.jpg').
 time('26', 45). 
 servings('26', 4). 
 cuisine('26', 'indian'). 
+youtube('26','https://youtu.be/4V9pPGrpN1E').
 step('26', 1, 'dice the onions and finely slice the garlic.'). 
 step('26', 2, 'in a large pan, heat half the butter and 30ml oil and add the onions and garlic.'). 
 step('26', 3, 'cook until theyre light golden.'). 
@@ -1629,6 +1635,7 @@ time('29', 40).
 servings('29', 4). 
 cuisine('29', 'chinese'). 
 tag('29', 'pancakes'). 
+youtube('29', 'https://youtu.be/G-xp1ad-eso').
 step('29', 1, 'tear your mushrooms into shreds with your hands.'). 
 step('29', 2, 'toss them in a bowl with your cornflour, five spice and pinch of salt, then toss to coat.'). 
 step('29', 3, 'heat a generous glug of vegetable oil in a frying pan.'). 
@@ -1833,6 +1840,7 @@ time('33', 45).
 servings('33', 4). 
 cuisine('33', 'italian'). 
 mealType('33', 'healthy'). 
+youtube('33', 'https://youtu.be/cZKLBD_LHYw').
 step('33', 1, 'finely chop the garlic and shallots.'). 
 step('33', 2, 'add a big glug of olive oil and saute the shallots and chilli flakes.'). 
 step('33', 3, 'add the anchovy fillets and break them down into the shallots with the back of a wooden spoon.'). 
@@ -2765,6 +2773,7 @@ servings('52', 4).
 cuisine('52', 'asian'). 
 mealType('52', 'dinner'). 
 mealType('52', 'dinnerparty'). 
+youtube('52', 'https://youtu.be/yUpojv0yQBg').
 step('52', 1, 'press your tofu into a clean cloth to remove as much liquid as possible.'). 
 step('52', 2, 'tear the tofu into 3cm-sized chunks with nice rough edges.'). 
 step('52', 3, 'marinate the tofu pieces in soy sauce then cover them in cornflour.'). 
@@ -2932,6 +2941,7 @@ recipeName('56', 'crepes').
 picture('56', 'https://files.mob-cdn.co.uk/recipes/2023/02/Crepes.jpg'). 
 time('56', 60). 
 servings('56', 4). 
+youtube('56', 'https://youtu.be/FfGjDceNRVo').
 cuisine('56', 'french'). 
 step('56', 1, 'sift the flour into a large bowl and add a pinch of salt.'). 
 step('56', 2, 'make a well in the middle and crack in the eggs.'). 
@@ -3508,6 +3518,7 @@ time('68', 20).
 servings('68', 4). 
 cuisine('68', 'italian'). 
 tag('68', 'pizza'). 
+youtube('68', 'https://youtu.be/AMJsNIXBnt8').
 step('68', 1, 'preheat your oven to 200c.'). 
 step('68', 2, 'in a small saucepan warm 2 tbsp of olive oil over a medium low heat.'). 
 step('68', 3, 'finely chop and add the garlic and the oregano and let them sizzle gently for 2 mins.'). 
@@ -4023,6 +4034,7 @@ mealType('77', 'dinner').
 mealType('77', 'dinnerparty'). 
 mealType('77', 'healthy'). 
 tag('77', 'salad'). 
+youtube('77', 'https://youtu.be/AlVXzj1xGeY').
 step('77', 1, 'heat your oven to 180c/354f.'). 
 step('77', 2, 'wrap your garlic in tin foil, then place it on a baking tray.'). 
 step('77', 3, 'pop it in the oven to roast for 20 mins.'). 
@@ -4175,6 +4187,7 @@ cuisine('80', 'asian').
 mealType('80', 'dinner'). 
 mealType('80', 'dinnerparty'). 
 mealType('80', 'lunch'). 
+youtube('80', 'https://youtu.be/2VwK220z8Tc').
 step('80', 1, 'slice your onion and red chillies.'). 
 step('80', 2, 'cut your spring onions into 3cm lengths.'). 
 step('80', 3, 'dice your red pepper into 2cm chunks.'). 
@@ -4439,6 +4452,7 @@ servings('84', 4).
 cuisine('84', 'middle-eastern'). 
 mealType('84', 'meal-prep'). 
 tag('84', 'burger'). 
+youtube('84', 'https://youtu.be/CXHr9EgBJWI').
 step('84', 1, 'pour your dried chickpeas into a large bowl, then cover them generously with water.'). 
 step('84', 2, 'pop them in the fridge and leave them to soak overnight.'). 
 step('84', 3, 'finely slice one of your red onions and your radishes.'). 
@@ -5492,6 +5506,7 @@ ingredient('101', 'lentils').
 ingredient('101', 'chapati'). 
 ingredient('101', 'wheat flour'). 
 ingredient('101', 'water'). 
+youtube('101', 'https://youtu.be/o5oWFnLngec').
 ingredientAndQuantity('101', '4 cloves of garlic'). 
 ingredientAndQuantity('101', '1/4 inch of ginger'). 
 ingredientAndQuantity('101', '1 large red onion'). 
@@ -5885,6 +5900,7 @@ cuisine('110', 'indonesian').
 mealType('110', 'dinner'). 
 mealType('110', 'dinnerparty'). 
 mealType('110', 'healthy'). 
+youtube('110', 'https://youtu.be/_K9zcja2Lw0').
 step('110', 1, 'preheat the oven to 180c.'). 
 step('110', 2, 'cut all the brussels sprouts in half and toss with olive oil and salt.'). 
 step('110', 3, 'pop these onto a baking tray cut-side down and bake for 30 mins, turning halfway through until caramelised and crisp.'). 
@@ -6160,6 +6176,7 @@ cuisine('116', 'british').
 mealType('116', 'dinner'). 
 mealType('116', 'dinnerparty'). 
 mealType('116', 'dessert'). 
+youtube('116', 'https://youtu.be/U4WJ7Ljy4K0').
 step('116', 1, 'heat oven to 160c.'). 
 step('116', 2, 'line a square cake tin with butter and baking paper.'). 
 step('116', 3, 'roughly chop your dr.'). 
@@ -8305,6 +8322,7 @@ mealType('156', 'dinner').
 mealType('156', 'dinnerparty'). 
 mealType('156', 'meal-prep'). 
 tag('156', 'pasta'). 
+youtube('156', 'https://youtu.be/GrQrGHLgdWk').
 step('156', 1, 'finely chop the shallots and garlic.'). 
 step('156', 2, 'add a big glug of oil to a frying pan and add in the pepperoni.'). 
 step('156', 3, 'cook for 5 min until very crispy.'). 
