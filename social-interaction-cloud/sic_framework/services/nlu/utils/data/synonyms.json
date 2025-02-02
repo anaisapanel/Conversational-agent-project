@@ -212,7 +212,21 @@
             "100 seconds",
             "1200 seconds",
             "1000 seconds"
-        ]
+        ],
+        "negation": [
+            "no",
+            "witout",
+            "avoifing",
+            "excluding",
+            "exclude",
+            "avoid",
+            "remove",
+            "omit",
+            "do not include",
+            "not",
+            "keep out",
+            "leave out"
+        ]            
     }
 }
 
