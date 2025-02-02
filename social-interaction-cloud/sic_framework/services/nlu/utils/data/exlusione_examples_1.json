@@ -1,0 +1,227 @@
+[
+    {
+        "id": "ei123456-7890-1234-5678-abcdef123456",
+        "text": "I don’t want any meals with peanuts.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "don’t want",
+            "ingredient": "peanuts"
+        }
+    },
+    {
+        "id": "ei223456-7890-1234-5678-abcdef223456",
+        "text": "Exclude dishes containing garlic.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "Exclude",
+            "ingredient": "garlic"
+        }
+    },
+    {
+        "id": "ei323456-7890-1234-5678-abcdef323456",
+        "text": "Please leave out onions from my meal.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "leave out",
+            "ingredient": "onions"
+        }
+    },
+    {
+        "id": "cd0123456-1234-5678-3456-456789012346",
+        "text": "No Canadian dishes, please.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "No",
+            "cuisine": "Canadian"
+        }
+    },
+    {
+        "id": "ce1234567-2345-6789-4567-567890123457",
+        "text": "I’m avoiding Peruvian cuisine.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "avoiding",
+            "cuisine": "Peruvian"
+        }
+    },
+    {
+        "id": "ei423456-7890-1234-5678-abcdef423456",
+        "text": "Skip anything with shrimp, please.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "Skip",
+            "ingredient": "shrimp"
+        }
+    },
+    {
+        "id": "ei523456-7890-1234-5678-abcdef523456",
+        "text": "I’d like no tomatoes in my dish.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "no",
+            "ingredient": "tomatoes"
+        }
+    },
+    {
+        "id": "ei623456-7890-1234-5678-abcdef623456",
+        "text": "Make sure there is no dairy in my meal.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "no",
+            "ingredient": "dairy"
+        }
+    },
+    {
+        "id": "cd7123456-1234-5678-3456-456789712346",
+        "text": "I’m not eating Italian food today.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "not eating",
+            "cuisine": "Italian"
+        }
+    },
+    {
+        "id": "ce8234567-2345-6789-4567-567890823457",
+        "text": "Please do not include nuts in my meal.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "do not include",
+            "ingredient": "nuts"
+        }
+    },
+    {
+        "id": "ei923456-7890-1234-5678-abcdef923456",
+        "text": "Can you remove mushrooms from my dish?",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "remove",
+            "ingredient": "mushrooms"
+        }
+    },
+    {
+        "id": "ea023456-7890-1234-5678-abcdef023456",
+        "text": "I want a meal without seafood.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "without",
+            "ingredient": "seafood"
+        }
+    },
+    {
+        "id": "cd134567-1234-5678-3456-456789134567",
+        "text": "No Japanese food for me, thanks.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "No",
+            "cuisine": "Japanese"
+        }
+    },
+    {
+        "id": "ce245678-2345-6789-4567-567890245678",
+        "text": "I would like to avoid anything with beef.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "avoid",
+            "ingredient": "beef"
+        }
+    },
+    {
+        "id": "ei356789-7890-1234-5678-abcdef356789",
+        "text": "No spicy food, please.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "No",
+            "cuisine": "spicy"
+        }
+    },
+    {
+        "id": "ea467890-7890-1234-5678-abcdef467890",
+        "text": "Don’t put eggs in my order.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "Don’t put",
+            "ingredient": "eggs"
+        }
+    },
+    {
+        "id": "cd578901-1234-5678-3456-456789578901",
+        "text": "I don’t eat Middle Eastern cuisine.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "don’t eat",
+            "cuisine": "Middle Eastern"
+        }
+    },
+    {
+        "id": "ce689012-2345-6789-4567-567890689012",
+        "text": "Avoid dishes containing lamb.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "Avoid",
+            "ingredient": "lamb"
+        }
+    },
+    {
+        "id": "ei789012-7890-1234-5678-abcdef789012",
+        "text": "Could you leave out chili peppers?",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "leave out",
+            "ingredient": "chili peppers"
+        }
+    },
+    {
+        "id": "ea890123-7890-1234-5678-abcdef890123",
+        "text": "I’m skipping Thai food today.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "skipping",
+            "cuisine": "Thai"
+        }
+    },
+    {
+        "id": "ei123456-7890-1234-5678-abcdef123456",
+        "text": "I don’t want any meals with peanuts.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "don’t",
+            "ingredient": "peanuts"
+        }
+    },
+    {
+        "id": "ei223456-7890-1234-5678-abcdef223456",
+        "text": "Exclude dishes containing garlic.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "Exclude",
+            "ingredient": "garlic"
+        }
+    },
+    {
+        "id": "ei323456-7890-1234-5678-abcdef323456",
+        "text": "Please leave out onions from my meal.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "leave out",
+            "ingredient": "onions"
+        }
+    },
+    {
+        "id": "cd0123456-1234-5678-3456-456789012346",
+        "text": "No Canadian dishes, please.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "No",
+            "cuisine": "Canadian"
+        }
+    },
+    {
+        "id": "ce1234567-2345-6789-4567-567890123457",
+        "text": "I’m avoiding Peruvian cuisine.",
+        "intent": "addFilter",
+        "slots": {
+            "negation": "avoiding",
+            "cuisine": "Peruvian"
+        }
+    }
+]
