@@ -205,26 +205,7 @@ text(specifyGoal, "What recipe would you like to make?").
 text(describeCapability, "I am your recipe assistant! I can help you browse, select, and confirm recipes, provide cooking instructions, list ingredients, and answer questions related to your chosen recipe. What would you like me to do for you?").
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%% Exclusion Filtering %%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-
-% Intent: excludeCuisine
-text(excludeCuisine, Txt) :-
-    format(string(Txt), "I have removed recipes from the ~w cuisine.", [Cuisine]).
-
-% Intent: excludeDietaryRestriction
-text(excludeDietaryRestriction, Txt) :-
-    format(string(Txt), "I have removed all ~w recipes.", [Restriction]).
-
-% Intent: excludeIngredient
-text(excludeIngredient, Txt) :-
-    format(string(Txt), "I have removed recipes that contain ~w.", [Ingredient]).
-
-% Intent: excludeIngredientType
-text(excludeIngredientType, Txt) :-
-    format(string(Txt), "I have removed recipes that contain any ~w.", [IngredientType]).
 
 
 
