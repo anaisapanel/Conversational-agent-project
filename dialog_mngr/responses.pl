@@ -138,7 +138,7 @@ text(ackFilter, Txt) :-
 	not(recipesFiltered([])),
 	getParamsPatternInitiatingIntent(user, addFilter, Params),
 	filters_to_text(Params, TxtPart2),
-	string_concat("Here are recipes that ", TxtPart2, Txt1),
+	string_concat("Okay, the recipes left now ", TxtPart2, Txt1),
 	string_concat(Txt1, ". Anything else I should add?", Txt).
 
 % Intent: featureInquiry
@@ -200,7 +200,7 @@ text(a50recipeConfirm, disconfirmReceipt, "That is unfortunate. Let's choose a d
 
 
 % Intent: specifyGoal (asking a user about recipe features they are looking for)
-text(specifyGoal, "What recipe would you like to make?").
+text(specifyGoal, "What kind of recipe would you like to make?").
 
 text(describeCapability, "I am your recipe assistant! I can help you browse, select, and confirm recipes, provide cooking instructions, list ingredients, and answer questions related to your chosen recipe. What would you like me to do for you?").
 

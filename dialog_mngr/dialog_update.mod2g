@@ -355,6 +355,8 @@ module dialog_update {
 
 	if currentRecipe(RecipeID), ingredientsAndQuantity(RecipeID, Ingredients) 
     	then webinfo('recipeIngredients', Ingredients).
+    if currentRecipe(RecipeID), youtube(RecipeID, Link) 
+    	then webinfo('youtubeLink',Link).
 	if recipesFiltered(RecipeIds),
 		get_recipe_names(RecipeIds, RecipeNames),
 		get_recipe_pictures(RecipeIds, Pictures),

@@ -34,9 +34,10 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: white;
             text-align: center;
-            height: 100vh;
-            overflow: hidden;
             margin: 0;
+            background: #181818;
+            overflow-x: hidden;
+            overflow-y: auto; /* Allow vertical scrolling */
         }
 
         .bg-image {
@@ -61,25 +62,51 @@
             margin-right: auto;
         }
 
-        .navbar {
-            background-color: transparent;
-        }
-
         h2 {
             color: white;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
         }
 
+        .recipe-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
         .card {
             background-color: #f8f9fa;
             border: 2px solid #07bc4c;
+            flex: 1 1 calc(30% - 1rem); /* Responsive card sizing */
+            max-width: 18rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
             margin: 0.5rem;
-            max-width: 12rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
         }
 
         .card-body {
             color: #333;
             font-size: 1rem;
+            padding: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                flex: 1 1 calc(45% - 1rem); /* Adjust layout for tablets */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                flex: 1 1 100%; /* Stack cards on mobile */
+            }
         }
 
         #mic {
@@ -121,20 +148,21 @@
 
             <!-- Title -->
             <h2>Here are recipes that match your criteria!</h2>
-
+                <p>If you want to continue either tell me the name of a recipe or ask me to recommend you one.</p>
             <!-- Recipe Cards Section -->
-            <div class="row justify-content-center">
-                <div class="card-deck" id="addRecipesHere"></div>
-                <template id="recipeCardTemplate">
-                    <div class="card text-center">
-                        <img src="static/images/placeholder.png" class="card-img-top" alt="Recipe Image" />
-                        <div class="card-body">
-                            <h5 class="card-title" id="recipeTitle">Recipe Name</h5>
-                            <p class="card-text" id="recipeDetails">Time: N/A, Servings: N/A</p>
-                        </div>
+            <div class="recipe-cards" id="addRecipesHere"></div>
+            <template id="recipeCardTemplate">
+                <div class="card text-center">
+                    <img src="static/images/placeholder.png" class="card-img-top" alt="Recipe Image" />
+                    <div class="card-body">
+                        <h5 class="card-title" id="recipeTitle">Recipe Name</h5>
+                        <p class="card-text" id="recipeDetails">Time: N/A, Servings: N/A</p>
+                        <!-- Hidden video container (will be populated by the JS socket event) -->
+                        <div id="video-container" style="display: none;"></div>
                     </div>
-                </template>
-            </div>
+                </div>
+            </template>
+
         </main>
 
         <!-- Footer -->
@@ -142,9 +170,5 @@
             <p class="lead mb-0 text-center" id="transcript"></p>
         </footer>
     </div>
-
-    <script>
-
-    </script>
 </body>
 </html>

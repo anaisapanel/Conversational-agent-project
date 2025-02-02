@@ -72,12 +72,12 @@ diet(RecipeID, Restriction) :-
     ingredientsMeetDiet(IngredientList, Restriction).
 
 % Base case: An empty ingredient list satisfies any restriction.
-ingredientsMeetDiet([], _).
+%ingredientsMeetDiet([], _).
 
 % Recursive case: Check that the current ingredient satisfies the restriction.
-ingredientsMeetDiet([Ingredient | Rest], Restriction) :-
-    typeIngredient(Ingredient, Restriction),
-    ingredientsMeetDiet(Rest, Restriction).
+%ingredientsMeetDiet([Ingredient | Rest], Restriction) :-
+%    typeIngredient(Ingredient, Restriction),
+%    ingredientsMeetDiet(Rest, Restriction).
 
 
 
@@ -228,7 +228,7 @@ applyFilter('excludecuisine', ExcludedCuisine, RecipeIDsIn, RecipeIDsOut) :-
 % Instruction: Add a clause for 
 %		applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut)
 % Apply filter to check dietary restrictions on recipes.
-applyFilter('dietaryrestriction', Restriction, RecipeIDsIn, RecipeIDsOut) :-
+applyFilter('dietaryRestriction', Restriction, RecipeIDsIn, RecipeIDsOut) :-
     findall(RecipeID, (member(RecipeID, RecipeIDsIn), diet(RecipeID, Restriction)), RecipeIDsOut).
 
 

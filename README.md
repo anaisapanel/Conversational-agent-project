@@ -1,5 +1,7 @@
 # Tony Macaroni Conversational Agent
-
+## NOTEs:
+- **use of NLU and whisper, instead of dialogflow. Also changes made in Whisper to make it understand better.** 
+- **Everything in one branch(mainbranch is for submission), intead of 3**
 ## Overview
 Tony Macaroni is an advanced conversational agent designed to assist users in discovering and selecting recipes tailored to their preferences. It utilizes Natural Language Understanding (NLU) to process user input dynamically and provides recipe recommendations based on user-defined criteria such as ingredients, cuisine, dietary restrictions, and more. 
 

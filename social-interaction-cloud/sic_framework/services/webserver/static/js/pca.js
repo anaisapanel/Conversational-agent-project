@@ -113,6 +113,9 @@ socket.on("set_turn", (whoseturn) => {
 socket.on("recipecounter", (number) => {
     recipecounter = number;
     document.getElementById("recipecounter").innerHTML = recipecounter;
+    if (recipecounter <= 15) {
+        window.location.href = "recipe_overview2.html";
+    }
 })
 socket.on("picture", (granted) => {
     if(granted==="granted"){
@@ -166,6 +169,45 @@ socket.on("recipeSteps", (recipeSteps) => {
     document.getElementById("current-step").innerText = steps[currentStepIndex];
     updateNavigationButtons();
 });
+// Listener for "youtubeLink" event
+socket.on("youtubeLink", (youtubeUrl) => {
+    const videoContainer = document.getElementById("video-container");
+    const recipeCard = document.getElementById("recipe-card");
+
+    // Check if the video is already embedded
+    if (videoContainer.querySelector("iframe")) {
+        console.log("Video already embedded. No changes made.");
+        return;
+    }
+
+    // Validate and extract video ID from the 'youtu.be' link
+    const match = youtubeUrl.match(/^https:\/\/youtu\.be\/([a-zA-Z0-9_-]+)$/);
+
+    if (match) {
+        const videoId = match[1];
+
+        // Create an iframe element for the YouTube embed
+        const iframe = document.createElement("iframe");
+        iframe.width = "100%";
+        iframe.height = "300px";
+        iframe.src = `https://www.youtube.com/embed/${videoId}`;
+        iframe.frameBorder = "0";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+
+        // Add the iframe and make the video container visible
+        videoContainer.style.display = "block";
+        videoContainer.appendChild(iframe);
+
+        // Adjust the layout to display both the image and video side by side
+        recipeCard.classList.add("video-added");
+    } else {
+        console.log("Invalid YouTube link provided.");
+    }
+});
+
+
+
 socket.on("recipeIngredients", (ingredientsData) => {
     ingredientsData = ingredientsData.slice(1, -1);
     const ingredients = ingredientsData.split(',').map(ingredient => ingredient.trim());

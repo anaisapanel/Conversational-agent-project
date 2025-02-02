@@ -51660,6 +51660,30 @@ ingredientAndQuantity('896', '1/4 cup orange blossom water').
 ingredientAndQuantity('896', '3/4 cup warm water, or as needed').
 ingredientAndQuantity('896', '2 cups honey').
 
+%Yahya
+recipeID('897').
+recipeName('897', 'Perfect Simple Roasted Pork Chops').
+picture('897', 'https://i0.wp.com/mymoorishplate.com/wp-content/uploads/2021/05/Chebakia-22.jpg').
+time('897', 30).
+servings('897', 4).
+cuisine('897', 'American').
+
+step('897', 1, 'Preheat the oven to 375 degrees F (190 degrees C).').
+step('897', 2, 'Sprinkle the pork chops with thyme, salt, and pepper on all sides.').
+step('897', 3, 'Place the pork chops on a baking sheet.').
+step('897', 4, 'Bake in the preheated oven for about 20 minutes or until the internal temperature reaches 145 degrees F (63 degrees C).').
+step('897', 5, 'Tent the pork chops with aluminum foil and let them rest for 5-10 minutes before serving.').
+
+ingredient('897', 'boneless center-cut pork chops').
+ingredient('897', 'dried thyme').
+ingredient('897', 'salt').
+ingredient('897', 'ground black pepper').
+
+ingredientAndQuantity('897', '4 boneless center-cut pork chops').
+ingredientAndQuantity('897', '2 tablespoons dried thyme').
+ingredientAndQuantity('897', 'Salt to taste').
+ingredientAndQuantity('897', 'Ground black pepper to taste').
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%% Number of Steps per Recipe %%%%%%%%%%%%%%%%
@@ -52561,3 +52585,4 @@ nrOfSteps('893', 9).
 nrOfSteps('894', 7).
 nrOfSteps('895', 5).
 nrOfSteps('896', 7).
+nrOfSteps('897', 5).

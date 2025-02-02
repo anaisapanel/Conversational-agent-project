@@ -28,8 +28,8 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #f0f0f0;
             text-align: center;
-            overflow: hidden;
-            height: 100vh;
+            overflow-x: hidden;      /* Allow vertical scrolling while hiding horizontal overflow */
+            height: auto;            /* Remove the 100vh constraint */
             margin: 0;
             background-color: #181818;
         }
@@ -135,7 +135,7 @@
 
         <!-- Main Content -->
         <main class="content-container">
-            <h1>Welcome I'm Tony</h1>
+            <h1>Welcome! I'm Tony</h1>
             <img src="static/images/tony.png" style="width:15vw">
             <div class="instructions">
                 <p>

@@ -392,19 +392,13 @@ typeIngredient('bulgar wheat', 'gluten').
 %		pescatarian (no meat), vegetarian, vegan.
 % Rules for dietary restrictions
 typeIngredient(Ingredient, 'vegetarian') :-
-    typeIngredient(Ingredient, Type),
-    \+ (Type = 'non-vegetarian'),
-    \+ (Type = 'meat').
+	not(typeIngredient(Ingredient, 'non-vegetarian')), !.
 
 typeIngredient(Ingredient, 'vegan') :-
-    typeIngredient(Ingredient, Type),
-    \+ (Type = 'non-vegan'),
-    \+ (Type = 'dairy'),
-    \+ (Type = 'meat').
+	not(typeIngredient(Ingredient, 'non-vegan')), !.
 
 typeIngredient(Ingredient, 'pescatarian') :-
-    typeIngredient(Ingredient, Type),
-    \+ (Type = 'meat').
+	not(typeIngredient(Ingredient, 'meat')), !.
 
 typeIngredient(Ingredient, 'gluten-free') :-
     \+ typeIngredient(Ingredient, 'gluten').
@@ -485,7 +479,7 @@ conflict('meat', 'pescatarian').
 conflict('vegan', 'non-vegan').
 conflict('non-vegan', 'vegan').
 
-conflict('vegatarian', 'non-vegetarian').
+conflict('vegetarian', 'non-vegetarian').
 conflict('non-vegetarian', 'vegetarian').
 
 conflict('mild','spicy').
