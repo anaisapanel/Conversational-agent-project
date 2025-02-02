@@ -71,7 +71,7 @@ To assess the effectiveness of the intent and slot classifier, standard performa
 | recipeRequest | 0.93 | 0.98 | 0.96 | 113 |
 | requestRecommendation | 0.91 | 0.92 | 0.93 | 100 |
 | restart | 0.86 | 0.95 | 0.90 | 100 |
-| **Accuracy** | **0.94** | - | - | **2331** |
+| **Accuracy** | - | - | **0.94** | **2331** |
 | **Macro Avg** | 0.92 | 0.91 | 0.91 | 2331 |
 | **Weighted Avg** | 0.94 | 0.94 | 0.93 | 2331 |
 
@@ -89,6 +89,6 @@ To assess the effectiveness of the intent and slot classifier, standard performa
 | B-recipe               | 0.90      | 0.87   | 0.88     | 111     |
 | I-cuisine              | 0.00      | 0.00   | 0.00     | 15      |
 | I-dietaryRestriction   | 0.86      | 0.92   | 0.89     | 251     |
-| **Accuracy**           | **0.99**  | -      | -        | **37296** |
+| **Accuracy**           | -  | -      | **0.99**        | **37296** |
 | **Macro Avg**          | 0.75      | 0.75   | 0.75     | 37296   |
 | **Weighted Avg**       | 0.98      | 0.99   | 0.98     | 37296   |
