@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Tony Macaroni - Enjoy!</title>
+    <title>Recipe Confirmation</title>
 
     <!-- Suppress favicon.ico request -->
-    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1488/1488821.png">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo="/>
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css"/>
@@ -110,55 +110,55 @@
     </style>
 </head>
 <body>
-<div id="main">
-    <!-- Navbar with microphone button -->
-    <nav class="navbar mb-1">
-        <button class="btn mic-button" id="mic">
-            <img id="micimg" src="static/images/mic_out.png" alt="Microphone Icon (off)" />
-        </button>
-    </nav>
+    <div id="main">
+        <!-- Navbar with microphone button -->
+        <nav class="navbar mb-1">
+            <button class="btn mic-button" id="mic">
+                <img id="micimg" src="static/images/mic_out.png" alt="Microphone Icon (off)" />
+            </button>
+        </nav>
 
         <!-- Main Content -->
         <main class="container-fluid content-container">
             <!-- Background Image -->
             <img class="bg-image" src="static/images/background.png" alt="Background image" />
 
-        <!-- Recipe Title and Image -->
-        <h2 id="recipe-name">Loading recipe...</h2>
-        <div class="recipe-card">
-            <img id="recipe-image" src="https://i.pinimg.com/originals/ee/1d/08/ee1d081c5bdf966b058c1a6588e73e8a.gif" alt="Recipe Image" />
-        </div>
+            <!-- Recipe Title and Image -->
+            <h2 id="recipe-name">Loading recipe...</h2>
+            <div class="recipe-card">
+                <img id="recipe-image" src="https://i.pinimg.com/originals/ee/1d/08/ee1d081c5bdf966b058c1a6588e73e8a.gif" alt="Recipe Image" />
+            </div>
 
 
-        <!-- Recipe Details -->
-        <div class="card-section">
-            <h4>Details</h4>
-            <p id="recipeDuration">Loading duration...</p>
-            <p id="recipeServings">Loading servings...</p>
-        </div>
+            <!-- Recipe Details -->
+            <div class="card-section">
+                <h4>Details</h4>
+                <p id="recipeDuration">Loading duration...</p>
+                <p id="recipeServings">Loading servings...</p>
+            </div>
 
-        <!-- Ingredients List -->
-        <div class="card-section">
-            <h4>Ingredients</h4>
-            <ul class="list-group" id="recipe-ingredients">
-            </ul>
-        </div>
+            <!-- Ingredients List -->
+            <div class="card-section">
+                <h4>Ingredients</h4>
+                <ul class="list-group" id="recipe-ingredients">
+                </ul>
+            </div>
 
-        <!-- Instructions List -->
-        <div class="card-section">
-            <h4>Instructions</h4>
-            <p id="current-step-number"></p>
-            <p id="current-step"></p>
-            <button data-role="prev-step" class="btn mic-button" disabled>Previous Step</button>
-            <button data-role="next-step" class="btn mic-button" >Next Step</button>
-        </div>
+            <!-- Instructions List -->
+            <div class="card-section">
+                <h4>Instructions</h4>
+                <p id="current-step-number"></p>
+                <p id="current-step"></p>
+                <button data-role="prev-step" class="btn mic-button" disabled>Previous Step</button>
+                <button data-role="next-step" class="btn mic-button" >Next Step</button>
+            </div>
 
-    </main>
+        </main>
 
-    <!-- Footer -->
-    <footer class="fixed-bottom">
-        <p class="lead mb-0 bg-light text-center" id="transcript"></p>
-    </footer>
-</div>
+        <!-- Footer -->
+        <footer class="fixed-bottom">
+            <p class="lead mb-0 bg-light text-center" id="transcript"></p>
+        </footer>
+    </div>
 </body>
 </html>
