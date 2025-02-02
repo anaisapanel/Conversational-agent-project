@@ -33,6 +33,27 @@ Tony Macaroni is an advanced conversational agent designed to assist users in di
 - **Efficient Query Handling**: If no matching recipes are found, the agent suggests modifications instead of returning empty results.
 - **Multimodal Interaction**: Supports both text-based and voice-based input for accessibility.
 
+## Recipes with YouTube Videos
+The following recipes have an associated YouTube video for additional guidance:
+- Crispy Pork Spring Rolls
+- Mapu Tofu
+- Crispy Sausage Peanut Noodles
+- Ben's Flatbreads
+- Peanut Chicken Salad
+- Lazy Butter Chicken
+- Crispy Mushroom Pancakes
+- Sardine Spaghetti
+- Crispy Tofu Bites
+- Crepes
+- Crispy Pizza Baguettes
+- Vegan Caesar Salad
+- Crispy Chilli Tofu
+- The Ultimate Falafel Burger
+- Jerk Lentils and Roti
+- Sambal Sprouts
+- Espresso Martini Brownies
+- Pepperoni Pizza Pasta
+
 ## How It Works
 1. **Greeting**: The user must greet the agent to begin the conversation.
 2. **Recipe Selection**: The agent prompts the user to define their preferences.
