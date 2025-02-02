@@ -128,3 +128,67 @@ The agent works accurately without the exclusions and it is able to perform any 
 	The users were satisfied with the agent’s efficient filtering capabilities. The exclusion extended the agent's adaptability and allowed the users to personalize their searches. With this additional feature, the agent was able to exclude undesirable ingredients, cuisines, dietary restrictions and ingredient types while meeting the variety of user preferences. The filtering improved the effectiveness and matching the user desires more precisely.    
 The inclusion-only model is more limited in the capabilities than a model that consists of both inclusion and exclusion. When filtering by inclusion, there is always a possibility of getting a recipe that contains an ingredient or cuisine outside the user's preference. In comparison, exclusion models automatically prevent these situations by enabling users to tailor their preferences on what they want to avoid. Exclusion models are highly beneficial for people with allergies or food intolerances, as they offer a more accurate filtering mechanism. However, implementing exclusion models is harder, as they require the definition of negation slots and extra training. This additional difficulty leads exclusion models to require more computational power.
 
+## Pilot User Study
+
+The users for the pilot study consisted of university students. The users were asked to perform tasks focused on recipe filtering by inclusion by ingredients, cuisine and dietary restriction.   
+Methodology:   
+General steps: 
+
+1. The user greets the agent, for that the user needs to press the mic button for the agent to listen to the user’s request  
+2. The agent greets the use
+
+A scenario for filtering based on the ingredient
+
+1. The user request the agent to filter the recipes based on the what ingredient they would like to be present in a dish  
+2. The agent filters recipes based on the request  
+3. Repeat steps 3 and 4 until there is only one recipe left   
+4. The agent provides the recipe card 
+
+A scenario for filtering based on the cuisine
+
+1. The user request the agent to filter the recipes based on the what cuisine they would like the dish to be from   
+2. The agent filters recipes based on the request  
+3. The user can filter the remaining recipes by cuisine or ingredient   
+4. Repeat steps 3-5 until there is only one recipe left  
+5. The agent provides the recipe card
+
+A scenario for filtering based on the dietary restriction 
+
+1. The user request the agent to filter the recipes based on the what dietary restriction they would like the dish to fulfill   
+2. The agent filters recipes based on the request  
+3. The user can filter the remaining recipes by specific ingredients  
+4. Repeat steps 3-5 until there is only one recipe left  
+5. The agent provides the recipe card
+
+Extra case: Filtering by specific name
+
+1. The user says a specific name of a recipe from the database  
+2. The agent filters recipes to find that specific one   
+3. The agent provides the recipe card 
+
+For quantitative data the logs files from the conversations were analysed. The evaluation was focused on success rate, error rate and average response time analysis. From the total of 30 conversational logs recorded, the agent successfully responded and processed intents in only 9 cases. However, only 3 conversations resulted in successfully providing a recipe for the user’s preference. The response time for the cuisine filtering (conversation 2\) took the longest due to a conflict between two cuisines.As the result, the agent had to revert the initial filter and add the new one, increasing the processing time. Additionally, the quickest response occurred when the agent searched for a recipe based on a name. However, there is a limitation to this method, as other trials were unsuccessful because the agent required an exact name match to retrieve the correct recipe.    
+For qualitative data collection surveys and observations were used. The surveys aid in collecting user feedback and observations outline the errors and how robust and effective the user agent interaction is.   
+The methodology for data collection:
+
+1. While user is completing the tasks, the observations are recorded   
+2. After the completion of the pilot, the user is asked to fill in the survey. 
+
+Questions in the survey are likert scale questions, to measure the participants opinions on a range. All the questions are on a scale from 1 to 5\.   
+The results show that users were most dissatisfied about the response time of the agent, as it took too long to respond. Additionally, the agent did not meet user expectations for the dietary filtering, because it was unable to fulfill any diet filter that was provided by the user.   
+It has been observed that, during the experiments, the agent was able to filter recipes by ingredients flawlessly, successfully reaching the goal. The agent also performed filtering by cuisine quite well until it encountered a conflict. However, instead of informing the user, it stopped working.  
+Filtering by diet preference was the most challenging task. The agent was unable to filter recipes by "vegetarian," though it seemed to work with other diets. An additional test involved filtering recipes by name, which the agent could only complete if the user stated the recipe exactly as it was recorded in the database, word for word. The areas that can be improved include proper filtering by diet, better communication by the agent in case of unexpected cases or conflicts, and an extension of the filtering factors. Overall, the agent's response time was very slow, and it was highly sensitive to background noise in the room, which sometimes affected its performance.
+
+## 
+
+## Conclusion
+
+Conclusion 
+
+Strengths and weaknesses 
+
+Limitations and Future Works  
+Tony Macaroni currently faces challenges with ambiguous user queries. If a request lacks specificity, the agent may require multiple clarification steps, potentially reducing efficiency. Additionally, when no matching recipes are found, the system prompts users to adjust their criteria, but future improvements could enhance how suggestions are generated.  
+Another limitation is the lack of real-time feedback mechanisms that allow users to rate and refine their preferences dynamically. Enhancing user interaction with AI-driven feedback loops could further improve personalization and recommendation accuracy.  
+Future iterations of Tony Macaroni will focus on enhancing natural language processing (NLP) capabilities, incorporating more advanced AI models for better intent classification and response generation. Improving voice interaction technology and integrating a robust user feedback system will further enhance the experience, making Tony Macaroni more adaptive and user-friendly.  
+By addressing these limitations and continuously refining its capabilities, Tony Macaroni aims to become a more powerful and personalized conversational agent for recipe recommendations.
+
