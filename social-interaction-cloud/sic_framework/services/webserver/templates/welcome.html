@@ -5,39 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Conversational Agents - Welcome</title>
 
-    <!-- Favicon -->
-    <link rel="icon" href="static/images/favicon.ico" />
+    <!-- Suppress favicon.ico request -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1488/1488821.png">
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css" />
 
-    <!-- Toast CSS -->
+    <!--  toast  -->
     <link rel="stylesheet" href="static/css/jquery.toast.min.css" />
 
     <!-- Bootstrap JS Bundle -->
     <script src="static/js/bootstrap.bundle.min.js" defer></script>
 
-    <!-- jQuery -->
+    <!-- jQuery from a CDN -->
     <script src="static/js/jquery-3.7.1.min.js" defer></script>
 
-    <!-- Toast JS -->
-    <script src="static/js/jquery.toast.min.js" defer></script>
+    <!--  toast  -->
+     <script src="static/js/jquery.toast.min.js" defer></script>
 
-    <!-- Socket.IO JS -->
+    <!-- Socket.IO JS Bundle -->
     <script src="static/js/socket.io.min.js" defer></script>
 
-    <!-- Custom Project JS -->
+    <!-- JS for Project Conversational Agents -->
     <script src="static/js/pca.js" defer></script>
 
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #f0f0f0;
+            color: white;
             text-align: center;
             overflow: hidden;
             height: 100vh;
             margin: 0;
-            background-color: #181818;
         }
 
         .bg-image {
@@ -48,56 +47,29 @@
             height: 100vh;
             z-index: -1;
             object-fit: cover;
-            filter: brightness(0.4);
-        }
-
-        .content-container {
-            margin-top: 15vh;
-            padding: 3rem;
-            background: rgba(87, 57, 7, 0.8);
-            border-radius: 15px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-            width: 60%;
-            margin-left: auto;
-            margin-right: auto;
+            filter: brightness(0.6);
         }
 
         h2 {
-            color: #ffffff;
-            font-size: 2.6rem;
+            font-size: 2rem;
             font-weight: bold;
-            margin-bottom: 1.5rem;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-        }
-
-        p {
-            font-size: 1.2rem;
-            color: #e0e0e0;
-            line-height: 1.8;
-            margin-bottom: 2rem;
+            margin-top: 20vh;
         }
 
         #mic {
             position: fixed;
-            bottom: 8vh;
+            bottom: 10vh;
             left: 50%;
             transform: translateX(-50%);
-            background: linear-gradient(to right, #007bff, #0056b3);
+            background: rgba(255, 255, 255, 0.15);
             border: none;
             border-radius: 50%;
-            padding: 1.2rem;
-            transition: transform 0.1s ease-in-out, box-shadow 0.3s ease;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-        }
-
-        #mic:hover {
-            transform: translateX(-50%) scale(1.1);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+            padding: 1rem;
+            transition: transform 0.1s ease-in-out;
         }
 
         #mic:active {
-            transform: translateX(-50%) scale(0.95);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transform: translate(-50%, 0) scale(1.1);
         }
 
         #micimg {
@@ -105,62 +77,53 @@
         }
 
         #transcript {
-            background: rgba(0, 0, 0, 0.75);
-            color: #d6d6d6;
-            padding: 0.8rem;
-            font-size: 1.1rem;
-            text-align: center;
-            font-style: italic;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            padding: 0.5rem;
+            font-size: 1rem;
         }
     </style>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            let user_turn = false;
-            const micButton = document.getElementById('mic');
+    document.addEventListener("DOMContentLoaded", function () {
+        var user_turn = false;
+        var micButton = document.getElementById('mic');
 
-            if (micButton) {
-                micButton.addEventListener('click', function () {
-                    if (!user_turn) {
-                        $.toast({
-                            heading: 'Hello there!',
-                            text: 'Welcome to Tony Macaroni! To proceed, please start with a greeting.',
-                            showHideTransition: 'slide',
-                            hideAfter: 8000,
-                            icon: 'info',
-                            position: 'top-right'
-                        });
-                    } else {
-                        document.getElementById('micimg').src = 'static/images/mic_on.png';
-                    }
-                });
-            }
-        });
-    </script>
+        if (micButton) {
+            micButton.addEventListener('click', function() {
+                if (!user_turn) {
+                   $.toast({
+                        heading: 'Important!',
+                        text: 'Hello, and welcome to Tony.\nTo proceed please start with a greeting!',
+                        showHideTransition: 'slide',
+                        hideAfter : 10000,
+                        icon: 'info',
+                        position: 'top-right'
+                    });
+                } else {
+                    document.getElementById('micimg').src  = 'static/images/mic_on.png';
+                }
+
+            });
+        }
+    });
+</script>
 </head>
 <body>
     <div id="main">
-        <!-- Background Image -->
-        <img class="bg-image" src="static/images/background.png" alt="Background image" />
+        <img class="bg-image" src="https://images.pexels.com/photos/349609/pexels-photo-349609.jpeg" alt="Background image" />
 
-        <!-- Main Content -->
-        <main class="content-container">
-            <h2>Welcome! I'm Tony Macaroni</h2>
-            <p>
-                I'm here to assist you in finding recipes, suggesting ingredients, and guiding you step-by-step 
-                through your culinary journey. Let's get started!
-            </p>
+        <main class="container-fluid">
+            <h2>WELCOME, my name is Tony Macaroni</h2>
         </main>
 
-        <!-- Microphone Button -->
         <button class="btn" id="mic">
             <img id="micimg" src="static/images/mic_out.png" alt="Microphone icon" />
         </button>
 
         <!-- Footer for transcript -->
         <footer class="fixed-bottom">
-            <p class="lead mb-0" id="transcript">Your transcript will appear here...</p>
+            <p class="lead mb-0 bg-dark text-center" id="transcript">Your transcript will appear here...</p>
         </footer>
     </div>
 </body>

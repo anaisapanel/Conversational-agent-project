@@ -338,9 +338,31 @@ module dialog_update {
 		then delete(recipeCounter(M))+insert(recipeCounter(N))+webinfo('recipecounter', N).
 		
 	if filters_to_strings(Strings) then webinfo('filters', Strings).  
-	if currentRecipe(RecipeID), recipeName(RecipeID, RecipeName ), picture(RecipeID, Picture), time(RecipeID, Time), servings(RecipeID, N), steps(RecipeID, Steps), ingredientsAndQuantity(RecipeID, Ingredients)
-		then webinfo('recipename', RecipeName) + webinfo('recipePicture', Picture) + webinfo('recipeTime', Time) + webinfo('recipeServings', N) + webinfo('recipeSteps',Steps) + webinfo('recipeIngredients',Ingredients).
-	
+	if currentRecipe(RecipeID), recipeName(RecipeID, RecipeName) 
+    then webinfo('recipename', RecipeName).
+
+	if currentRecipe(RecipeID), picture(RecipeID, Picture) 
+    	then webinfo('recipePicture', Picture).
+
+	if currentRecipe(RecipeID), time(RecipeID, Time) 
+    	then webinfo('recipeTime', Time).
+
+	if currentRecipe(RecipeID), servings(RecipeID, N) 
+    	then webinfo('recipeServings', N).
+
+	if currentRecipe(RecipeID), steps(RecipeID, Steps) 
+    	then webinfo('recipeSteps', Steps).
+
+	if currentRecipe(RecipeID), ingredientsAndQuantity(RecipeID, Ingredients) 
+    	then webinfo('recipeIngredients', Ingredients).
+	if recipesFiltered(RecipeIds),
+		get_recipe_names(RecipeIds, RecipeNames),
+		get_recipe_pictures(RecipeIds, Pictures),
+		get_recipe_times(RecipeIds, Times),
+		get_recipe_servings(RecipeIds, Servings), create_recipes_list(RecipeIds, RecipeNames, Pictures, Times, Servings, RecipesList)
+			then webinfo('recipesFiltered', RecipesList).
+    
+   
 
 	
 }

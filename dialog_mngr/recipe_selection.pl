@@ -439,5 +439,21 @@ applyFilter('tag', Tag, RecipeIDsIn, RecipeIDsOut) :-
             (member(RecipeID, RecipeIDsIn),
              tag(RecipeID, Tag)),
             RecipeIDsOut).
+%%%%%%%
+% Helper functions for passing recipesFiltered info to webserver
+get_recipe_names(RecipeIds, RecipeNames) :-
+    findall(RecipeName, (member(RecipeId, RecipeIds), recipeName(RecipeId, RecipeName)), RecipeNames).
 
+get_recipe_pictures(RecipeIds, Pictures) :-
+    findall(Picture, (member(RecipeId, RecipeIds), picture(RecipeId, Picture)), Pictures).
 
+get_recipe_times(RecipeIds, Times) :-
+    findall(Time, (member(RecipeId, RecipeIds), time(RecipeId, Time)), Times).
+
+get_recipe_servings(RecipeIds, Servings) :-
+    findall(ServingsCount, (member(RecipeId, RecipeIds), servings(RecipeId, ServingsCount)), Servings).
+
+create_recipes_list([], [], [], [], [], []).
+create_recipes_list([Id | RestIds], [Name | RestNames], [Picture | RestPictures], [Time | RestTimes], [Servings | RestServings],
+                    [recipe(Id, Name, Picture, Time, Servings) | RestRecipes]) :-
+    create_recipes_list(RestIds, RestNames, RestPictures, RestTimes, RestServings, RestRecipes).

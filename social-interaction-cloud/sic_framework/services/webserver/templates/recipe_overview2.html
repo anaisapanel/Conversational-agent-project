@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Recipe Overview 2</title>
+    <title>Tony Macaroni - Recipe Overview 2</title>
 
     <!-- Suppress favicon.ico request -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo="/>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1488/1488821.png">
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="static/css/bootstrap.min.css"/>
@@ -144,32 +144,7 @@
     </div>
 
     <script>
-        // Function to dynamically add recipe cards
-        function addRecipeCards(recipes) {
-            const container = document.getElementById("addRecipesHere");
-            container.innerHTML = "";  // Clear existing cards
 
-            recipes.forEach(recipe => {
-                const template = document.getElementById("recipeCardTemplate").content.cloneNode(true);
-                
-                // Fill in recipe data
-                template.querySelector("img").src = recipe.image || "static/images/placeholder.png";
-                template.querySelector("#recipeTitle").textContent = recipe.name || "Recipe Name";
-                template.querySelector("#recipeDetails").textContent = `Time: ${recipe.time || "N/A"} min, Servings: ${recipe.servings || "N/A"}`;
-
-                // Add card to the container
-                container.appendChild(template);
-            });
-        }
-
-        // Example usage with dummy recipes (replace with socket data)
-        const dummyRecipes = [
-            { name: "Spaghetti Bolognese", image: "https://via.placeholder.com/150", time: 30, servings: 4 },
-            { name: "Chicken Curry", image: "https://via.placeholder.com/150", time: 45, servings: 3 }
-        ];
-
-        // Add dummy recipes to the page for testing
-        addRecipeCards(dummyRecipes);
     </script>
 </body>
 </html>

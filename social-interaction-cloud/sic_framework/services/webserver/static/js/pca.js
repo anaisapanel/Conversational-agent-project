@@ -131,6 +131,16 @@ socket.on("filters", (filterString) => {
         });
     }
 })
+socket.on("recipesFiltered", (recipesString) => {
+    console.log("Received data:", recipesString);
+    // Parse the Prolog-style string into JavaScript objects
+    const recipesData = parsePrologRecipes(recipesString);
+
+    const container = document.getElementById("addRecipesHere");
+    container.innerHTML = "";
+
+    recipesData.forEach(addRecipeCard);
+});
 socket.on("recipename", (recipeName) => {
     recipeName = capitalizeWords(recipeName);
     document.getElementById("recipe-name").innerText = recipeName;
@@ -148,7 +158,7 @@ socket.on("recipeServings", (servings) => {
 socket.on("recipeSteps", (recipeSteps) => {
     recipeSteps = recipeSteps.slice(1, -1);  // Remove brackets
     steps = recipeSteps
-        .split(/(?<=[.!])\s*,\s*/)
+        .split(/(?<=[.!])\s*,\s*/) // Split by either ., or !, while keeping the punctuation
         .map(step => capitalizeFirstLetter(step.trim()));
 
     currentStepIndex = 0;
@@ -169,11 +179,37 @@ socket.on("recipeIngredients", (ingredientsData) => {
 });
 // Create and add a single card for a filter based on the template in the HTML file
 // See also https://www.w3schools.com/tags/tag_template.asp
+
 function filterCard(filter) {
     let filterTemplate = document.querySelector('#filterCardTemplate');
     const card = filterTemplate.content.cloneNode(true);
     card.querySelector('#filterText').innerHTML = filter;
     document.getElementById("addFiltersHere").appendChild(card);
+}
+function addRecipeCard(recipe) {
+    const template = document.getElementById("recipeCardTemplate").content.cloneNode(true);
+    template.querySelector("img").src = recipe.image || "static/images/placeholder.png";
+    template.querySelector("#recipeTitle").textContent = recipe.name || "Recipe Name";
+    template.querySelector("#recipeDetails").textContent = `Time: ${recipe.time || "N/A"} min, Servings: ${recipe.servings || "N/A"}`;
+    document.getElementById("addRecipesHere").appendChild(template);
+}
+function parsePrologRecipes(data) {
+    // Regular expression to match each recipe term and extract the fields
+    const recipeRegex = /recipe\((\d+),([^,]+),([^,]+),(\d+),(\d+)\)/g;
+    const recipes = [];
+
+    let match;
+    while ((match = recipeRegex.exec(data)) !== null) {
+        recipes.push({
+            id: parseInt(match[1], 10),
+            name: match[2].trim(),
+            image: match[3].trim(),
+            time: parseInt(match[4], 10),
+            servings: parseInt(match[5], 10),
+        });
+    }
+
+    return recipes;
 }
 function capitalizeFirstLetter(str) {
     if (!str) return "";
