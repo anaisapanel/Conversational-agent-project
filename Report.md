@@ -289,21 +289,21 @@ Conversation 3 (dialogmngr\_25-01-28\_18.04.39):
 <img width="690" alt="Screenshot 2025-02-02 at 22 23 13" src="https://github.com/user-attachments/assets/017703ea-8894-4f8c-b201-80e05dd4165b" />
 
 #### Recipes for which the YouTube link is available:
-crispy pork spring rolls
-mapu tofu
-crispy sausage peanut noodles
-bens flatbreads
-peanut chicken salad
-lazy butter chicken
-crispy mushroom pancakes
-sardine spaghetti
-crispy tofu bites
-crepes
-crispy pizza baguettes
-vegan ceasar salad
-crispy chilli tofu
-the ultimate falafel burger
-jerk lentils and roti
-sambal sprouts
-espresso martini brownies
-pepperoni pizza pasta
+- crispy pork spring rolls
+- mapu tofu
+- crispy sausage peanut noodles
+- bens flatbreads
+- peanut chicken salad
+- lazy butter chicken
+- crispy mushroom pancakes
+- sardine spaghetti
+- crispy tofu bites
+- crepes
+- crispy pizza baguettes
+- vegan ceasar salad
+- crispy chilli tofu
+- the ultimate falafel burger
+- jerk lentils and roti
+- sambal sprouts
+- espresso martini brownies
+- pepperoni pizza pasta
